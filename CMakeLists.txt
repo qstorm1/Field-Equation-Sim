@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(OpenGL REQUIRED)
+find_package(Qt6 6.4 REQUIRED COMPONENTS Quick)
 
 
 include(FetchContent)
@@ -39,7 +40,10 @@ FetchContent_MakeAvailable(symengine)
 
 if(UNIX AND NOT APPLE)
 
-    include(FetchContent)
+    qt_standard_project_setup(REQUIRES 6.4)
+
+
+
 
     FetchContent_Declare(
             glfw
@@ -60,19 +64,34 @@ if(UNIX AND NOT APPLE)
 
     FetchContent_MakeAvailable(glfw glad glm)
 
-    add_executable(Gravitational_Lensing_Simulation
+    qt_add_executable(Gravitational_Lensing_Simulation
             src/main.cpp
             src/Shader/shader.h
             src/Shader/shader.cpp
             src/Calculations/TensorMath.h
     )
+
+
+    qt_add_qml_module(Gravitational_Lensing_Simulation
+            URI QMI
+            VERSION 1.0
+            QML_FILES
+                src/QML/Main.qml
+    )
+
+
     target_link_libraries(Gravitational_Lensing_Simulation PUBLIC
             glfw
             glad
             OpenGL::GL
             glm::glm
+            Qt6::Core
+            Qt6::Gui
+            Qt6::Qml
+            Qt6::Quick
             #DOUBLE CHECK THIS WORKS PROPERLY ON LINUX
             symengine
+
     )
 
     #got this from AI (CMake has trash documentation :/)

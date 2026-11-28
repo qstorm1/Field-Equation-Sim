@@ -10,7 +10,18 @@ using variable = SymEngine::RCP<const SymEngine::Symbol>;
 
 
 
-int main() {
+int main(int argc, char *argv[]) {
+    QGuiApplication app(argc, argv);
+    QQmlApplicationEngine engine;
+
+
+
+    QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,
+            &app, []() { QCoreApplication::exit(-1); },
+            Qt::QueuedConnection);
+    engine.load(QUrl(u"qrc:/qt/qml/Gravitaional Lensing Simulation/src/QML/Main.qml"_qs));
+    return app.exec();
+
 
     GLFWwindow* window= nullptr;
     try
