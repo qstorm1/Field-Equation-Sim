@@ -201,7 +201,8 @@ public:
 
     //calculates the average energy momentum tensor over the entire spacetime
     //formula listed in bibliography
-    static Tensor4 getEnergyMomentumTensor(const Tensor4& metric) {
+    //normally returns the total energy, energy density if avg = true;
+    static Tensor4 getEnergyMomentumTensor(const Tensor4& metric, bool avg = false, double volume = object3d::getVolume()) {
 
         //calculates determinant
         //needs conversion to tensor math matrix
@@ -254,6 +255,10 @@ public:
                                                       SymEngine::div(numerator, denominator));
                 }
             }
+        }
+
+        if (avg) {
+            EM = EM/volume;
         }
 
         return EM;
@@ -365,7 +370,7 @@ public:
                 expression sum = SymEngine::zero;
                 for (int a = 0; a < 4; a++) {   //contraction dummy index 1
                     for (int b = 0; b < 4; b++) {   //contraction dummy index 2
-                        expression term = SymEngine::mul(metric.entries[m][a], SymEngine::mul(metric.entries[m][b], EMT.entries[a][b]));
+                        expression term = SymEngine::mul(metric.entries[m][a], SymEngine::mul(metric.entries[n][b], EMT.entries[a][b]));
                         sum = SymEngine::add(sum, term);
                     }
                 }
@@ -407,7 +412,7 @@ public:
     }
 
     //addition and subtraction of tensors (index per index)
-    Tensor4& operator+(const Tensor4 &other) const{
+    Tensor4 operator+(const Tensor4 &other) const{
         Tensor4 result(this->name, this->coordinateSystem, this->CoV, this->CtrV);
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
@@ -417,7 +422,7 @@ public:
         return result;
     }
 
-    Tensor4& operator-(const Tensor4 &other) const{
+    Tensor4 operator-(const Tensor4 &other) const{
         Tensor4 result(this->name, this->coordinateSystem, this->CoV, this->CtrV);
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
@@ -428,7 +433,7 @@ public:
     }
 
     //multiplication and division by a scalar
-    Tensor4& operator*(const double n) const{
+    Tensor4 operator*(const double n) const{
         Tensor4 result(this->name, this->coordinateSystem, this->CoV, this->CtrV);
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
@@ -438,7 +443,7 @@ public:
         return result;
     }
 
-    Tensor4& operator/(const double n) const{
+    Tensor4 operator/(const double n) const{
         Tensor4 result(this->name, this->coordinateSystem, this->CoV, this->CtrV);
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
@@ -449,7 +454,7 @@ public:
     }
 
     //multiplication and division by a scalar
-    Tensor4& operator*(const expression& n) const{
+    Tensor4 operator*(const expression& n) const{
         Tensor4 result(this->name, this->coordinateSystem, this->CoV, this->CtrV);
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
@@ -459,7 +464,7 @@ public:
         return result;
     }
 
-    Tensor4& operator/(const expression& n) const{
+    Tensor4 operator/(const expression& n) const{
         Tensor4 result(this->name, this->coordinateSystem, this->CoV, this->CtrV);
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {

@@ -22,13 +22,15 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include <array>
+#include <limits>
 
 #include "glad/glad.h"
 
 constexpr int c = 299792458;
 constexpr double G = 6.6743e-11;
 constexpr double pi = 3.14159265;
-constexpr double lambda = 2.07665e-43;
+constexpr double lambda = 1.1e-52;
 
 
 //this should be in a .cpp file
@@ -38,6 +40,7 @@ class object3d {
     static inline unsigned int totalIDs = 0;
     //tracks current ID's of each object
 
+    static inline double MinX, MaxX, MinY, MaxY, MinZ, MaxZ;
 
 
     //declare attributes
@@ -123,7 +126,25 @@ public:
 
         //this is only used for destructors right now, I need to research to see if this is safe TODO: that
         worldPTR = world;
+        //std::cout << worldPTR->size() << ' ';
+        if (worldPTR->size()!=1) {
+            if (x<MinX) MinX = x;
+            else if (x>MaxX) MaxX = x;
 
+            if (y<MinY) MinY = y;
+            else if (y>MaxY) MaxY = y;
+
+            if (z<MinZ) MinZ = z;
+            else if (z>MaxZ) MaxZ = z;
+        }else {
+            //std::cout << "Called default ";
+            MinX = x;
+            MinY = y;
+            MinZ = z;
+            MaxX = x;
+            MaxY = y;
+            MaxZ = z;
+        }
 
     }
 
@@ -285,7 +306,7 @@ public:
         mass = n;
     }
 
-    void setVx(const std::vector<object3d*>& world,double n) {
+    void setVx(const std::vector<object3d*>& world, const double n) {
         const double oldVx = Vx;
         Vx = n;
         //throw exception if 2 objects overlap
@@ -299,7 +320,7 @@ public:
         }
     }
 
-    void setVy(const std::vector<object3d*>& world,double n) {
+    void setVy(const std::vector<object3d*>& world, const double n) {
         const double oldVy = Vy;
         Vy = n;
         //throw exception if 2 objects overlap
@@ -313,7 +334,7 @@ public:
         }
     }
 
-    void setVz(const std::vector<object3d*>& world,double n) {
+    void setVz(const std::vector<object3d*>& world, const double n) {
         const double oldVz = Vz;
         Vz = n;
         //throw exception if 2 objects overlap
@@ -452,6 +473,14 @@ public:
 
         return mass/volume;
 
+    }
+
+    static std::array<double, 6> getRange() {
+        return std::array<double, 6>{MinX, MinY, MinZ, MaxX, MaxY, MaxZ};
+    }
+
+    static double getVolume() {
+        return (MaxX-MinX) * (MaxY-MinY) * (MaxZ-MinZ);
     }
 
 

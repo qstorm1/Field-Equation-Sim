@@ -4,6 +4,7 @@
 //this library has random seg faults for whatever the fuck reason idk
 #include "configSym.h"
 #include "symengine/polys/msymenginepoly.h"
+#include "Calculations/MetricSolver.h"
 
 using expression = SymEngine::RCP<const SymEngine::Basic>;
 using variable = SymEngine::RCP<const SymEngine::Symbol>;
@@ -127,29 +128,39 @@ int main() {
     try {
 
 
-        //testing EMT for flat spacetime for particles at rest and moving ones.
-        object3d m{&world, 0, 0, 0, 1};
+        object3d m{&world, 10, 10, 10, 1};
+        object3d n{&world, -10, -10, -10, 1};
+
+        auto arr = object3d::getRange();
+
+        // for (double d: arr) {
+        //     std::cout << d << ' ';
+        // }
 
         variable ct = SymEngine::symbol("ct");
-        variable r = SymEngine::symbol("r");
-        variable theta = SymEngine::symbol("t");
-        variable phi = SymEngine::symbol("p");
+        variable x = SymEngine::symbol("x");
+        variable y = SymEngine::symbol("y");
+        variable z = SymEngine::symbol("z");
 
-        Tensor4 KroneckerEta{"Test", "Test", 2, 0};
-        KroneckerEta.entries[0][0] = SymEngine::integer(1);
-        KroneckerEta.entries[1][1] = SymEngine::pow(ct, SymEngine::integer(2));
-        KroneckerEta.entries[2][2] = SymEngine::mul(SymEngine::pow(r, SymEngine::integer(2)), SymEngine::integer(-1));
-        KroneckerEta.entries[3][3] = SymEngine::mul(SymEngine::pow(r, SymEngine::integer(2)), SymEngine::mul(SymEngine::integer(-1), SymEngine::pow(SymEngine::sin(theta),2)));
+        Tensor4 metric{};
+        std::cout << "0 call\n";
+        metric.printTensor();
 
-        auto diff = KroneckerEta.covariantDerivative(KroneckerEta, ct, r, theta, phi, 2);
-        diff.printTensor();
+        Tensor4 EMT = Tensor4::getEnergyMomentumTensor(metric, true);
+        Tensor4 Einstein = Tensor4::getEinsteinTensor(metric, EMT);
+        //Einstein.printTensor();
 
-        Tensor4 Ricci = Tensor4::getRicciTensor(KroneckerEta, ct, r, theta, phi);
-        //Ricci.printTensor();
-        expression Scalar = Tensor4::getRicciScalar(KroneckerEta, ct, r, theta, phi);
-        //std::cout << *Scalar << '\n';
+        MetricSolver::Settings S;
+        S.lo = {arr[0], arr[1], arr[2]};
+        S.hi = {arr[3], arr[4], arr[5]};
+        S.verbose = true;
 
-        //std::cout << (KroneckerEta == KroneckerEta) << '\n';
+        metric = MetricSolver::getMetric(Einstein, ct, x, y, z, S);
+        std::cout << "1 call\n";
+        metric.printTensor();
+
+
+        //std::cout << object3d::getVolume();
 
     }catch (const std::out_of_range &e) {
         logError(e);
