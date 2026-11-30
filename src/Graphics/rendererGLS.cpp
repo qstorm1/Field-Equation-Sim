@@ -17,9 +17,9 @@
 //make this an object that represents a buffer. this buffer contains all of the openGL info
 class renderer final : public QQuickFramebufferObject::Renderer
 {
-    Q_OBJECT
-    //ONLY RENDER THREAD EDITS THIS
-    std::vector<object3d*>* world;
+    //this is the world that the render thread has access to, it may only be edited inside the render thread or in synchronize()
+    std::vector<object3d*> renderWorld;
+
 public:
 
 
@@ -37,10 +37,7 @@ public:
         cameraUp = glm::vec3(0.0f, 1.0f, 0.0f);
 
 
-        //object used for testing
-        object3d testObj = {(world), 0, 0.5, 0, 2, 0.1, "test object M"};
-        testObj.setShape(0);
-        object3d testObj2 = {(world), 2.0, 0, -3, 2, 1, "test object N"};
+
 
 
         //readWorld();//TODO: reads the data from the world file and put it in starting world

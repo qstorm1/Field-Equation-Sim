@@ -34,6 +34,9 @@ int main(int argc, char *argv[])
             Qt::QueuedConnection);
 
 
+    initWorld(world);
+
+
     //load the .qml file into the engine
     engine.loadFromModule("GravitationalLensingSimulationURI","Main");
 
@@ -42,6 +45,21 @@ int main(int argc, char *argv[])
     //begin the gui loop which will handle everything from now on
     return QGuiApplication::exec();
 
+}
+
+
+
+
+/**
+ * Initialize the starter world to the param
+ * @param world
+ */
+static void initWorld(std::vector<object3d*> world)
+{
+    //object used for testing
+    object3d testObj = {(&world), 0, 0.5, 0, 2, 0.1, "test object M"};
+    testObj.setShape(0);
+    object3d testObj2 = {(&world), 2.0, 0, -3, 2, 1, "test object N"};
 }
 
 

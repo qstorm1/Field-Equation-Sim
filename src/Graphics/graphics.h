@@ -1,5 +1,21 @@
 #include <cmath>
 
+//other things
+#include "GlobalVariables.h"
+#include "Object/object3d.h"
+#include "Shader/shader.h"
+
+//include graphics library
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+
+//graphics matrix library
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+
+
+
 #pragma once
 
 
@@ -17,8 +33,8 @@ inline unsigned int shaderProgram,
 inline glm::vec3 cameraPos,cameraDirection,cameraUp;
 
 
+
 int setUpVertices(glm::vec3 objectPos);
-inline std::vector<object3d*> world;
 void runRenderLoop();
 
 

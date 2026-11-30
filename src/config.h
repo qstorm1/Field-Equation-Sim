@@ -2,20 +2,9 @@
 
 //include our own headers
 #include "Logging/logger.h"
-#include "Object/object3d.h"
-#include "GlobalVariables.h"
-#include "Shader/shader.h"
 #include "Calculations/Tensors.h"
+#include "Object/object3d.h"
 
-
-//include graphics library
-#include <glad/glad.h>
-#include <GLFW/glfw3.h>
-
-//graphics matrix library
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtc/type_ptr.hpp>
 
 //QML
 #include <QGuiApplication>
@@ -32,3 +21,6 @@
 #include <vector>
 
 
+
+static void initWorld(std::vector<object3d*> world);
+inline std::vector<object3d*> world;

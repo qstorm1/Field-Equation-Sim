@@ -85,6 +85,9 @@ if(UNIX AND NOT APPLE)
             VERSION 1.0
             QML_FILES
                 src/QML/Main.qml
+            SOURCES
+                src/Graphics/rendererGLS.h
+                src/Graphics/rendererGLS.cpp
     )
 
 
