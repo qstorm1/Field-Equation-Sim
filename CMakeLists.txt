@@ -109,7 +109,7 @@ if(UNIX AND NOT APPLE)
 
     #got this from AI (CMake has trash documentation :/)
     #handles the compressing into .deb
-    #TODO: understand wtf is going on
+    #TODO: understand wtf is going on in this .deb converter
 
 #    install(TARGETS Gravitational_Lensing_Simulation
 #            RUNTIME DESTINATION bin
@@ -150,6 +150,8 @@ elseif(WIN32 OR WIN64)
             src/Shader/shader.h
             dependencies/windows/glad/glad.c
             src/Calculations/TensorMath.h
+            src/Graphics/renderer.cpp
+            src/Graphics/renderer.h
     )
     target_include_directories(Gravitational_Lensing_Simulation PRIVATE dependencies/windows)
 

@@ -12,10 +12,15 @@ using variable = SymEngine::RCP<const SymEngine::Symbol>;
 //argc represents the number of command line arguments and argv represents the arguments
 int main(int argc, char *argv[])
 {
+
+    //set the qmi graphics api
+    QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL);
+
+
     //initializes the gui based on the command line arguments
     QGuiApplication app(argc, argv);
 
-    //The engine responsable for handling .qml files
+    //The engine responsible for handling .qml files
     QQmlApplicationEngine engine;
 
     //Connects the engine to the objectCreationFailed signal; when the engine fails, the objectCreationFailed signal is sent.
@@ -23,66 +28,26 @@ int main(int argc, char *argv[])
     //The llambda represents what will happen when this signal is received (it will exit).
     //Finally, the last value represents a flag for the signal is handled making sure the exit is run smoothly
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,
-            &app, []() { QCoreApplication::exit(-1); },
+            &app, []()
+            {QCoreApplication::exit(-1);
+            },
             Qt::QueuedConnection);
+
+    //code executed once the application closes (once the aboutToQuit signal is received)
+    QObject::connect(&app, &QCoreApplication::aboutToQuit,
+        []
+        {
+            //de-allocate remaining processes
+            glDeleteVertexArrays(1, &sphereVAO);
+            glDeleteBuffers(1, &sphereVBO);
+
+            //deletes all objects after window closes for test objects
+            object3d::deleteAllObjects(&world);
+        });
 
     //load the .qml file into the engine
     engine.loadFromModule("GravitationalLensingSimulationURI","Main");
-    return QGuiApplication::exec();
-}
-/**
-    GLFWwindow* window= nullptr;
-    try
-    {
-        //creates a window
 
-        //check if the library is initialized
-        if (!glfwInit())
-        {
-            std::string errorMessage = "Window Failed to Launch";
-            logErrorString(errorMessage);
-            return 50;
-        }
-
-        //settings for window (pre init)
-        glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-        glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-        glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-
-
-
-        //set the window
-        window = glfwCreateWindow(GlobalVariables::initWidth, GlobalVariables::initHeight, "Hello World", nullptr, nullptr);
-        //if there was an error in window creation, terminate all processes
-        if (!window)
-        {
-            std::string errorMessage = "Window Failed to Launch";
-            logErrorString(errorMessage);
-            glfwTerminate();
-            return 50;
-        }
-    }
-    catch (const std::exception& e)
-    {
-        logError(e);
-        return 50;
-    }
-
-    //from what I understand, this loads the openGL context onto the glfw window so the window can do glfw stuff
-    glfwMakeContextCurrent(window);
-
-    if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress)))
-    {
-        return 50;
-    }
-
-
-
-    //Make the starting size of the window
-    glViewport(0, 0, GlobalVariables::initWidth, GlobalVariables::initHeight);
-
-    //Run the onResize() llambda whenever the window is resized
-    glfwSetFramebufferSizeCallback(window,onResize);
 
 
     //the position the camera is at
@@ -93,11 +58,25 @@ int main(int argc, char *argv[])
     cameraUp = glm::vec3(0.0f, 1.0f, 0.0f);
 
 
-
     //object used for testing
     object3d testObj = {(&world),0, 0.5, 0, 2, 0.1, "test object M"};
     testObj.setShape(0);
     object3d testObj2 = {(&world),2.0, 0, -3, 2, 1, "test object N"};
+
+
+    //begin the gui loop which will handle everything from now on
+    return QGuiApplication::exec();
+
+
+
+
+
+
+
+
+
+
+
 
 
     //Set up the shaders (the code that is run on the graphics card) and link them to openGL
@@ -112,24 +91,18 @@ int main(int argc, char *argv[])
 
 
     //the loop that runs so long as the window is open
-    while (!glfwWindowShouldClose(window))
-    {
-        //the simulation loop, everything repeated check happens in here
-        runSimulationLoop(window,&currentShade);
+    // while (!glfwWindowShouldClose(window))
+    // {
+    //
+    //     //the simulation loop, everything repeated check happens in here
+    //     runSimulationLoop(window,&currentShade);
+    //
+    //     glfwSwapBuffers(window);//swap the old buffers with updated one's (like change the monitor data)
+    //
+    // }
 
-        glfwSwapBuffers(window);//swap the old buffers with updated one's (like change the monitor data)
-        glfwPollEvents();//handle IO events
-    }
 
 
-    //de-allocate remaining processes
-    glDeleteVertexArrays(1, &sphereVAO);
-    glDeleteBuffers(1, &sphereVBO);
-
-    glfwTerminate();
-
-    //deletes all objects after window closes for test objects
-    object3d::deleteAllObjects(&world);
 
 
 
@@ -463,7 +436,7 @@ void runRenderLoop(const shader* currentShader)
 
 
     //current time
-    const double time = glfwGetTime();
+    const double time = 1;//glfwGetTime();
     // float greenness = sin(time)/4.0f+0.5f;
     // int vertexColorLocation = glGetUniformLocation(currentShader->shaderProgram, "primaryColor");
     // glUniform4f(vertexColorLocation, 0.0f, greenness, 0.0f, 1.0f);
@@ -556,61 +529,48 @@ void runPhysicsLoop()
 {
 
 }
-
-void handleInput(GLFWwindow* window)
-{
-    //move forwardMoveExcel distance in the camera forward vector
-    if (glfwGetKey(window, GLFW_KEY_W)==GLFW_PRESS)
-        cameraPos+=(GlobalVariables::forwardMoveExcel * cameraDirection)*GlobalVariables::camSpeed;
-
-    //move forwardMoveExcel distance in the camera forward vector
-    if (glfwGetKey(window, GLFW_KEY_S)==GLFW_PRESS)
-        cameraPos-=(GlobalVariables::backwardMoveExcel*cameraDirection)*GlobalVariables::camSpeed;
-
-    if (glfwGetKey(window, GLFW_KEY_SPACE)==GLFW_PRESS)
-        cameraPos+=(GlobalVariables::yMoveExcel*cameraUp)*GlobalVariables::camSpeed;
-
-    if (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT)==GLFW_PRESS || glfwGetKey(window, GLFW_KEY_RIGHT_SHIFT)==GLFW_PRESS)
-        cameraPos-= (GlobalVariables::yMoveExcel*cameraUp)*GlobalVariables::camSpeed;
-
-            //move sideMoveExcel distance in the camera Right vector
-    if (glfwGetKey(window, GLFW_KEY_A)==GLFW_PRESS)
-        cameraPos-=(GlobalVariables::sideMoveExcel*glm::cross(cameraDirection, cameraUp))*GlobalVariables::camSpeed;
-
-
-    //move sideMoveExcel distance in the camera Right vector
-    if (glfwGetKey(window, GLFW_KEY_D)==GLFW_PRESS)
-        cameraPos+=(GlobalVariables::sideMoveExcel*glm::cross(cameraDirection, cameraUp))*GlobalVariables::camSpeed;
-
-
-    std::cout << GlobalVariables::camSpeed << '\n';
-}
+//
+// void handleInput(GLFWwindow* window)
+// {
+//     //move forwardMoveExcel distance in the camera forward vector
+//     if (glfwGetKey(window, GLFW_KEY_W)==GLFW_PRESS)
+//         cameraPos+=(GlobalVariables::forwardMoveExcel * cameraDirection)*GlobalVariables::camSpeed;
+//
+//     //move forwardMoveExcel distance in the camera forward vector
+//     if (glfwGetKey(window, GLFW_KEY_S)==GLFW_PRESS)
+//         cameraPos-=(GlobalVariables::backwardMoveExcel*cameraDirection)*GlobalVariables::camSpeed;
+//
+//     if (glfwGetKey(window, GLFW_KEY_SPACE)==GLFW_PRESS)
+//         cameraPos+=(GlobalVariables::yMoveExcel*cameraUp)*GlobalVariables::camSpeed;
+//
+//     if (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT)==GLFW_PRESS || glfwGetKey(window, GLFW_KEY_RIGHT_SHIFT)==GLFW_PRESS)
+//         cameraPos-= (GlobalVariables::yMoveExcel*cameraUp)*GlobalVariables::camSpeed;
+//
+//             //move sideMoveExcel distance in the camera Right vector
+//     if (glfwGetKey(window, GLFW_KEY_A)==GLFW_PRESS)
+//         cameraPos-=(GlobalVariables::sideMoveExcel*glm::cross(cameraDirection, cameraUp))*GlobalVariables::camSpeed;
+//
+//
+//     //move sideMoveExcel distance in the camera Right vector
+//     if (glfwGetKey(window, GLFW_KEY_D)==GLFW_PRESS)
+//         cameraPos+=(GlobalVariables::sideMoveExcel*glm::cross(cameraDirection, cameraUp))*GlobalVariables::camSpeed;
+//
+//
+//     std::cout << GlobalVariables::camSpeed << '\n';
+// }
 
 
 double deltaTime = 0.0f;
 double lastFrame = 0.0f;
 
-void runSimulationLoop(GLFWwindow* window, const shader* currentShader)
+void runSimulationLoop(const shader* currentShader)
 {
-
-
-    const double currentFrame = glfwGetTime();
+    constexpr double currentFrame = 1;//getTime()
     deltaTime=currentFrame-lastFrame;
     lastFrame=currentFrame;
 
     GlobalVariables::camSpeed = static_cast<float>(deltaTime)*5.0f;
 
-    handleInput(window);
+    //handleInput(window);
     runRenderLoop(currentShader);
-
-
 }
-
-
-
-void onResize(GLFWwindow* window,int width, int height)
-{
-    glViewport(0, 0, width, height);
-}
-
-*/

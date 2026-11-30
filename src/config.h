@@ -22,6 +22,7 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QUrl>
+#include <QQuickWindow>
 
 //std library
 #include <iostream>
