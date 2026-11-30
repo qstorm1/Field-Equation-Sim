@@ -1,14 +1,15 @@
 cmake_minimum_required(VERSION 3.15.0)
-project(Gravitational_Lensing_Simulation)
+project(Gravitational_Lensing_Simulation)#the name of the project
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
-
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(OpenGL REQUIRED)
-find_package(Qt6 6.4 REQUIRED COMPONENTS Quick)
 
+#finds these packages on the computer
+find_package(OpenGL REQUIRED)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Quick)
+message(STATUS "Using Qt ${Qt6_VERSION} from ${Qt6_DIR}")#for bug testing
 
 include(FetchContent)
 
@@ -38,19 +39,18 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(symengine)
 
+
+
+
+
+
+
+
+#linux only management
 if(UNIX AND NOT APPLE)
 
-    qt_standard_project_setup(REQUIRES 6.4)
 
-
-
-
-    FetchContent_Declare(
-            glfw
-            GIT_REPOSITORY https://github.com/glfw/glfw.git
-            GIT_TAG 3.4
-    )
-
+    #tells cmake where to find the library
     FetchContent_Declare(
             glad
             GIT_REPOSITORY https://github.com/Dav1dde/glad.git
@@ -61,27 +61,35 @@ if(UNIX AND NOT APPLE)
             GIT_REPOSITORY https://github.com/g-truc/glm.git
             GIT_TAG
     )
+    #download the library
+    FetchContent_MakeAvailable(glad glm)
 
-    FetchContent_MakeAvailable(glfw glad glm)
 
+
+
+    #setup the qt settings for the project in 6.4
+    qt_standard_project_setup(REQUIRES 6.5)
+
+    #puts all the .cpp files into a single executable after building (use qt_ at the start because it's a qt executable
     qt_add_executable(Gravitational_Lensing_Simulation
             src/main.cpp
-            src/Shader/shader.h
             src/Shader/shader.cpp
+            src/Shader/shader.h
             src/Calculations/TensorMath.h
     )
 
 
+    #define and build the .qml stuff
     qt_add_qml_module(Gravitational_Lensing_Simulation
-            URI QMI
+            URI "GravitationalLensingSimulationURI"
             VERSION 1.0
             QML_FILES
                 src/QML/Main.qml
     )
 
 
+    #imports the libraries into the project so that we can use them in like #include and stuff
     target_link_libraries(Gravitational_Lensing_Simulation PUBLIC
-            glfw
             glad
             OpenGL::GL
             glm::glm
@@ -94,26 +102,37 @@ if(UNIX AND NOT APPLE)
 
     )
 
+
+
+
+
+
     #got this from AI (CMake has trash documentation :/)
+    #handles the compressing into .deb
+    #TODO: understand wtf is going on
 
-    install(TARGETS Gravitational_Lensing_Simulation
-            RUNTIME DESTINATION bin
-            COMPONENT app)
+#    install(TARGETS Gravitational_Lensing_Simulation
+#            RUNTIME DESTINATION bin
+#            COMPONENT app)
 
-    set(CPACK_DEB_COMPONENT_INSTALL ON)
-    set(CPACK_COMPONENTS_ALL app)
-    set(CPACK_DEBIAN_APP_FILE_NAME DEB-DEFAULT)
-    set(CPACK_DEBIAN_APP_PACKAGE_NAME "gravitational-lensing-simulation")
-    set(CPACK_GENERATOR "DEB")
-    set(CPACK_PACKAGE_NAME "gravitational-lensing-simulation")
-    set(CPACK_PACKAGE_VERSION "0.1.1")
-    set(CPACK_PACKAGE_CONTACT "Qstorm don't email")
-    set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Gravitational lensing simulation")
-    set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Qstorm don't email")
-    set(CPACK_DEBIAN_PACKAGE_SECTION "science")
-    set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
-    set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)  # auto-detect runtime deps (needs dpkg-shlibdeps)
-    include(CPack)
+#    set(CPACK_DEB_COMPONENT_INSTALL ON)
+#    set(CPACK_COMPONENTS_ALL app)
+#    set(CPACK_DEBIAN_APP_FILE_NAME DEB-DEFAULT)
+#    set(CPACK_DEBIAN_APP_PACKAGE_NAME "gravitational-lensing-simulation")
+#    set(CPACK_GENERATOR "DEB")
+#    set(CPACK_PACKAGE_NAME "gravitational-lensing-simulation")
+#    set(CPACK_PACKAGE_VERSION "0.1.1")
+#    set(CPACK_PACKAGE_CONTACT "Qstorm don't email")
+#    set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Gravitational lensing simulation")
+#    set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Qstorm don't email")
+#    set(CPACK_DEBIAN_PACKAGE_SECTION "science")
+#    set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
+#    set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)  # auto-detect runtime deps (needs dpkg-shlibdeps)
+#    include(CPack)
+
+
+
+
 
 
 

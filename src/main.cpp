@@ -9,20 +9,28 @@ using variable = SymEngine::RCP<const SymEngine::Symbol>;
 
 
 
-
-int main(int argc, char *argv[]) {
+//argc represents the number of command line arguments and argv represents the arguments
+int main(int argc, char *argv[])
+{
+    //initializes the gui based on the command line arguments
     QGuiApplication app(argc, argv);
+
+    //The engine responsable for handling .qml files
     QQmlApplicationEngine engine;
 
-
-
+    //Connects the engine to the objectCreationFailed signal; when the engine fails, the objectCreationFailed signal is sent.
+    //The &app is mostly just context so it can be ignored.
+    //The llambda represents what will happen when this signal is received (it will exit).
+    //Finally, the last value represents a flag for the signal is handled making sure the exit is run smoothly
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,
             &app, []() { QCoreApplication::exit(-1); },
             Qt::QueuedConnection);
-    engine.load(QUrl(u"qrc:/qt/qml/Gravitaional Lensing Simulation/src/QML/Main.qml"_qs));
-    return app.exec();
 
-
+    //load the .qml file into the engine
+    engine.loadFromModule("GravitationalLensingSimulationURI","Main");
+    return QGuiApplication::exec();
+}
+/**
     GLFWwindow* window= nullptr;
     try
     {
@@ -605,3 +613,4 @@ void onResize(GLFWwindow* window,int width, int height)
     glViewport(0, 0, width, height);
 }
 
+*/
