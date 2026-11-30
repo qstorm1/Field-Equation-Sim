@@ -3,7 +3,6 @@
 //include our own headers
 #include "Logging/logger.h"
 #include "Object/object3d.h"
-#include "Graphics/graphics.h"
 #include "GlobalVariables.h"
 #include "Shader/shader.h"
 #include "Calculations/Tensors.h"
@@ -33,6 +32,3 @@
 #include <vector>
 
 
-inline std::vector<object3d*> world;
-
-void runSimulationLoop(GLFWwindow* window, const shader* currentShader);

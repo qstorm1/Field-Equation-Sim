@@ -3,6 +3,7 @@ import QtQuick.Layouts
 
 Window {
     visible: true
-    width: 320
+    width: 720
     height: 480
+
 }

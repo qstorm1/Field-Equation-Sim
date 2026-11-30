@@ -150,8 +150,8 @@ elseif(WIN32 OR WIN64)
             src/Shader/shader.h
             dependencies/windows/glad/glad.c
             src/Calculations/TensorMath.h
-            src/Graphics/renderer.cpp
-            src/Graphics/renderer.h
+            src/Graphics/rendererGLS.cpp
+            src/Graphics/rendererGLS.h
     )
     target_include_directories(Gravitational_Lensing_Simulation PRIVATE dependencies/windows)
 
