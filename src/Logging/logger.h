@@ -30,9 +30,9 @@ void logError(T &e) {
     file.close();
 }
 
-void logErrorString(std::string &str) {
+inline void logErrorString(std::string &str) {
     std::fstream file;
-    file.open("..\\src\\Logging\\ErrorLog.txt", std::ios::app);
+    file.open(R"(..\src\Logging\ErrorLog.txt)", std::ios::app);
     if (file.is_open()) {
         //get time and log error with timestamp
         const time_t now = time(nullptr);

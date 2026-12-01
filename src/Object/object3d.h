@@ -12,9 +12,12 @@
  */
 
 #pragma once
-#include <vector>
-#include <sstream>
+
+
+
+
 #include <cmath>
+
 #include <string>
 #include <stdexcept>
 #include <utility>
@@ -23,7 +26,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-#include "glad/glad.h"
+#include "src/Logging/logger.h"
 
 #define G (6.6743 * pow(10,-11))
 

@@ -78,6 +78,9 @@ if(UNIX AND NOT APPLE)
             src/Calculations/TensorMath.h
     )
 
+    target_include_directories(Gravitational_Lensing_Simulation PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/src/Graphics
+    )
 
     #define and build the .qml stuff
     qt_add_qml_module(Gravitational_Lensing_Simulation
@@ -86,8 +89,8 @@ if(UNIX AND NOT APPLE)
             QML_FILES
                 src/QML/Main.qml
             SOURCES
-                src/Graphics/rendererGLS.h
-                src/Graphics/rendererGLS.cpp
+            src/Graphics/RendererGLS.h
+            src/Graphics/RendererGLS.cpp
     )
 
 
@@ -104,6 +107,12 @@ if(UNIX AND NOT APPLE)
             symengine
 
     )
+
+    target_compile_options(Gravitational_Lensing_Simulation PRIVATE
+            -include glad/glad.h
+    )
+
+
 
 
 
@@ -153,9 +162,8 @@ elseif(WIN32 OR WIN64)
             src/Shader/shader.h
             dependencies/windows/glad/glad.c
             src/Calculations/TensorMath.h
-            src/Graphics/rendererGLS.cpp
-            src/Graphics/rendererGLS.h
-            src/Object/world.h
+            src/Graphics/RendererGLS.cpp
+            src/Graphics/RendererGLS.h
     )
     target_include_directories(Gravitational_Lensing_Simulation PRIVATE dependencies/windows)
 

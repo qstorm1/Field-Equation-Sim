@@ -1,7 +1,8 @@
 #include "shader.h"
 
 #include <filesystem>
-
+#include <fstream>
+#include <iostream>
 
 
 //alr I don't like copying from a tutorial but genuinely how am I supposed to read the source code to this bruh.

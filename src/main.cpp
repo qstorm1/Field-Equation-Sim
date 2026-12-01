@@ -1,3 +1,4 @@
+
 #include "config.h"
 
 //test symbol library   DOUBLE CHECK EVERYTHING WORKS ON LINUX
@@ -7,15 +8,6 @@
 using expression = SymEngine::RCP<const SymEngine::Basic>;
 using variable = SymEngine::RCP<const SymEngine::Symbol>;
 
-
-
-static void initWorld(std::vector<object3d*> world);
-
-//values that are edited in the main thread (Tensors and stuff are calculated here)
-glm::vec3 cameraPos,cameraDirection,cameraUp;
-//the world system uses a double buffering system
-//world is either
-inline std::vector<object3d*> world;
 
 
 //argc represents the number of command line arguments and argv represents the arguments
@@ -46,7 +38,7 @@ int main(int argc, char *argv[])
 
 
 
-    //setup the initial renderer stuff
+    //setup the pre render stuff
 
     //TODO: set these to be the location saved to file
     //the position the camera is at
@@ -61,7 +53,7 @@ int main(int argc, char *argv[])
 
 
     //readWorld();//TODO: reads the data from the world file and put it in starting world
-    initWorld(world);
+    //initWorld(world);
 
 
     //load the .qml file into the engine
@@ -75,21 +67,6 @@ int main(int argc, char *argv[])
 }
 
 
-
-
-/**
- * Initialize the starter world to the param
- * @param world
- */
-static void initWorld(std::vector<object3d*> world)
-{
-    //object used for testing
-    object3d testObj = {(&world), 0, 0.5, 0, 2, 0.1, "test object M"};
-    testObj.setShape(0);
-    object3d testObj2 = {(&world), 2.0, 0, -3, 2, 1, "test object N"};
-
-    //readWorld();//TODO: reads the data from the world file and put it in starting world
-}
 
 
 
@@ -126,15 +103,15 @@ static void initWorld(std::vector<object3d*> world)
 
 double deltaTime = 0.0f;
 double lastFrame = 0.0f;
-
-void runSimulationLoop(const shader* currentShader)
-{
-    constexpr double currentFrame = 1;//getTime()
-    deltaTime=currentFrame-lastFrame;
-    lastFrame=currentFrame;
-
-    GlobalVariables::camSpeed = static_cast<float>(deltaTime)*5.0f;
-
-    //handleInput(window);
-    //runRenderLoop(currentShader);
-}
+//
+// void runSimulationLoop(const shader* currentShader)
+// {
+//     constexpr double currentFrame = 1;//getTime()
+//     deltaTime=currentFrame-lastFrame;
+//     lastFrame=currentFrame;
+//
+//     GlobalVariables::camSpeed = static_cast<float>(deltaTime)*5.0f;
+//
+//     //handleInput(window);
+//     //runRenderLoop(currentShader);
+// }

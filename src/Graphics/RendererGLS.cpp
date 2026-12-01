@@ -1,26 +1,52 @@
 
-#include <glad/glad.h>
-#include "rendererGLS.h"
+#include "RendererGLS.h"
 
-#include <QOpenGLContext>
-#include <QOpenGLFramebufferObject>
-#include <QQuickFramebufferObject>
 
-#include "graphics.h"
-#include "src/GlobalVariables.h"
-#include "src/Object/object3d.h"
-#include "src/Shader/shader.h"
+using World = std::vector<object3d*>;
+
+
+
+inline World world;
+static World getWorld()
+{
+    return world;
+}
+/**
+ * Initialize the starter world to the param
+ * @param world
+ */
+static void initWorld(World world)
+{
+    //object used for testing
+    object3d testObj = {(&world), 0, 0.5, 0, 2, 0.1, "test object M"};
+    testObj.setShape(0);
+    object3d testObj2 = {(&world), 2.0, 0, -3, 2, 1, "test object N"};
+
+    //readWorld();//TODO: reads the data from the world file and put it in starting world
+}
+
+
+
+
+
 
 
 //make this an object that represents a buffer. this buffer contains all of the openGL info
-class renderer final : public QQuickFramebufferObject::Renderer
+class renderer : public QQuickFramebufferObject::Renderer
 {
+    World inputWorld;
+    shader* currentShader;
+    glm::vec3 camPos, camDir, camUp;
+    float FOV, aspect, zNear, zFar;
+    bool worldInit = false;
+
 public:
 
 
 
     renderer()
     {
+        currentShader = new shader(SHADER_DIR "vertex-shader", SHADER_DIR "fragment-shader");
         //load glad into qt (written by AI)
         gladLoadGLLoader([](const char* name)
         {
@@ -48,24 +74,40 @@ public:
     //run when the gui thread and render thread are synchronized (for communicating between user interface and renderer)
     void synchronize(QQuickFramebufferObject* thing) override
     {
-
+        if (!worldInit)
+        {
+            initWorld(world);
+            worldInit = true;
+        }
+        camPos=cameraPos;
+        camDir=cameraDirection;
+        camUp=cameraUp;
+        inputWorld=getWorld();
+        FOV = GlobalVariables::cameraFOV;
+        zNear = GlobalVariables::zNear;
+        zFar = GlobalVariables::zFar;
+        aspect=GlobalVariables::aspectRatio;
     }
 
     //ran every tick in the rendering thread
     void render() override
     {
+        if (!worldInit) return;
         //update gl in case of screen resize
-        //the framebufferopject is the frame being rendered
+        //the framebufferObject is the frame being rendered
         glViewport(0,0,framebufferObject()->width(),framebufferObject()->height());
 
+        //this is the updated data gathered from the synchronized phase
+
+        renderFrame();
     }
 
     /**
-     * turns the opbjects posistions into spheres and calculates the vao's for them (a thing that handles rendering)
+     * turns the objects posistions into spheres and calculates the vao's for them (a thing that handles rendering)
      *
      * @return
      */
-    int setUpVertices()
+    static int setUpVertices()
 {
     //*many of these comments are @qstorm's interpretation and could possibly be wrong
 
@@ -270,7 +312,7 @@ public:
     //     1, 2, 3   // second Triangle
     // };
 }
-    void renderFrame(const std::vector<object3d*>& inputWorld,const shader* currentShader, const glm::vec3 camPos, const glm::vec3 camDir,const  glm::vec3 camUp, const float FOV, const float aspect, const float zNear, const float zFar)
+    void renderFrame() const
     {
         //this sets the background color used when clearing
         glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
@@ -361,7 +403,7 @@ public:
 };
 
 
-QQuickFramebufferObject::Renderer *rendererGLS::createRenderer() const
+QQuickFramebufferObject::Renderer *RendererGLS::createRenderer() const
 {
     return new renderer;
 }
