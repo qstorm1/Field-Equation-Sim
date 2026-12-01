@@ -389,7 +389,7 @@ public:
         std::stringstream ss;
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
-                ss << *entries[i][j] << '\t';
+                ss << *expand(entries[i][j]) << "\t\t";
             }
             ss << '\n';
         }

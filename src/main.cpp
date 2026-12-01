@@ -143,20 +143,23 @@ int main() {
         variable z = SymEngine::symbol("z");
 
         Tensor4 metric{};
-        std::cout << "0 call\n";
-        metric.printTensor();
+        //std::cout << "0 call\n";
+        //metric.printTensor();
 
         Tensor4 EMT = Tensor4::getEnergyMomentumTensor(metric, true);
         Tensor4 Einstein = Tensor4::getEinsteinTensor(metric, EMT);
-        //Einstein.printTensor();
+        std::cout << "Einstein Tensor\n";
+        Einstein.printTensor();
 
         MetricSolver::Settings S;
         S.lo = {arr[0], arr[1], arr[2]};
         S.hi = {arr[3], arr[4], arr[5]};
-        S.verbose = true;
+        S.verbose = false;
+        auto cellsFor = [&](double L) { return static_cast<int>(std::ceil(3.0 * L / (2.0 * rMin))); };
+        S.cells = { cellsFor(S.hi[0] - S.lo[0]), cellsFor(S.hi[1] - S.lo[1]), cellsFor(S.hi[2] - S.lo[2]) };
 
         metric = MetricSolver::getMetric(Einstein, ct, x, y, z, S);
-        std::cout << "1 call\n";
+        std::cout << "\n\n1 call\n";
         metric.printTensor();
 
 
