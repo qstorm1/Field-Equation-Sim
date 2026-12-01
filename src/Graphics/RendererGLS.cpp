@@ -20,9 +20,9 @@ static World getWorld()
 static void initWorld(World world)
 {
     //object used for testing
-    object3d testObj = {(&world), 0, 0.5, 0, 2, 0.1, "test object M"};
-    testObj.setShape(0);
-    object3d testObj2 = {(&world), 2.0, 0, -3, 2, 1, "test object N"};
+    auto* testObj = new object3d(&world, 0, 0.5, 0, 2, 0.1, "test object M");
+    testObj->setShape(0);
+    auto* testObj2 = new object3d(&world, 2.0, 0, -3, 2, 1, "test object N");
 
     //readWorld();//TODO: reads the data from the world file and put it in starting world
 }
@@ -41,6 +41,7 @@ class renderer : public QQuickFramebufferObject::Renderer
     glm::vec3 camPos, camDir, camUp;
     float FOV, aspect, zNear, zFar;
     bool worldInit = false;
+    bool testMode1 = true;
 
 public:
 
@@ -330,13 +331,15 @@ public:
     void renderFrame() const
     {
         //this sets the background color used when clearing
-        glClearColor(60.0f, 0.0f, 0.0f, 10.0f);
+        glClearColor(1.0f, 0.0f, 1.0f, 1.0f);
         //this clears the color
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
 
-        currentShader->use();
 
+
+
+        currentShader->use();
 
 
         //current time
