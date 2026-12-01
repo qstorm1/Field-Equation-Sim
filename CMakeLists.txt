@@ -103,6 +103,7 @@ if(UNIX AND NOT APPLE)
             Qt6::Gui
             Qt6::Qml
             Qt6::Quick
+            Qt6::OpenGL
             #DOUBLE CHECK THIS WORKS PROPERLY ON LINUX
             symengine
 

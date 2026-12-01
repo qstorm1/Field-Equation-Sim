@@ -3,6 +3,8 @@
 
 //test symbol library   DOUBLE CHECK EVERYTHING WORKS ON LINUX
 //this library has random seg faults for whatever the fuck reason idk
+#include <QOpenGLContext>
+
 #include "configSym.h"
 
 using expression = SymEngine::RCP<const SymEngine::Basic>;
@@ -18,8 +20,11 @@ int main(int argc, char *argv[])
     QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL);
 
 
+
     //initializes the gui based on the command line arguments
     const QGuiApplication app(argc, argv);
+
+
 
     //The engine responsible for handling .qml files
     QQmlApplicationEngine engine;
@@ -54,6 +59,10 @@ int main(int argc, char *argv[])
 
     //readWorld();//TODO: reads the data from the world file and put it in starting world
     //initWorld(world);
+
+
+
+
 
 
     //load the .qml file into the engine

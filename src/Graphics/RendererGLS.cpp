@@ -1,6 +1,8 @@
 
 #include "RendererGLS.h"
 
+#include <QOpenGLContext>
+
 
 using World = std::vector<object3d*>;
 
@@ -46,12 +48,22 @@ public:
 
     renderer()
     {
-        currentShader = new shader(SHADER_DIR "vertex-shader", SHADER_DIR "fragment-shader");
-        //load glad into qt (written by AI)
-        gladLoadGLLoader([](const char* name)
+        //check if OpenGL is currently loaded (I think)
+        QOpenGLContext *context = QOpenGLContext::currentContext();
+        if (!context)
+        {
+            qFatal("Failed to create OpenGL context");
+        }
+
+        //load glad for OpenGL
+        int check = gladLoadGLLoader([](const char* name)
         {
             return reinterpret_cast<void*>(QOpenGLContext::currentContext()->getProcAddress(name));
         });
+
+        currentShader = new shader(SHADER_DIR "vertex-shader", SHADER_DIR "fragment-shader");
+        //load glad into qt (written by AI)
+
     }
 
     // ~renderer() override
@@ -100,6 +112,9 @@ public:
         //this is the updated data gathered from the synchronized phase
 
         renderFrame();
+
+        //render next frame
+        update();
     }
 
     /**
@@ -315,7 +330,7 @@ public:
     void renderFrame() const
     {
         //this sets the background color used when clearing
-        glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+        glClearColor(60.0f, 0.0f, 0.0f, 10.0f);
         //this clears the color
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
