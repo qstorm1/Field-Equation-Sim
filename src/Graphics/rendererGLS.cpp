@@ -1,9 +1,7 @@
-#include "rendererGLS.h"
 
 #include <glad/glad.h>
-#include "renderer.h"
+#include "rendererGLS.h"
 
-#include <QOpenGLContext>
 #include <QOpenGLContext>
 #include <QOpenGLFramebufferObject>
 #include <QQuickFramebufferObject>
@@ -17,32 +15,12 @@
 //make this an object that represents a buffer. this buffer contains all of the openGL info
 class renderer final : public QQuickFramebufferObject::Renderer
 {
-    //this is the world that the render thread has access to, it may only be edited inside the render thread or in synchronize()
-    std::vector<object3d*> renderWorld;
-
 public:
 
 
 
     renderer()
     {
-        //setup the initial renderer stuff
-
-        //TODO: set these to be the location saved to file
-        //the position the camera is at
-        cameraPos = glm::vec3(0.0f, 0.0f, 3.0f);
-        //the direction vector of the camera
-        cameraDirection = glm::vec3(0.0f, 0.0f, -1.0f);
-        //the vector pointing up from the camera
-        cameraUp = glm::vec3(0.0f, 1.0f, 0.0f);
-
-
-
-
-
-        //readWorld();//TODO: reads the data from the world file and put it in starting world
-
-
         //load glad into qt (written by AI)
         gladLoadGLLoader([](const char* name)
         {
@@ -50,23 +28,24 @@ public:
         });
     }
 
-    ~renderer() override
-    {
-        //code executed once the application closes (once the aboutToQuit signal is received)
-        //de-allocate remaining processes
-        glDeleteVertexArrays(1, &sphereVAO);
-        glDeleteBuffers(1, &sphereVBO);
-
-        //deletes all objects after window closes for test objects
-        object3d::deleteAllObjects(world);
-    }
+    // ~renderer() override
+    // {
+    //     //TODO make this happen on an exit signal
+    //     //code executed once the application closes (once the aboutToQuit signal is received)
+    //     //de-allocate remaining processes
+    //     glDeleteVertexArrays(1, &sphereVAO);
+    //     glDeleteBuffers(1, &sphereVBO);
+    //
+    //     //deletes all objects after window closes for test objects
+    //     //object3d::deleteAllObjects(world);
+    // }
 
     QOpenGLFramebufferObject *createFramebufferObject(const QSize &size) override
     {
         return new QOpenGLFramebufferObject(size.width(), size.height());
     }
 
-    //run when the gui thread and render thread are syncronized (for communicating between user interface and renderer)
+    //run when the gui thread and render thread are synchronized (for communicating between user interface and renderer)
     void synchronize(QQuickFramebufferObject* thing) override
     {
 
@@ -81,7 +60,12 @@ public:
 
     }
 
-    int setUpVertices(glm::vec3 objectPos)
+    /**
+     * turns the opbjects posistions into spheres and calculates the vao's for them (a thing that handles rendering)
+     *
+     * @return
+     */
+    int setUpVertices()
 {
     //*many of these comments are @qstorm's interpretation and could possibly be wrong
 
@@ -269,7 +253,7 @@ public:
     //glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 
 
-
+    //z-depth test (ask q if u want to know)
     glEnable(GL_DEPTH_TEST);
 
     return 0;
@@ -286,7 +270,7 @@ public:
     //     1, 2, 3   // second Triangle
     // };
 }
-    void runRenderLoop(const shader* currentShader)
+    void renderFrame(const std::vector<object3d*>& inputWorld,const shader* currentShader, const glm::vec3 camPos, const glm::vec3 camDir,const  glm::vec3 camUp, const float FOV, const float aspect, const float zNear, const float zFar)
     {
         //this sets the background color used when clearing
         glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
@@ -309,11 +293,11 @@ public:
 
         //Moves all the stuff to where the camera is, this is done using the magic lookAt matrix which I have already done the math for in other projects.
         //The first is the position vector (where the camera is) the second is where the camera is looking at, and the third is where the camera's up direction is.
-        auto transView = glm::lookAt(cameraPos,cameraPos+cameraDirection, cameraUp);
+        auto transView = glm::lookAt(camPos,camPos+camDir, camUp);
 
 
         //This makes far things smaller and large things larger. Also normalizes points for us :D
-        auto transProjection = glm::perspective(GlobalVariables::cameraFOV, GlobalVariables::aspectRatio, GlobalVariables::zNear,GlobalVariables::zFar);
+        auto transProjection = glm::perspective(FOV, aspect, zNear,zFar);
 
 
 
@@ -326,7 +310,7 @@ public:
 
 
         //loop through each object and render them
-        for (const object3d* objectPos : world)
+        for (const object3d* objectPos : inputWorld)
         {
             if (objectPos == nullptr) continue;
 

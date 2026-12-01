@@ -9,6 +9,15 @@ using variable = SymEngine::RCP<const SymEngine::Symbol>;
 
 
 
+static void initWorld(std::vector<object3d*> world);
+
+//values that are edited in the main thread (Tensors and stuff are calculated here)
+glm::vec3 cameraPos,cameraDirection,cameraUp;
+//the world system uses a double buffering system
+//world is either
+inline std::vector<object3d*> world;
+
+
 //argc represents the number of command line arguments and argv represents the arguments
 int main(int argc, char *argv[])
 {
@@ -34,6 +43,24 @@ int main(int argc, char *argv[])
             Qt::QueuedConnection);
 
 
+
+
+
+    //setup the initial renderer stuff
+
+    //TODO: set these to be the location saved to file
+    //the position the camera is at
+    cameraPos = glm::vec3(0.0f, 0.0f, 3.0f);
+    //the direction vector of the camera
+    cameraDirection = glm::vec3(0.0f, 0.0f, -1.0f);
+    //the vector pointing up from the camera
+    cameraUp = glm::vec3(0.0f, 1.0f, 0.0f);
+
+
+
+
+
+    //readWorld();//TODO: reads the data from the world file and put it in starting world
     initWorld(world);
 
 
@@ -60,6 +87,8 @@ static void initWorld(std::vector<object3d*> world)
     object3d testObj = {(&world), 0, 0.5, 0, 2, 0.1, "test object M"};
     testObj.setShape(0);
     object3d testObj2 = {(&world), 2.0, 0, -3, 2, 1, "test object N"};
+
+    //readWorld();//TODO: reads the data from the world file and put it in starting world
 }
 
 

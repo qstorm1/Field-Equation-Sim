@@ -155,6 +155,7 @@ elseif(WIN32 OR WIN64)
             src/Calculations/TensorMath.h
             src/Graphics/rendererGLS.cpp
             src/Graphics/rendererGLS.h
+            src/Object/world.h
     )
     target_include_directories(Gravitational_Lensing_Simulation PRIVATE dependencies/windows)
 

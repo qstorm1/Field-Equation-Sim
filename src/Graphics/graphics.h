@@ -1,9 +1,9 @@
 #include <cmath>
 
 //other things
-#include "GlobalVariables.h"
-#include "Object/object3d.h"
-#include "Shader/shader.h"
+#include "src/GlobalVariables.h"
+#include "src/Object/object3d.h"
+#include "src/Shader/shader.h"
 
 //include graphics library
 #include <glad/glad.h>

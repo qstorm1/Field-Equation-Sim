@@ -22,5 +22,3 @@
 
 
 
-static void initWorld(std::vector<object3d*> world);
-inline std::vector<object3d*> world;
