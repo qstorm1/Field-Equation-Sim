@@ -1,5 +1,5 @@
 
-#include "sphereRenderer.h"
+#include "SphereRenderer.h"
 
 #include <QOpenGLContext>
 
@@ -45,6 +45,8 @@ public:
         });
 
         currentShader = new shader(SHADER_DIR "vertex-shader", SHADER_DIR "fragment-shader");
+
+        setUpVertices();
         //load glad into qt (written by AI)
 
     }
@@ -90,9 +92,9 @@ public:
 
         //using the now updated data, we render the data from world in config.h and make sure no other threads are accessing it at the time.
         //this technically means the main thread can't update values until the rendering of this frame is done, so we have to make sure the render fps is lower
-        worldMutex.lock();
+
         renderFrame();
-        worldMutex.unlock();
+
 
 
         //render next frame
@@ -312,7 +314,7 @@ public:
     void renderFrame() const
     {
         //this sets the background color used when clearing
-        glClearColor(1.0f, 0.0f, 1.0f, 1.0f);
+        glClearColor(1.0f, 1.0f, 0.0f, 0.5f);
         //this clears the color
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
@@ -324,7 +326,7 @@ public:
 
 
         //current time
-        const double time = 1;//glfwGetTime();
+        const double time = QTime::currentTime().msec();//glfwGetTime();
         // float greenness = sin(time)/4.0f+0.5f;
         // int vertexColorLocation = glGetUniformLocation(currentShader->shaderProgram, "primaryColor");
         // glUniform4f(vertexColorLocation, 0.0f, greenness, 0.0f, 1.0f);
@@ -348,10 +350,10 @@ public:
 
 
 
-
+        worldMutex.lock();
 
         //loop through each object and render them
-        for (const object3d* objectPos : inputWorld)
+        for (const object3d* objectPos : world)
         {
             if (objectPos == nullptr) continue;
 
@@ -398,11 +400,12 @@ public:
 
 
         }
+        worldMutex.unlock();
     }
 };
 
 
-QQuickFramebufferObject::Renderer *sphereRenderer::createRenderer() const
+QQuickFramebufferObject::Renderer *SphereRenderer::createRenderer() const
 {
     return new renderer;
 }

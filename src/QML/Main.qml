@@ -10,7 +10,7 @@ Window {
     height: 480
     RowLayout {
         anchors.fill: parent
-        RendererGLS{
+        SphereRenderer{
             id:sim
             Layout.fillWidth: true
             Layout.fillHeight: true

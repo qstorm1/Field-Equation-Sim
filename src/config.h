@@ -46,20 +46,20 @@ inline World world;
  * Makes the world contains an object
  * @param world
  */
-static void initWorld(World world)
+static void initWorld(World* world)
 {
     //object used for testing
-    auto* testObj = new object3d(&world, 0, 0.5, 0, 2, 0.1, "test object M");
+    auto* testObj = new object3d(world, 0, 0.5, 0, 2, 0.1, "test object M");
     testObj->setShape(0);
-    auto* testObj2 = new object3d(&world, 2.0, 0, -3, 2, 1, "test object N");
+    auto* testObj2 = new object3d(world, 2.0, 0, -3, 2, 1, "test object N");
 
     //readWorld();//TODO: reads the data from the world file and put it in starting world
 }
 
 
-static void deleteWorld(World world)
+static void deleteWorld(const World* world)
 {
-    for (const object3d* obj : world)
+    for (const object3d* obj : *world)
     {
         delete obj;
     }
@@ -73,7 +73,7 @@ static void onClose()
     glDeleteVertexArrays(1, &sphereVAO);
     glDeleteBuffers(1, &sphereVBO);
     worldMutex.lock();
-    deleteWorld(world);
+    deleteWorld(&world);
     //deletes all objects after window closes for test objects
     object3d::deleteAllObjects(&world);
     worldMutex.unlock();

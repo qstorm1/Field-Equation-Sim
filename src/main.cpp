@@ -60,7 +60,7 @@ int main(int argc, char *argv[])
     //readWorld();//TODO: reads the data from the world file and put it in starting world
 
     worldMutex.lock();
-    initWorld(world);
+    initWorld(&world);
     worldMutex.unlock();
 
 
