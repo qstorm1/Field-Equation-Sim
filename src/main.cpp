@@ -4,12 +4,15 @@
 //test symbol library   DOUBLE CHECK EVERYTHING WORKS ON LINUX
 //this library has random seg faults for whatever the fuck reason idk
 #include <QOpenGLContext>
+#include <thread>
 
 #include "configSym.h"
 
 using expression = SymEngine::RCP<const SymEngine::Basic>;
 using variable = SymEngine::RCP<const SymEngine::Symbol>;
 
+
+void mainThread();
 
 
 //argc represents the number of command line arguments and argv represents the arguments
@@ -23,6 +26,7 @@ int main(int argc, char *argv[])
 
     //initializes the gui based on the command line arguments
     const QGuiApplication app(argc, argv);
+
 
 
 
@@ -53,16 +57,18 @@ int main(int argc, char *argv[])
     //the vector pointing up from the camera
     cameraUp = glm::vec3(0.0f, 1.0f, 0.0f);
 
-
-
-
-
     //readWorld();//TODO: reads the data from the world file and put it in starting world
-    //initWorld(world);
+
+    initWorld(world);
 
 
 
 
+
+    //start the primary loop thread
+    std::thread mainLoop(mainThread);
+
+    mainLoop.detach();
 
 
     //load the .qml file into the engine
@@ -71,11 +77,40 @@ int main(int argc, char *argv[])
 
 
     //begin the gui loop which will handle everything from now on
-    return QGuiApplication::exec();
+    QGuiApplication::exec();
+
+    //the code that happens after the gui loop
+
+    //clear world from memory
+    onClose();
+
+    return 0;
 
 }
 
 
+/**
+ * Everything that isn't rendering or user input happens on this function
+ */
+void mainThread(){
+    while (true)
+    {
+        //update world values
+        //update settings based on inputted updates
+        //update renderer only settings
+        //currently the plan is for the renderer to read the world through a mutex but eventually I want this system
+        //there is a "changelog" that connects object id to it's position.
+        //the renderer will take the previous frame, and the next frame, and will linearly interperlate the object based on the previous frames frame rate
+        //
+        if (1==1)
+            return;
+        else
+        {
+
+        }
+    }
+
+}
 
 
 

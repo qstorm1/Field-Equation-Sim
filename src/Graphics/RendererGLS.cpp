@@ -8,24 +8,11 @@ using World = std::vector<object3d*>;
 
 
 
-inline World world;
 static World getWorld()
 {
     return world;
 }
-/**
- * Initialize the starter world to the param
- * @param world
- */
-static void initWorld(World world)
-{
-    //object used for testing
-    auto* testObj = new object3d(&world, 0, 0.5, 0, 2, 0.1, "test object M");
-    testObj->setShape(0);
-    auto* testObj2 = new object3d(&world, 2.0, 0, -3, 2, 1, "test object N");
 
-    //readWorld();//TODO: reads the data from the world file and put it in starting world
-}
 
 
 
@@ -87,11 +74,7 @@ public:
     //run when the gui thread and render thread are synchronized (for communicating between user interface and renderer)
     void synchronize(QQuickFramebufferObject* thing) override
     {
-        if (!worldInit)
-        {
-            initWorld(world);
-            worldInit = true;
-        }
+        //TODO: make sure
         camPos=cameraPos;
         camDir=cameraDirection;
         camUp=cameraUp;
