@@ -1,5 +1,5 @@
 
-#include "RendererGLS.h"
+#include "sphereRenderer.h"
 
 #include <QOpenGLContext>
 
@@ -7,11 +7,6 @@
 using World = std::vector<object3d*>;
 
 
-
-static World getWorld()
-{
-    return world;
-}
 
 
 
@@ -23,7 +18,7 @@ static World getWorld()
 //make this an object that represents a buffer. this buffer contains all of the openGL info
 class renderer : public QQuickFramebufferObject::Renderer
 {
-    World inputWorld;
+
     shader* currentShader;
     glm::vec3 camPos, camDir, camUp;
     float FOV, aspect, zNear, zFar;
@@ -54,18 +49,11 @@ public:
 
     }
 
-    // ~renderer() override
-    // {
-    //     //TODO make this happen on an exit signal
-    //     //code executed once the application closes (once the aboutToQuit signal is received)
-    //     //de-allocate remaining processes
-    //     glDeleteVertexArrays(1, &sphereVAO);
-    //     glDeleteBuffers(1, &sphereVBO);
-    //
-    //     //deletes all objects after window closes for test objects
-    //     //object3d::deleteAllObjects(world);
-    // }
+    //TODO
+    void changeCurrentShader();
 
+
+    //handle onresize
     QOpenGLFramebufferObject *createFramebufferObject(const QSize &size) override
     {
         return new QOpenGLFramebufferObject(size.width(), size.height());
@@ -78,24 +66,34 @@ public:
         camPos=cameraPos;
         camDir=cameraDirection;
         camUp=cameraUp;
-        inputWorld=getWorld();
         FOV = GlobalVariables::cameraFOV;
         zNear = GlobalVariables::zNear;
         zFar = GlobalVariables::zFar;
         aspect=GlobalVariables::aspectRatio;
     }
 
+    /**
+     * checks if the main thread has updated the world values,
+     */
+    static void checkWorldUpdate()
+    {
+
+    }
+
     //ran every tick in the rendering thread
     void render() override
     {
-        if (!worldInit) return;
+        //wait for the world to be available before rendering
         //update gl in case of screen resize
         //the framebufferObject is the frame being rendered
         glViewport(0,0,framebufferObject()->width(),framebufferObject()->height());
 
-        //this is the updated data gathered from the synchronized phase
-
+        //using the now updated data, we render the data from world in config.h and make sure no other threads are accessing it at the time.
+        //this technically means the main thread can't update values until the rendering of this frame is done, so we have to make sure the render fps is lower
+        worldMutex.lock();
         renderFrame();
+        worldMutex.unlock();
+
 
         //render next frame
         update();
@@ -404,7 +402,7 @@ public:
 };
 
 
-QQuickFramebufferObject::Renderer *RendererGLS::createRenderer() const
+QQuickFramebufferObject::Renderer *sphereRenderer::createRenderer() const
 {
     return new renderer;
 }

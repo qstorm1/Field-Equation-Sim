@@ -59,8 +59,9 @@ int main(int argc, char *argv[])
 
     //readWorld();//TODO: reads the data from the world file and put it in starting world
 
+    worldMutex.lock();
     initWorld(world);
-
+    worldMutex.unlock();
 
 
 
@@ -94,14 +95,47 @@ int main(int argc, char *argv[])
  */
 void mainThread(){
     while (true)
-    {
-        //update world values
-        //update settings based on inputted updates
-        //update renderer only settings
-        //currently the plan is for the renderer to read the world through a mutex but eventually I want this system
-        //there is a "changelog" that connects object id to it's position.
-        //the renderer will take the previous frame, and the next frame, and will linearly interperlate the object based on the previous frames frame rate
-        //
+    {   /*
+        update world values
+        update settings based on inputted updates
+        update renderer only settings
+        currently the plan is for the renderer to read the world through a mutex but eventually I want this system:
+        there is a "changelog" that connects object id to it's position.
+        the renderer will take the previous frame, and the next frame, and will linearly interperlate the object based on the previous frames frame rate
+        Whenever an object is created, it updates the render thread and main threads world objects.
+        in the synchronize() it will
+        a
+
+
+        thread one gui
+        no data received
+        data sent (main):
+            updated settings
+            new user positions (will handle frame rate based movement inside)
+            new camera positions (will handle frame rate based movement inside)
+            object creation and deletion calls()
+
+        thread two renderer
+        data received:
+            updates to object creation/deleting
+            updates to object positions
+            updates to camera movement and user position
+            updates to settings: FOV, Speed, Frame rate etc
+        no data sent
+
+        thread three main
+        data received:
+
+        data sent:
+            new object positions
+            some set of lines or equation to render?
+
+
+
+        future updates:
+        in thread two linear interprolation
+
+        */
         if (1==1)
             return;
         else

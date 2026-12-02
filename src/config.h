@@ -27,7 +27,20 @@
 using World = std::vector<object3d*>;
 
 inline std::atomic<bool> running(false);
+
+//WHENEVER EDITING world YOU MUST RUN worldMutex.lock() FIRST AND THEN WHEN YOUR DONE READING/WRITING VALUES USE worldMutex.unlock()
+inline std::mutex worldMutex;
 inline World world;
+
+//I could do this ig but we can just use worldMutex.lock() and .unlock() whenever editing world
+// template <typename T>
+// static T useWorld(std::function<T()>)
+// {
+//     worldMutex.lock();
+//
+//     worldMutex.unlock();
+// }
+
 /**
  * Initialize the starter world to the param
  * Makes the world contains an object
@@ -57,5 +70,11 @@ static void deleteWorld(World world)
  */
 static void onClose()
 {
+    glDeleteVertexArrays(1, &sphereVAO);
+    glDeleteBuffers(1, &sphereVBO);
+    worldMutex.lock();
     deleteWorld(world);
+    //deletes all objects after window closes for test objects
+    object3d::deleteAllObjects(&world);
+    worldMutex.unlock();
 }
