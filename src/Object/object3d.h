@@ -35,12 +35,15 @@ constexpr double lambda = 1.1e-52;
 
 //this should be in a .cpp file
 class object3d {
-
     //track object ID in case we need that or something
     static inline unsigned int totalIDs = 0;
     //tracks current ID's of each object
 
+    //lowkey might not need this
     static inline double MinX, MaxX, MinY, MaxY, MinZ, MaxZ;
+
+    //need min radius to determine cell size
+    static inline double rMin;
 
 
     //declare attributes
@@ -136,6 +139,8 @@ public:
 
             if (z<MinZ) MinZ = z;
             else if (z>MaxZ) MaxZ = z;
+
+            if (radius<rMin) rMin = radius;
         }else {
             //std::cout << "Called default ";
             MinX = x;
@@ -144,6 +149,7 @@ public:
             MaxX = x;
             MaxY = y;
             MaxZ = z;
+            rMin = radius;
         }
 
     }
@@ -178,12 +184,25 @@ public:
     glm::vec3 calculateGravitationalField(const std::vector<object3d*>* world) const {
         glm::vec3 total(0.0, 0.0, 0.0);
         //adds each force vector to total
-        for (object3d* obj: *world) {
+        for (const object3d* obj: *world) {
             if (obj->getID() == id) continue;
             const glm::vec3 force = calculateNewtonForceVector(*obj);
             total+=force;
         }
         return total;
+    }
+
+    static double calculateForcePotential(const std::vector<object3d*>& world, const double x, const double y, const double z) {
+        //new world for test object to not have collision
+        double potential = 0;
+        for (const object3d* object : world) {
+            //calculates using newtonian force formula
+            const double dx = x - object->getX(), dy = y - object->getY(), dz = z - object->getZ();
+            const double r = object->getRadius();                  // smoothing length
+            potential -= G * object->getMass() / std::sqrt(dx*dx + dy*dy + dz*dz + r*r);
+        }
+        potential *= -1;
+        return potential;
     }
 
     //returns net acceleration on the object
@@ -246,8 +265,10 @@ public:
 
     //setter functions
 
-    void setX(const std::vector<object3d*>& world,double n) {
+    void setX(const std::vector<object3d*>& world, const double n) {
         const double oldX = x;
+        if (n < MinX) MinX = n;
+        else if (n > MaxX) MaxX = n;
         x = n;
         //throw exception if 2 objects overlap
         try
@@ -257,11 +278,15 @@ public:
         catch (const std::invalid_argument& e)
         {
             x = oldX;
+            MinX = oldX;
+            MaxX = oldX;
         }
     }
 
-    void setY(const std::vector<object3d*>& world,double n) {
+    void setY(const std::vector<object3d*>& world, const double n) {
         const double oldY = y;
+        if (n < MinY) MinY = n;
+        else if (n > MaxY) MaxY = n;
         y = n;
         //throw exception if 2 objects overlap
         try
@@ -271,11 +296,15 @@ public:
         catch (const std::invalid_argument& e)
         {
             y = oldY;
+            MinY = oldY;
+            MaxY = oldY;
         }
     }
 
-    void setZ(const std::vector<object3d*>& world,double n) {
+    void setZ(const std::vector<object3d*>& world, const double n) {
         const double oldZ = z;
+        if (n < MinZ) MinZ = n;
+        else if (n > MaxZ) MaxZ = n;
         z = n;
         //throw exception if 2 objects overlap during
         try
@@ -285,12 +314,16 @@ public:
         catch (const std::invalid_argument& e)
         {
             z=oldZ;
+            MinZ = oldZ;
+            MaxZ = oldZ;
         }
     }
 
     void setRadius(const std::vector<object3d*>& world, const double n) {
         const double oldRadius = radius;
         radius = n;
+        //ToDO: check for min radius resizing
+        if (n < rMin) rMin = n;
         //throw exception if 2 objects overlap during
         try
         {
@@ -299,6 +332,7 @@ public:
         catch (const std::invalid_argument& e)
         {
             radius = oldRadius;
+            rMin = oldRadius;
         }
     }
 
@@ -481,6 +515,10 @@ public:
 
     static double getVolume() {
         return (MaxX-MinX) * (MaxY-MinY) * (MaxZ-MinZ);
+    }
+
+    static double getRMin() {
+        return rMin;
     }
 
 
