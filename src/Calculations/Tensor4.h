@@ -407,7 +407,7 @@ public:
     }
 
     //addition and subtraction of tensors (index per index)
-    Tensor4& operator+(const Tensor4 &other) const{
+    Tensor4 operator+(const Tensor4 &other) const{
         Tensor4 result(this->name, this->coordinateSystem, this->CoV, this->CtrV);
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
@@ -417,7 +417,7 @@ public:
         return result;
     }
 
-    Tensor4& operator-(const Tensor4 &other) const{
+    Tensor4 operator-(const Tensor4 &other) const{
         Tensor4 result(this->name, this->coordinateSystem, this->CoV, this->CtrV);
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
@@ -428,7 +428,7 @@ public:
     }
 
     //multiplication and division by a scalar
-    Tensor4& operator*(const double n) const{
+    Tensor4 operator*(const double n) const{
         Tensor4 result(this->name, this->coordinateSystem, this->CoV, this->CtrV);
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
@@ -438,7 +438,7 @@ public:
         return result;
     }
 
-    Tensor4& operator/(const double n) const{
+    Tensor4 operator/(const double n) const{
         Tensor4 result(this->name, this->coordinateSystem, this->CoV, this->CtrV);
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
@@ -449,7 +449,7 @@ public:
     }
 
     //multiplication and division by a scalar
-    Tensor4& operator*(const expression& n) const{
+    Tensor4 operator*(const expression& n) const{
         Tensor4 result(this->name, this->coordinateSystem, this->CoV, this->CtrV);
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
@@ -459,7 +459,7 @@ public:
         return result;
     }
 
-    Tensor4& operator/(const expression& n) const{
+    Tensor4 operator/(const expression& n) const{
         Tensor4 result(this->name, this->coordinateSystem, this->CoV, this->CtrV);
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
