@@ -128,77 +128,46 @@ int main() {
     try {
 
 
-        object3d m{&world, 100, 100, 100, 1};
+        object3d m{&world, -10, 10, 100, 100};
         object3d n{&world, -100, -100, -100, 1};
-
-        auto arr = object3d::getRange();
-
-        // for (double d: arr) {
-        //     std::cout << d << ' ';
-        // }
 
         variable ct = SymEngine::symbol("ct");
         variable x = SymEngine::symbol("x");
         variable y = SymEngine::symbol("y");
         variable z = SymEngine::symbol("z");
-
-        Tensor4 metric{"evolved","evolved", 2, 0};
-
-        double phi = object3d::calculateForcePotential(world, arr[3]-arr[0], arr[4]-arr[1], arr[5]-arr[2]);
-        std::cout << "phi: " << phi <<' ';
-
-        metric.entries[0][0] = SymEngine::real_double(1+2*phi/(pow(c,2)));
-        metric.entries[1][1] = SymEngine::real_double(-1+2*phi/(pow(c,2)));
-        metric.entries[2][2] = SymEngine::real_double(-1+2*phi/(pow(c,2)));
-        metric.entries[3][3] = SymEngine::real_double(-1+2*phi/(pow(c,2)));
         //std::cout << "0 call\n";
         //metric.printTensor();
 
 
-        Tensor4 EMT = Tensor4::getEnergyMomentumTensor(metric, true);
+        //number of cells per axis. High number = high runtime
+        //has to be greater than 8
+        //>32 it becomes pretty slow
+        int L = 32;
+
+        auto plan = MetricSolver::planGrid(world, L);
+        Tensor4 metric   = MetricSolver::weakFieldMetric(world, x, y, z, "Minkowski", plan.smoothing);
+        Tensor4 EMT      = Tensor4::getEnergyMomentumTensor(metric, x, y, z, plan.smoothing);   // one tensor for all objects
         Tensor4 Einstein = Tensor4::getEinsteinTensor(metric, EMT);
-        std::cout << "Einstein Tensor\n";
+        //std::cout << "Einstein Tensor\n";
         //Einstein.printTensor();
+        MetricSolver::Settings S = plan.settings;  S.initialData = metric;
+        auto result = MetricSolver::solve(Einstein, ct, x, y, z, S);    // once per time step, not once per object
+
+        for (const object3d* o : world) {
+            Tensor4 g = MetricSolver::metricAroundBody(result, *o, ct, x, y, z, plan.smoothing);
+            g.printTensor();
+        }
 
 
-        MetricSolver::Settings S;
-        S.lo = {arr[0], arr[1], arr[2]};
-        S.hi = {arr[3], arr[4], arr[5]};
-        //S.initialData = metric;
-
-
-
-        //S.verbose = true;
-
-        //DO NOT RUN THIS WITH A SMALL NUMBER
-        //ToDo: get a memory efficient formula for this value
-        double scale = 100.0;
-
-        //calculate number of cells needed for each axis NOT MEMORY EFFICIENT YET
-        auto cellsFor = [&](double L) { return static_cast<int>(std::ceil(3.0 * L / (scale * object3d::getRMin()))); };
-        S.cells = { cellsFor(S.hi[0] - S.lo[0]), cellsFor(S.hi[1] - S.lo[1]), cellsFor(S.hi[2] - S.lo[2]) };
-
-        //I better fix the speed of this
-        metric = MetricSolver::getMetric(Einstein, ct, x, y, z, S);
-
-
-        std::cout << "\n\n1 call\n";
-        metric.printTensor();
-        std::cout << S.cells[0] << ' ' << S.cells[1] << ' ' << S.cells[2] << ' ';
-
-
-        //std::cout << object3d::getVolume();
 
     }catch (const std::out_of_range &e) {
         logError(e);
         return 2;
     }catch(const std::invalid_argument& e) {
         logError(e);
-        std::cout << e.what();
         return 1;
     }catch(std::exception &e) {
         logError(e);
-        std::cout << e.what();
         return -2;
     }catch(...){
         logError();

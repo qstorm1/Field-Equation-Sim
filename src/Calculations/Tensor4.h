@@ -264,6 +264,77 @@ public:
         return EM;
     }
 
+    //calculates the LOCAL energy momentum tensor, an energy density
+    //every object's contribution is multiplied by a weight W_a(x,y,z)
+    static Tensor4 getEnergyMomentumTensor(const Tensor4& metric, const variable& x, const variable& y, const variable& z, double smoothing = 0.0) {
+
+        //calculates determinant
+        //needs conversion to tensor math matrix
+        tensorMath::matrix m(4, std::vector<expression>(4));
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                m[i][j] = metric.entries[i][j];
+            }
+        }
+
+        const expression gDet = tensorMath::determinant(m);
+        const expression sqrtNegG = SymEngine::sqrt(SymEngine::neg(gDet));
+
+        //create dummy tensor
+        Tensor4 EM("Energy-Momentum Tensor", metric.coordinateSystem, 0, 2);
+
+        //loops for every object a
+        for (size_t a = 0; a < world.size(); a++) {
+            const auto& obj = world[a];
+
+            //creates "4-vector" of c and coordinate velocities
+            //technically speaking not a 4-vector
+            const expression V[4] = {
+                SymEngine::integer(c),
+                SymEngine::real_double(obj->getVx()),
+                SymEngine::real_double(obj->getVy()),
+                SymEngine::real_double(obj->getVz())
+            };
+
+            //calculates numerator for each object
+            expression interval = SymEngine::zero;
+            for (int alpha = 0; alpha < 4; alpha++) {
+                for (int beta = 0; beta < 4; beta++) {
+                    interval = SymEngine::add(interval,
+                        SymEngine::mul(metric.entries[alpha][beta],
+                                       SymEngine::mul(V[alpha], V[beta])));
+                }
+            }
+            //calculates denominator for each object
+            expression denominator = SymEngine::mul(sqrtNegG, SymEngine::sqrt(interval));
+
+            //weight of this object at (x,y,z):  W = 3/(4 pi rs^3) * (1 + s^2/rs^2)^(-5/2),  s = distance to the object
+            const double rs = std::max(obj->getRadius(), smoothing);
+            const expression dx = SymEngine::sub(x, SymEngine::real_double(obj->getX()));
+            const expression dy = SymEngine::sub(y, SymEngine::real_double(obj->getY()));
+            const expression dz = SymEngine::sub(z, SymEngine::real_double(obj->getZ()));
+            const expression s2 = SymEngine::add(SymEngine::add(SymEngine::mul(dx, dx), SymEngine::mul(dy, dy)), SymEngine::mul(dz, dz));
+            const expression bracket = SymEngine::add(SymEngine::integer(1), SymEngine::div(s2, SymEngine::real_double(rs * rs)));
+            const expression weight = SymEngine::mul(SymEngine::real_double(3.0 / (4.0 * std::acos(-1.0) * rs * rs * rs)),
+                                                     SymEngine::pow(bracket, SymEngine::rational(-5, 2)));
+
+            //adds each component of the EMT (times the weight instead of dividing by a volume afterwards)
+            for (int i = 0; i < 4; i++) {
+                for (int j = 0; j < 4; j++) {
+                    expression numerator = SymEngine::mul(SymEngine::integer(c),
+                                               SymEngine::mul(SymEngine::real_double(obj->getMass()),
+                                                   SymEngine::mul(V[i], V[j])));
+
+                    EM.entries[i][j] = SymEngine::add(EM.entries[i][j],
+                                                      SymEngine::mul(weight, SymEngine::div(numerator, denominator)));
+                }
+            }
+        }
+
+        return EM;
+    }
+
+
     //calculates Christoffel Symbols of covariant tensors
     static std::array<Tensor4*, 4> getChristoffelSymbols(const Tensor4 &metric, const variable &C1, const variable &C2, const variable &C3, const variable &C4) {
         //seeds array of variables
