@@ -90,3 +90,5 @@ Tue Nov 03 16:16:35 2026
  Symbol cannot be evaluated.
 Tue Nov 03 16:17:02 2026
  Symbol cannot be evaluated.
+Thu Dec 03 20:16:05 2026
+ objects cannot overlap: overlapping with: unnamed3 id: 3

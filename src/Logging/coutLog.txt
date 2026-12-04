@@ -1659,3 +1659,35 @@ Tue Nov 17 17:31:42 2026
 Destroyed object: 2
 Tue Nov 17 17:31:42 2026
 Destroyed object: 1
+Thu Dec 03 20:15:19 2026
+1.0 - 2.33299705191852e-33*ct**2		0.0		0.0		0.0		
+0.0		-1.0 - 7.88753793764742e-17*ct - 7.77665683972841e-34*ct**2		0.0		0.0		
+0.0		0.0		-1.0 - 7.88753793764742e-17*ct - 7.77665683972841e-34*ct**2		0.0		
+0.0		0.0		0.0		-1.0 - 7.88753793764742e-17*ct - 7.77665683972841e-34*ct**2		
+Thu Dec 03 20:15:19 2026
+Destroyed object: 4
+Thu Dec 03 20:15:19 2026
+Destroyed object: 3
+Thu Dec 03 20:15:19 2026
+Destroyed object: 2
+Thu Dec 03 20:15:19 2026
+Destroyed object: 1
+Thu Dec 03 20:15:44 2026
+1.0 - 2.33299705191852e-33*ct**2		0.0		0.0		0.0		
+0.0		-1.0 - 7.88753793764742e-17*ct - 7.77665683972841e-34*ct**2		0.0		0.0		
+0.0		0.0		-1.0 - 7.88753793764742e-17*ct - 7.77665683972841e-34*ct**2		0.0		
+0.0		0.0		0.0		-1.0 - 7.88753793764742e-17*ct - 7.77665683972841e-34*ct**2		
+Thu Dec 03 20:15:44 2026
+Destroyed object: 4
+Thu Dec 03 20:15:44 2026
+Destroyed object: 3
+Thu Dec 03 20:15:44 2026
+Destroyed object: 2
+Thu Dec 03 20:15:44 2026
+Destroyed object: 1
+Thu Dec 03 20:16:05 2026
+Destroyed object: 3
+Thu Dec 03 20:16:05 2026
+Destroyed object: 2
+Thu Dec 03 20:16:05 2026
+Destroyed object: 1

@@ -142,15 +142,15 @@ int main() {
         variable y = SymEngine::symbol("y");
         variable z = SymEngine::symbol("z");
 
-        Tensor4 metric{"a","b", 2, 0};
+        Tensor4 metric{"evolved","evolved", 2, 0};
 
         double phi = object3d::calculateForcePotential(world, arr[3]-arr[0], arr[4]-arr[1], arr[5]-arr[2]);
         std::cout << "phi: " << phi <<' ';
 
         metric.entries[0][0] = SymEngine::real_double(1+2*phi/(pow(c,2)));
-        metric.entries[1][1] = SymEngine::real_double(1-2*phi/(pow(c,2)));
-        metric.entries[2][2] = SymEngine::real_double(1-2*phi/(pow(c,2)));
-        metric.entries[3][3] = SymEngine::real_double(1-2*phi/(pow(c,2)));
+        metric.entries[1][1] = SymEngine::real_double(-1+2*phi/(pow(c,2)));
+        metric.entries[2][2] = SymEngine::real_double(-1+2*phi/(pow(c,2)));
+        metric.entries[3][3] = SymEngine::real_double(-1+2*phi/(pow(c,2)));
         //std::cout << "0 call\n";
         //metric.printTensor();
 
@@ -164,7 +164,7 @@ int main() {
         MetricSolver::Settings S;
         S.lo = {arr[0], arr[1], arr[2]};
         S.hi = {arr[3], arr[4], arr[5]};
-        S.initialData = metric;
+        //S.initialData = metric;
 
 
 
@@ -183,7 +183,7 @@ int main() {
 
 
         std::cout << "\n\n1 call\n";
-        //metric.printTensor();
+        metric.printTensor();
         std::cout << S.cells[0] << ' ' << S.cells[1] << ' ' << S.cells[2] << ' ';
 
 
@@ -194,6 +194,7 @@ int main() {
         return 2;
     }catch(const std::invalid_argument& e) {
         logError(e);
+        std::cout << e.what();
         return 1;
     }catch(std::exception &e) {
         logError(e);
