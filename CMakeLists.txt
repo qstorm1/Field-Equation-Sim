@@ -93,7 +93,7 @@ if(UNIX AND NOT APPLE)
                 src/Graphics/SphereRenderer.cpp
             RESOURCES
                 assets/gui/create-new-object-icon.png
-                assets/gui/settings-icon.jpg
+                assets/gui/settings-icon.png
     )
 
 

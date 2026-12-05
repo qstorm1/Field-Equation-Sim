@@ -9,9 +9,9 @@ Window {
     id: "window"
 
     //TODO: make these change like clion boxes
-    //global variables
-    property double sideBarWidth: 1/4
-    property double upBarHeight: 1/20
+    //global variables, these are all ratios so I wouldn't recommend editting them unless you know what your doing
+    property double sideBarWidth: 1/3
+    property double upBarHeight: 1/14
     property double borderGUI: 1/40
     property int thingSizes: 30
 
@@ -42,6 +42,7 @@ Window {
             width:parent.width
             height:parent.height*upBarHeight
             color:"gray"
+            border.color:"black"
             Button {
                 id:createNewItem
                 background: Rectangle {
@@ -57,6 +58,22 @@ Window {
                 y:2
                 width:topBox.height-4
                 height:topBox.height-4
+            }
+            Button {
+                id:settings
+                background: Rectangle {
+                    color: parent.down ? "#5f5f5f" : (parent.hovered ? "#8e8b8b" : "#afafaf")
+                    Image {
+                        anchors.fill: parent
+                        source: "../../assets/gui/settings-icon.png"
+                        fillMode:Image.Stretch
+                    }
+                }
+                x:topBox.width-topBox.height-2
+                y:2
+                width:topBox.height-4
+                height:topBox.height-4
+
             }
 
         }
