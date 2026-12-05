@@ -1,6 +1,8 @@
 #ifndef GLOABLVARIBLES_H
 #define GLOABLVARIBLES_H
 
+#include "Object/object3d.h"
+
 //I moved world to GlobalVariables so I can use it in my other classes
 inline std::vector<object3d*> world;
 

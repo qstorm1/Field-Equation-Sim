@@ -65,6 +65,7 @@ if(UNIX AND NOT APPLE)
             src/Shader/shader.h
             src/Shader/shader.cpp
             src/Calculations/TensorMath.h
+            src/Calculations/Tensor4.cpp
     )
     target_link_libraries(Gravitational_Lensing_Simulation PUBLIC
             glfw
@@ -112,6 +113,7 @@ elseif(WIN32 OR WIN64)
             src/Shader/shader.h
             dependencies/windows/glad/glad.c
             src/Calculations/TensorMath.h
+            src/Calculations/Tensor4.cpp
     )
     target_include_directories(Gravitational_Lensing_Simulation PRIVATE dependencies/windows)
 

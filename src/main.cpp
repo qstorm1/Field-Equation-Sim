@@ -129,7 +129,9 @@ int main() {
 
 
         object3d m{&world, -10, 10, 100, 100};
-        object3d n{&world, -100, -100, -100, 1};
+        object3d n{&world, -1000, -100, -100, 1};
+        object3d o{&world, -100, -10, -100, 1};
+        object3d p{&world, -100, -100, -10, 1};
 
         variable ct = SymEngine::symbol("ct");
         variable x = SymEngine::symbol("x");
@@ -142,7 +144,7 @@ int main() {
         //number of cells per axis. High number = high runtime
         //has to be greater than 8
         //>32 it becomes pretty slow
-        int L = 32;
+        int L = 8;
 
         auto plan = MetricSolver::planGrid(world, L);
         Tensor4 metric   = MetricSolver::weakFieldMetric(world, x, y, z, "Minkowski", plan.smoothing);
