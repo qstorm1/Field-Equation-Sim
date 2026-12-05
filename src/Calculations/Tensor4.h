@@ -117,16 +117,8 @@ public:
 
     Tensor4 operator/(double n) const;
 
-    //multiplication and division by a scalar
-    Tensor4 operator*(const expression& n) const{
-        Tensor4 result(this->name, this->coordinateSystem, this->CoV, this->CtrV);
-        for (int i = 0; i < 4; i++) {
-            for (int j = 0; j < 4; j++) {
-                result.entries[i][j] = SymEngine::mul(this->entries[i][j], n) ;
-            }
-        }
-        return result;
-    }
+    //multiplication and division by a scalar expressions
+    Tensor4 operator*(const expression& n) const;
 
     Tensor4 operator/(const expression& n) const;
 

@@ -462,6 +462,16 @@ Tensor4 Tensor4::operator/(const double n) const{
     return result;
 }
 
+Tensor4 Tensor4::operator*(const expression& n) const{
+    Tensor4 result(this->name, this->coordinateSystem, this->CoV, this->CtrV);
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            result.entries[i][j] = SymEngine::mul(this->entries[i][j], n) ;
+        }
+    }
+    return result;
+}
+
 Tensor4 Tensor4::operator/(const expression& n) const{
     Tensor4 result(this->name, this->coordinateSystem, this->CoV, this->CtrV);
     for (int i = 0; i < 4; i++) {
