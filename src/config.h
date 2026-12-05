@@ -1,4 +1,7 @@
+
 #pragma once
+
+#define GLM_ENABLE_EXPERIMENTAL
 
 //include our own headers
 #include "Logging/logger.h"
