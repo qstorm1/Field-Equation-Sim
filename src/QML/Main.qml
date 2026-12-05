@@ -44,17 +44,18 @@ Window {
             color:"gray"
             Button {
                 id:createNewItem
-                Text{
-                    text: "test"
-                    color:"red"
-                }
                 background: Rectangle {
-                    color: parent.down ? "red" : "green"
+                    color: parent.down ? "#5f5f5f" : (parent.hovered ? "#8e8b8b" : "#afafaf")
+                    Image{
+                        anchors.fill: parent
+                        source: "../../assets/gui/create-new-object-icon.png"
+                        fillMode:Image.Stretch
+                    }
 
                 }
                 x:2
                 y:2
-                width:topBox.width-4
+                width:topBox.height-4
                 height:topBox.height-4
             }
 
@@ -86,9 +87,9 @@ Window {
                 }
 
             }
-            Column{
-                id: objectEditting
-            }
+            //Column{
+            //    id: objectEditting
+            //}
         }
 
     }

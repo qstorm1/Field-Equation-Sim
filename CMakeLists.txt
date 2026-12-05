@@ -89,8 +89,11 @@ if(UNIX AND NOT APPLE)
             QML_FILES
                 src/QML/Main.qml
             SOURCES
-            src/Graphics/SphereRenderer.h
-            src/Graphics/SphereRenderer.cpp
+                src/Graphics/SphereRenderer.h
+                src/Graphics/SphereRenderer.cpp
+            RESOURCES
+                assets/gui/create-new-object-icon.png
+                assets/gui/settings-icon.jpg
     )
 
 
