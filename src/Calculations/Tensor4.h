@@ -50,7 +50,7 @@ class Tensor4 {
 public:
     std::string name;
     expression entries[4][4];
-    Tensor4(const std::string &name, const std::string &coordinateSystem, const unsigned short Co, const unsigned short Ctr);
+    Tensor4(const std::string &name, const std::string &coordinateSystem, unsigned short Co, unsigned short Ctr);
 
     Tensor4();
 
@@ -64,13 +64,13 @@ public:
 
     //Converts to a usable mat4 for rendering if necessary
     //TODO: replace with LambdaVisitor
-    [[nodiscard]] glm::mat4 toMat4(const variable &C1, const variable &C2, const variable &C3, const variable &C4,const double n1, const double n2, const double n3, const double n4) const;
+    [[nodiscard]] glm::mat4 toMat4(const variable &C1, const variable &C2, const variable &C3, const variable &C4, double n1,  double n2,  double n3, double n4) const;
 
     //gets partial derivative of tensor
     [[nodiscard]]tensorMath::matrix derivative(const variable &V) const;
 
     //takes covariant derivative of tensor respect to a variable (covariant tensors only)
-    [[nodiscard]]Tensor4 covariantDerivative(const Tensor4 &metric, const variable &C1, const variable &C2, const variable &C3, const variable &C4, const int V) const;
+    [[nodiscard]]Tensor4 covariantDerivative(const Tensor4 &metric, const variable &C1, const variable &C2, const variable &C3, const variable &C4,  int V) const;
 
     //calculates the average energy momentum tensor over the entire spacetime
     //formula listed in bibliography
@@ -113,9 +113,9 @@ public:
     Tensor4 operator-(const Tensor4 &other) const;
 
     //multiplication and division by a scalar
-    Tensor4 operator*(const double n) const;
+    Tensor4 operator*(double n) const;
 
-    Tensor4 operator/(const double n) const;
+    Tensor4 operator/(double n) const;
 
     //multiplication and division by a scalar
     Tensor4 operator*(const expression& n) const{

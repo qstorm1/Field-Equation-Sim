@@ -130,8 +130,8 @@ int main() {
 
         object3d m{&world, -10, 10, 100, 100};
         object3d n{&world, -1000, -100, -100, 1};
-        object3d o{&world, -100, -10, -100, 1};
-        object3d p{&world, -100, -100, -10, 1};
+        object3d p{&world, -100, -10, -100, 1};
+        object3d q{&world, -100, -100, -10, 1};
 
         variable ct = SymEngine::symbol("ct");
         variable x = SymEngine::symbol("x");
@@ -159,6 +159,8 @@ int main() {
             Tensor4 g = MetricSolver::metricAroundBody(result, *o, ct, x, y, z, plan.smoothing);
             g.printTensor();
         }
+
+        auto me = metric.covariantDerivative(metric, ct, x, y, z, 1);
 
 
 

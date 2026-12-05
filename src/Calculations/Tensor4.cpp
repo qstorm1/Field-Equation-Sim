@@ -145,6 +145,9 @@ Tensor4& Tensor4::convertCoordinates(const std::string & newCoordinateSystem, co
             T.entries[a][b] = SymEngine::sub(D[a][b], term);
         }
     }
+    for (const auto s : symbols) {
+        delete s;
+    }
     return T;
 }
 
@@ -348,7 +351,7 @@ Tensor4 Tensor4::getRicciTensor(const Tensor4 &metric, const variable &C1, const
             Ricci.entries[i][j] = sum;
         }
     }
-    for (Tensor4* symbol : symbols) symbol->~Tensor4();
+    for (const Tensor4* symbol : symbols) delete symbol;
     return Ricci;
 }
 
