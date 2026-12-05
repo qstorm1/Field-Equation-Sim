@@ -5,24 +5,92 @@ import GravitationalLensingSimulationURI
 
 
 Window {
+
+    id: "window"
+
+    //TODO: make these change like clion boxes
+    //global variables
+    property double sideBarWidth: 1/4
+    property double upBarHeight: 1/20
+    property double borderGUI: 1/40
+    property int thingSizes: 30
+
+
+
+    color: "black"
     visible: true
     width: 720
     height: 480
-    RowLayout {
-        anchors.fill: parent
-        SphereRenderer{
-            id:sim
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            testRadius: slider.value
+    SphereRenderer{
+        id:sim
+        x:0
+        y:0
+        width: window.width*(1-sideBarWidth)
+        height: window.height
+    }
+    Rectangle{
+        id: sideMenu
+        x:window.width*(1-window.sideBarWidth)
+        y:0
+        width: window.width*window.sideBarWidth
+        height: window.height
+        color: "white"
+        Rectangle{
+            id:topBox
+            x:0
+            y:0
+            width:parent.width
+            height:parent.height*upBarHeight
+            color:"gray"
+            Button {
+                id:createNewItem
+                Text{
+                    text: "test"
+                    color:"red"
+                }
+                background: Rectangle {
+                    color: parent.down ? "red" : "green"
+
+                }
+                x:2
+                y:2
+                width:topBox.width-4
+                height:topBox.height-4
+            }
+
         }
-        Slider {
-            id: slider
-            orientation: Qt.Vertical
-            to: 10;
-            value: 1
-            Layout.fillHeight: true
+        Rectangle{
+            id: contentBox
+            x:0
+            y:parent.height*upBarHeight
+            width:parent.width
+            height:parent.height
+            color:"white"
+            Column {
+                id: object1
+                spacing:20
+                Rectangle{
+                    anchors.left: parent.left
+                    anchors.top: parent.top
+                    anchors.margins: borderGUI*window.width
+
+                    width: window.width*(sideBarWidth-2*borderGUI)
+                    height:thingSizes
+                    color:"blue"
+                }
+                Rectangle{
+
+                }
+                Rectangle{
+
+                }
+
+            }
+            Column{
+                id: objectEditting
+            }
         }
+
     }
 
 }

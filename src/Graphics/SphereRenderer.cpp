@@ -58,6 +58,7 @@ public:
     //handle onresize
     QOpenGLFramebufferObject *createFramebufferObject(const QSize &size) override
     {
+        GlobalVariables::aspectRatio = size.width() / size.height();
         return new QOpenGLFramebufferObject(size.width(), size.height());
     }
 
@@ -89,6 +90,7 @@ public:
         //update gl in case of screen resize
         //the framebufferObject is the frame being rendered
         glViewport(0,0,framebufferObject()->width(),framebufferObject()->height());
+
 
         //using the now updated data, we render the data from world in config.h and make sure no other threads are accessing it at the time.
         //this technically means the main thread can't update values until the rendering of this frame is done, so we have to make sure the render fps is lower
@@ -314,7 +316,7 @@ public:
     void renderFrame() const
     {
         //this sets the background color used when clearing
-        glClearColor(1.0f, 1.0f, 0.0f, 0.5f);
+        glClearColor(0.0f, 0.0f, 0.0f, 0.5f);
         //this clears the color
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
@@ -364,7 +366,7 @@ public:
             }
             else
             {
-                glBindVertexArray(squareVAO);
+                glBindVertexArray(sphereVAO);
             }
 
 
@@ -379,8 +381,8 @@ public:
             //first value = matrix we want to transform, second value = angle change, third value = which axis to transform about
             transLocal = glm::scale(transLocal, glm::vec3(radius, radius, radius));
             transLocal = glm::translate(transLocal, objectPos->getPos());
-            transLocal = glm::rotate(transLocal, glm::radians(static_cast<float>(time)*20.0f), glm::vec3(1.0f, 0.0f, 0.0f));
-            transLocal = glm::rotate(transLocal, glm::radians(static_cast<float>(time)*5.0f), glm::vec3(0.0f, 0.0f, 1.0f));
+            //transLocal = glm::rotate(transLocal, glm::radians(static_cast<float>(time)*20.0f), glm::vec3(1.0f, 0.0f, 0.0f));
+            //transLocal = glm::rotate(transLocal, glm::radians(static_cast<float>(time)*5.0f), glm::vec3(0.0f, 0.0f, 1.0f));
 
 
 
