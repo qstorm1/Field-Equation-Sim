@@ -107,33 +107,66 @@ Window {
             height:parent.height
             color:"white"
             border.color:"black"
-            ColumnLayout {
-                //this is what the content box contains when no objects are being created/edited
-                id: defaultContentBox
-
-
-                x: borderGUI * window.width
-                y: borderGUI * window.height
-                spacing: 10
-                ListView {
-                    width: window.width*(sideBarWidth-2*borderGUI)
-                    height:window.height-100
+            Loader{
+                anchors.fill: parent
+                sourceComponent: currentLoadedObject.objectExists ? setBoxToObj : defaultContentBox
+            }
+            Component {
+                id: setBoxToObj
+                ColumnLayout {
+                    //this is what the content box contains when no objects are being created/edited
+                    x: borderGUI * window.width
+                    y: borderGUI * window.height
                     spacing:10
-                    model: worldRenderer.world
-                    delegate: Button {
-                        required property string modelData
-                        width: parent.width
-                        height: thingSize
-                        background: Rectangle{
-                            color: parent.down ? "#c3a4a4" : (parent.hovered ? "#f1e7e7" : "#ec1212")
-                            border.color:"black"
-                            Text {
-                                text: modelData.substring(modelData.indexOf('|')+1,modelData.indexOf('|',modelData.indexOf('|')+1))
+                    Text{
+                        text: "currently not loading"
+                    }
+                    TextBox{
+                        Text:
+                    }
+                    Button {
+                        id:saveButton
+                    }
+                    Button {
+                        id: deleteObject
+                    }
+
+                }
+            }
+            Component {
+                id: defaultContentBox
+                ColumnLayout {
+                    //this is what the content box contains when no objects are being created/edited
+                    x: borderGUI * window.width
+                    y: borderGUI * window.height
+                    ListView {
+                        width: window.width * (sideBarWidth - 2 * borderGUI)
+                        height: window.height - 100
+                        spacing: 10
+                        model: worldRenderer.world
+                        delegate: Button {
+                            required property string modelData
+                            property var parts: modelData.split('|')
+                            property var pos: parts[2].split(',')
+                            width: parent.width
+                            height: thingSize
+                            background: Rectangle {
+                                color: parent.down ? "#c3a4a4" : (parent.hovered ? "#f1e7e7" : "#ec1212")
+                                border.color: "black"
+                                Text {
+                                    text: parts[1]
+                                }
+                            }
+                            onClicked: {
+                                currentLoadedObject.objectExists = true
+                                currentLoadedObject.id = parts[0]
+                                currentLoadedObject.name = parts[1]
+                                currentLoadedObject.position = vector3d(+pos[0], +pos[1], +pos[2])
                             }
                         }
                     }
-                }
 
+                }
             }
 //            ColumnLayout {
 //                id: objectEditting
