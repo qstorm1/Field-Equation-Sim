@@ -116,19 +116,20 @@ Window {
                 y: borderGUI * window.height
                 spacing: 10
                 ListView {
-
                     width: window.width*(sideBarWidth-2*borderGUI)
                     height:window.height-100
+                    spacing:10
                     model: worldRenderer.world
-
-                    delegate: Rectangle {
+                    delegate: Button {
                         required property string modelData
                         width: parent.width
                         height: thingSize
-
-                        Text {
-                            anchors.centerIn: parent
-                            text: modelData
+                        background: Rectangle{
+                            color: parent.down ? "#c3a4a4" : (parent.hovered ? "#f1e7e7" : "#ec1212")
+                            border.color:"black"
+                            Text {
+                                text: modelData.substring(modelData.indexOf('|')+1,modelData.indexOf('|',modelData.indexOf('|')+1))
+                            }
                         }
                     }
                 }
