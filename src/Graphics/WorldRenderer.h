@@ -14,8 +14,8 @@
 
 
 inline shader* currentShader;
-inline glm::vec3* camPos, camDir, camUp;
-inline float* FOV, aspect, zNear, zFar;
+inline glm::vec3 camPos, camDir, camUp;
+inline float FOV, aspect, zNear, zFar;
 inline bool worldInit = false;
 inline bool testMode1 = true;
 
@@ -61,12 +61,12 @@ public:
 
 
     //ran whenever the world changes from the settings (like when an object is edited or created in the GUI)
-    // void setWorld(const QStringList& worldInit)
-    // {
-    //
-    //     QWorld = worldInit;
-    //     //updateMainThreadWorld();
-    // }
+    void setWorld(const QStringList& worldInit)
+    {
+
+        QWorld = worldInit;
+        //updateMainThreadWorld();
+    }
 
     //set the rendered world from the main thread
     // void setWorld(const std::vector<object3d*>* worldInit,std::mutex* worldMTX)

@@ -294,12 +294,12 @@ public:
         }
     }
 
-    std::string toString() const
+    std::string toString()
     {
         //object3d: id: 3737 pos: 1,1,1 vel:2,2,2 acl: 3,3,3 rad:4, mass:5,color:#0x000000
         //string: 3737|obj|1,1,1|2,2,2|3,3,3|4|5|#0x000000
         //NO VEL, ACL or COLOR CURRENTLY
-        return std::format("{}|{}|{},{},{}|{}|{}",this->getID(),this->name,this->getX(),this->getY,this->getZ,this->getRadius(),this->getMass());
+        return std::format("{}|{}|{},{},{}|{}|{}",getID(),name,getX(),getY(),getZ(),getRadius(),getMass());
     }
 
 

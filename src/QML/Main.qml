@@ -23,7 +23,7 @@ Window {
     property double sideBarWidth: 1/3
     property double upBarHeight: 1/14
     property double borderGUI: 1/40
-    property int thingSizes: 50
+    property int thingSize: 50
 
 
 
@@ -116,12 +116,13 @@ Window {
                 y: borderGUI * window.height
                 spacing: 10
                 ListView {
-                    required property string modelData
+
                     width: window.width*(sideBarWidth-2*borderGUI)
                     height:window.height-100
                     model: worldRenderer.world
 
                     delegate: Rectangle {
+                        required property string modelData
                         width: parent.width
                         height: thingSize
 
