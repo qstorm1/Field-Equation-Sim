@@ -22,16 +22,24 @@ class WorldRenderer : public QQuickFramebufferObject{
     Q_PROPERTY(float testRadius READ getRadius WRITE setRadius NOTIFY radChange)
     Q_PROPERTY(QStringList world READ getWorld WRITE setWorld NOTIFY worldUpdate)
 public:
+    //when creating the renderer idk
     Renderer *createRenderer() const override;
+
+    //ran whenever the QT file requests whatever the Q_PROPERTY is
     float getRadius() const { return testRadius; }
-    QStringList getWorld() const { return world; }
+    //ran whenever the QT file wants to set the Q_PROPERTY
     void setRadius(const float radius)
     {
         testRadius = radius;
     }
+
+    //ran whenever QT want's the world data (information on world data layout in world string)
+    QStringList getWorld() const { return QWorld; }
+    //ran whenever the world changes from the settings (like when an object is edited or created in the GUI)
     void setWorld(const QStringList& worldInit)
     {
-        world = worldInit;
+        QWorld = worldInit;
+        updateMainThreadWorld();
     }
     //set the rendered world from the main thread
     void setWorld(const std::vector<object3d*>* worldInit,std::mutex* worldMTX)
@@ -45,6 +53,17 @@ public:
         worldMTX->unlock();
         emit worldUpdate();
     }
+    //when we change an item, this updates the world on the main thread
+    void updateMainThreadWorld()
+    {
+        worldMutex.lock();
+        for (int i = 0 ; i < QWorld.size(); i++)
+        {
+            //world.at(i)->setX(QWorld.at(i));
+        }
+        worldMutex.unlock();
+
+    }
 
 
 
@@ -54,6 +73,6 @@ signals:
 private:
     float testRadius = 1;
     //the world data
-    QStringList world;
+    QStringList QWorld;
 };
 
