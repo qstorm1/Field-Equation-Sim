@@ -28,7 +28,7 @@ Window {
     property double sideBarWidth: 1/3
     property double upBarHeight: 1/14
     property double borderGUI: 1/40
-    property int thingSize: 50
+    property double thingSize: 1/9
 
 
 
@@ -125,7 +125,6 @@ Window {
                 y: borderGUI * window.height
                 width: parent.width-(borderGUI*window.width*2)
                 height: parent.height-(borderGUI*window.height)
-                border.color: "red"
                 //if there currently is an object loaded, then render the edit Item
                 Loader {
                     anchors.fill: parent
@@ -178,18 +177,20 @@ Window {
                     width: contentArea.width
                     height: contentArea.height
                     spacing: 10
+                    clip:true
                     model: worldRenderer.world
                     delegate: Button {
                         required property string modelData
                         property var parts: modelData.split('|')
                         property var pos: parts[2].split(',')
-                        width: parent.width
-                        height: thingSize
+                        width: contentArea.width
+                        height: thingSize*window.height
                         background: Rectangle {
                             color: parent.down ? "#c3a4a4" : (parent.hovered ? "#f1e7e7" : "#ec1212")
                             border.color: "black"
                             Text {
                                 text: parts[1]
+
                             }
                         }
                         onClicked: {
@@ -199,6 +200,10 @@ Window {
                             currentLoadedObject.position = vector3d(+pos[0], +pos[1], +pos[2])
                         }
 
+                    }
+
+                    ScrollBar.vertical: ScrollBar {
+                        active:true
                     }
 
                 }
