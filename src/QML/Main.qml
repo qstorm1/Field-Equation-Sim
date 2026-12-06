@@ -5,15 +5,25 @@ import GravitationalLensingSimulationURI
 
 
 Window {
+    QtObject {
+        id: currentLoadedObject
+        property bool objectHere: false
+        property vector3d position: Qt.vector3d(0,0,0)
+        property vector3d velocity: Qt.vector3d(0,0,0)
+        property vector3d acceleration: Qt.vector3d(0,0,0)
+        property string name: "unnamed"
+
+    }
 
     id: "window"
+
 
     //TODO: make these change like clion boxes
     //global variables, these are all ratios so I wouldn't recommend editting them unless you know what your doing
     property double sideBarWidth: 1/3
     property double upBarHeight: 1/14
     property double borderGUI: 1/40
-    property int thingSizes: 30
+    property int thingSizes: 50
 
 
 
@@ -21,13 +31,23 @@ Window {
     visible: true
     width: 720
     height: 480
-    SphereRenderer{
+
+
+
+
+
+
+    WorldRenderer{
         id:sim
         x:0
         y:0
         width: window.width*(1-sideBarWidth)
         height: window.height
     }
+
+
+
+
     Rectangle{
         id: sideMenu
         x:window.width*(1-window.sideBarWidth)
@@ -84,29 +104,38 @@ Window {
             width:parent.width
             height:parent.height
             color:"white"
+            border.color:"black"
             Column {
-                id: object1
-                spacing:20
-                Rectangle{
-                    anchors.left: parent.left
-                    anchors.top: parent.top
-                    anchors.margins: borderGUI*window.width
+                //this is what the content box contains when no objects are being created/edited
+                id: defaultContentBox
 
+
+                x:borderGUI*window.width
+                y:borderGUI*window.height
+                spacing:20
+
+                Rectangle{
                     width: window.width*(sideBarWidth-2*borderGUI)
                     height:thingSizes
                     color:"blue"
                 }
                 Rectangle{
-
+                    width: window.width*(sideBarWidth-2*borderGUI)
+                    height:thingSizes
+                    color:"blue"
                 }
                 Rectangle{
+                    width: window.width*(sideBarWidth-2*borderGUI)
+                    height:thingSizes
+                    color:"blue"
 
                 }
 
             }
-            //Column{
-            //    id: objectEditting
-            //}
+            Column{
+                id: objectEditting
+
+            }
         }
 
     }

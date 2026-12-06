@@ -89,8 +89,8 @@ if(UNIX AND NOT APPLE)
             QML_FILES
                 src/QML/Main.qml
             SOURCES
-                src/Graphics/SphereRenderer.h
-                src/Graphics/SphereRenderer.cpp
+            src/Graphics/WorldRenderer.h
+            src/Graphics/WorldRenderer.cpp
             RESOURCES
                 assets/gui/create-new-object-icon.png
                 assets/gui/settings-icon.png
@@ -166,8 +166,8 @@ elseif(WIN32 OR WIN64)
             src/Shader/shader.h
             dependencies/windows/glad/glad.c
             src/Calculations/TensorMath.h
-            src/Graphics/SphereRenderer.cpp
-            src/Graphics/SphereRenderer.h
+            src/Graphics/WorldRenderer.cpp
+            src/Graphics/WorldRenderer.h
     )
     target_include_directories(Gravitational_Lensing_Simulation PRIVATE dependencies/windows)
 

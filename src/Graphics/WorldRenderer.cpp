@@ -1,7 +1,6 @@
 
-#include "SphereRenderer.h"
+#include "WorldRenderer.h"
 
-#include <QOpenGLContext>
 
 
 using World = std::vector<object3d*>;
@@ -407,7 +406,7 @@ public:
 };
 
 
-QQuickFramebufferObject::Renderer *SphereRenderer::createRenderer() const
+QQuickFramebufferObject::Renderer *WorldRenderer::createRenderer() const
 {
     return new renderer;
 }
