@@ -104,7 +104,7 @@ public:
 
         //keeping id system because it might be useful IDK
 
-        //id = ++totalIDs;   // gives object custom ID CURRENTLY REMOVED FOR THREAD SAFETY
+        id = ++totalIDs;   // gives object custom ID CURRENTLY REMOVED FOR THREAD SAFETY
 
         //gives object of name "unnamed" if name parameter is left blank
         this->name = name.empty() ? "unnamed" + std::to_string(id)

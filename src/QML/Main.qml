@@ -5,6 +5,10 @@ import GravitationalLensingSimulationURI
 
 //A majority if not all the code here happens on the gui thread
 Window {
+
+    //this is the object loaded on the side menu. if an object is being created or edited, the variables for that object go here
+    //when objectExists is false that means rendering just a list of objects from the world.
+    //this does require using a mutex and slowing the code though
     QtObject {
         id: currentLoadedObject
         property bool objectExists: false
@@ -12,6 +16,7 @@ Window {
         property vector3d velocity: Qt.vector3d(0,0,0)
         property vector3d acceleration: Qt.vector3d(0,0,0)
         property string name: "unnamed"
+        property int id: 0
 
     }
 
@@ -19,7 +24,7 @@ Window {
 
 
     //TODO: make these change like clion boxes
-    //global variables, these are all ratios so I wouldn't recommend editting them unless you know what your doing
+    //global variables, these are all ratios so I wouldn't recommend editing them unless you know what your doing
     property double sideBarWidth: 1/3
     property double upBarHeight: 1/14
     property double borderGUI: 1/40
@@ -27,16 +32,15 @@ Window {
 
 
 
+    //window information
     color: "black"
     visible: true
-    width: 720
+    width: 720//TODO: make a public slot that gets the GlobalVariables.initWidth/initHeight
     height: 480
 
 
 
-
-
-
+    //this is the openGL renderer
     WorldRenderer{
         id:worldRenderer
         x:0
@@ -47,9 +51,7 @@ Window {
 
 
 
-
-
-
+    //this is the side menu it is located at the right side of the screen and is 1/3rd the width of the screen as of writing (determined by sideBarWidth)
     Rectangle{
         id: sideMenu
         x:window.width*(1-window.sideBarWidth)
@@ -57,6 +59,8 @@ Window {
         width: window.width*window.sideBarWidth
         height: window.height
         color: "white"
+
+        //the box area at the top of the side menu
         Rectangle{
             id:topBox
             x:0
@@ -76,11 +80,14 @@ Window {
                     }
 
                 }
+                //TODO: make these dynamically resize
                 x:2
                 y:2
                 width:topBox.height-4
                 height:topBox.height-4
             }
+
+            //when clicked activate an instance of the settings menu
             Button {
                 id:settings
                 background: Rectangle {
@@ -99,71 +106,99 @@ Window {
             }
 
         }
+
+
+        //this is where the rest of the stuff goes
         Rectangle{
             id: contentBox
             x:0
             y:parent.height*upBarHeight
             width:parent.width
-            height:parent.height
+            height:parent.height-(parent.height*upBarHeight)
             color:"white"
             border.color:"black"
-            Loader{
-                anchors.fill: parent
-                sourceComponent: currentLoadedObject.objectExists ? setBoxToObj : defaultContentBox
+            //this is the rectangle inside the border
+            Rectangle {
+                id:contentArea
+                //it is calculated based on window size rather then
+                x: borderGUI * window.width
+                y: borderGUI * window.height
+                width: parent.width-(borderGUI*window.width*2)
+                height: parent.height-(borderGUI*window.height)
+                border.color: "red"
+                //if there currently is an object loaded, then render the edit Item
+                Loader {
+                    anchors.fill: parent
+                    sourceComponent: currentLoadedObject.objectExists ? editObj : defaultContentBox
+                }
             }
             Component {
-                id: setBoxToObj
+                id: editObj
                 ColumnLayout {
                     //this is what the content box contains when no objects are being created/edited
-                    x: borderGUI * window.width
-                    y: borderGUI * window.height
+
                     spacing:10
-                    Text{
-                        text: "currently not loading"
+                    Rectangle {
+                        color:"red"
+                        Text {
+                            anchors.fill: parent
+                            text: "currently not loading"
+                        }
                     }
-                    TextBox{
-                        Text:
+                    TextInput {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 30
+                        focus: false
+                        validator: IntValidator
                     }
-                    Button {
-                        id:saveButton
+                    Rectangle {
+                        border.color:"black"
+                        id: bottomTwobuttons
+                        Layout.preferredHeight: 30
+                        Button {
+                            id:saveButton
+                            background: Rectangle{
+                                color: "#42ea1b"
+                            }
+                        }
+                        Button {
+                            id: deleteObject
+                            background: Rectangle{
+                                color: "#ff0000"
+                            }
+                        }
                     }
-                    Button {
-                        id: deleteObject
-                    }
+
 
                 }
             }
             Component {
                 id: defaultContentBox
-                ColumnLayout {
-                    //this is what the content box contains when no objects are being created/edited
-                    x: borderGUI * window.width
-                    y: borderGUI * window.height
-                    ListView {
-                        width: window.width * (sideBarWidth - 2 * borderGUI)
-                        height: window.height - 100
-                        spacing: 10
-                        model: worldRenderer.world
-                        delegate: Button {
-                            required property string modelData
-                            property var parts: modelData.split('|')
-                            property var pos: parts[2].split(',')
-                            width: parent.width
-                            height: thingSize
-                            background: Rectangle {
-                                color: parent.down ? "#c3a4a4" : (parent.hovered ? "#f1e7e7" : "#ec1212")
-                                border.color: "black"
-                                Text {
-                                    text: parts[1]
-                                }
-                            }
-                            onClicked: {
-                                currentLoadedObject.objectExists = true
-                                currentLoadedObject.id = parts[0]
-                                currentLoadedObject.name = parts[1]
-                                currentLoadedObject.position = vector3d(+pos[0], +pos[1], +pos[2])
+                ListView {
+                    width: contentArea.width
+                    height: contentArea.height
+                    spacing: 10
+                    model: worldRenderer.world
+                    delegate: Button {
+                        required property string modelData
+                        property var parts: modelData.split('|')
+                        property var pos: parts[2].split(',')
+                        width: parent.width
+                        height: thingSize
+                        background: Rectangle {
+                            color: parent.down ? "#c3a4a4" : (parent.hovered ? "#f1e7e7" : "#ec1212")
+                            border.color: "black"
+                            Text {
+                                text: parts[1]
                             }
                         }
+                        onClicked: {
+                            currentLoadedObject.objectExists = true
+                            currentLoadedObject.id = parts[0]
+                            currentLoadedObject.name = parts[1]
+                            currentLoadedObject.position = vector3d(+pos[0], +pos[1], +pos[2])
+                        }
+
                     }
 
                 }
