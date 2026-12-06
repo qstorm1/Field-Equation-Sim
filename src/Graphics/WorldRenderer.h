@@ -13,66 +13,95 @@
 #include "src/config.h"
 
 
-
+inline shader* currentShader;
+inline glm::vec3* camPos, camDir, camUp;
+inline float* FOV, aspect, zNear, zFar;
+inline bool worldInit = false;
+inline bool testMode1 = true;
 
 
 class WorldRenderer : public QQuickFramebufferObject{
     Q_OBJECT //adds extra info to the Qt compiler that allows it to compile this as an object
     QML_ELEMENT //Says this is a QML object that can be written in QML
-    Q_PROPERTY(float testRadius READ getRadius WRITE setRadius NOTIFY radChange)
     Q_PROPERTY(QStringList world READ getWorld WRITE setWorld NOTIFY worldUpdate)
 public:
+
+
+
     //when creating the renderer idk
     Renderer *createRenderer() const override;
 
-    //ran whenever the QT file requests whatever the Q_PROPERTY is
-    float getRadius() const { return testRadius; }
-    //ran whenever the QT file wants to set the Q_PROPERTY
-    void setRadius(const float radius)
-    {
-        testRadius = radius;
-    }
 
+    //TODO: make everything here functional
     //ran whenever QT want's the world data (information on world data layout in world string)
-    QStringList getWorld() const { return QWorld; }
-    //ran whenever the world changes from the settings (like when an object is edited or created in the GUI)
-    void setWorld(const QStringList& worldInit)
+    QStringList getWorld() const
     {
-        QWorld = worldInit;
-        updateMainThreadWorld();
-    }
-    //set the rendered world from the main thread
-    void setWorld(const std::vector<object3d*>* worldInit,std::mutex* worldMTX)
-    {
-        worldMTX->lock();
-        for (int i = 0 ; i < worldInit->size(); i++)
-        {
-            auto test = *worldInit->at(i);
-            //world.at(i) = ""  worldInit->at(i) + "|" +worldInit->at(i)"|" + "|";
-        }
-        worldMTX->unlock();
-        emit worldUpdate();
-    }
-    //when we change an item, this updates the world on the main thread
-    void updateMainThreadWorld()
-    {
+        //doing the computational intensive reservation off of the mutex (doesn't work just concept)
+        // worldMutex.lock();
+        // const auto memReserve = world.size();
+        // worldMutex.unlock();
+
+
+        QStringList QW;
+
+
+        //QW.reserve(memReserve);
+
+
+        //convert object3d array to QStringList
         worldMutex.lock();
-        for (int i = 0 ; i < QWorld.size(); i++)
+        for (const auto & i : world)
         {
-            //world.at(i)->setX(QWorld.at(i));
+            QW.append(QString::fromStdString(i->toString()));
         }
         worldMutex.unlock();
-
+        return QW;
     }
 
 
 
+    //ran whenever the world changes from the settings (like when an object is edited or created in the GUI)
+    // void setWorld(const QStringList& worldInit)
+    // {
+    //
+    //     QWorld = worldInit;
+    //     //updateMainThreadWorld();
+    // }
+
+    //set the rendered world from the main thread
+    // void setWorld(const std::vector<object3d*>* worldInit,std::mutex* worldMTX)
+    // {
+    //     worldMTX->lock();
+    //     for (int i = 0 ; i < worldInit->size(); i++)
+    //     {
+    //         auto test = *worldInit->at(i);
+    //         QWorld[i] = QString::fromStdString(worldInit->at(i)->toString());
+    //     }
+    //     worldMTX->unlock();
+    //     //I actually don't think this is necessary
+    //     emit worldUpdate();
+    // }
+
+    //when we change an item, this updates the world on the main thread
+    // void updateMainThreadWorld() const
+    // {
+    //     worldMutex.lock();
+    //     for (int i = 0 ; i < QWorld.size(); i++)
+    //     {
+    //         world.at(i)->setX(QWorld.at(i));
+    //     }
+    //     worldMutex.unlock();
+    //
+    // }
+
 signals:
-    void radChange();
     void worldUpdate();
 private:
-    float testRadius = 1;
     //the world data
+    //This is the layout:
+    //given world(0) = object3d: id: 3737 name: obj pos: 1,1,1 vel:2,2,2 acl: 3,3,3 rad:4, mass:5,color:#0x000000
+    //QStringList(0) = 3737|obj|1,1,1|2,2,2|3,3,3|4|5|#0x000000
+    //id|pos|vel|acl|rad|mass|color
     QStringList QWorld;
 };
 

@@ -46,7 +46,7 @@ shader::shader(const char* verShadPath, const char* fragShadPath)
     }
     catch(...)
     {
-        std::cout << "ERROR::SHADER::FILE_NOT_SUCCESSFULLY_READ" << std::endl;
+        std::cout << "ERROR SHADER FILE NOT SUCCESSFULLY READ" << std::endl;
     }
 
 

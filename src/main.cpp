@@ -95,7 +95,14 @@ int main(int argc, char *argv[])
  */
 void mainThread(){
     while (true)
-    {   /*
+    {
+        if (true)
+        {
+            return;
+        }
+
+
+        /*
         update world values
         update settings based on inputted updates
         update renderer only settings
@@ -136,15 +143,37 @@ void mainThread(){
         in thread two linear interprolation
 
         */
-        if (1==1)
-            return;
-        else
-        {
-
-        }
     }
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

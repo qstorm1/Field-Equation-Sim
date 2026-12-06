@@ -18,11 +18,7 @@ using World = std::vector<object3d*>;
 class renderer : public QQuickFramebufferObject::Renderer
 {
 
-    shader* currentShader;
-    glm::vec3 camPos, camDir, camUp;
-    float FOV, aspect, zNear, zFar;
-    bool worldInit = false;
-    bool testMode1 = true;
+
 
 public:
 
@@ -62,16 +58,10 @@ public:
     }
 
     //run when the gui thread and render thread are synchronized (for communicating between user interface and renderer)
+    //remember gui thread = QML code and render thread is the openGL code
     void synchronize(QQuickFramebufferObject* thing) override
     {
-        //TODO: make sure
-        camPos=cameraPos;
-        camDir=cameraDirection;
-        camUp=cameraUp;
-        FOV = GlobalVariables::cameraFOV;
-        zNear = GlobalVariables::zNear;
-        zFar = GlobalVariables::zFar;
-        aspect=GlobalVariables::aspectRatio;
+
     }
 
     /**

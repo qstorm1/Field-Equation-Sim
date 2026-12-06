@@ -26,11 +26,15 @@
 
 using World = std::vector<object3d*>;
 
-inline std::atomic<bool> running(false);
+inline std::atomic running(false);
 
 //WHENEVER EDITING world YOU MUST RUN worldMutex.lock() FIRST AND THEN WHEN YOUR DONE READING/WRITING VALUES USE worldMutex.unlock()
 inline std::mutex worldMutex;
 inline World world;
+
+
+
+
 
 //I could do this ig but we can just use worldMutex.lock() and .unlock() whenever editing world
 // template <typename T>
@@ -56,7 +60,10 @@ static void initWorld(World* world)
     //readWorld();//TODO: reads the data from the world file and put it in starting world
 }
 
-
+/**
+ * Delete all objects in the world from memory
+ * @param world
+ */
 static void deleteWorld(const World* world)
 {
     for (const object3d* obj : *world)
@@ -64,6 +71,8 @@ static void deleteWorld(const World* world)
         delete obj;
     }
 }
+
+
 
 /**
  * Code that is run when the gui exits

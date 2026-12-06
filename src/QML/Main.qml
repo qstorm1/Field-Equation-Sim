@@ -3,11 +3,11 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import GravitationalLensingSimulationURI
 
-
+//A majority if not all the code here happens on the gui thread
 Window {
     QtObject {
         id: currentLoadedObject
-        property bool objectHere: false
+        property bool objectExists: false
         property vector3d position: Qt.vector3d(0,0,0)
         property vector3d velocity: Qt.vector3d(0,0,0)
         property vector3d acceleration: Qt.vector3d(0,0,0)
@@ -38,12 +38,14 @@ Window {
 
 
     WorldRenderer{
-        id:sim
+        id:worldRenderer
         x:0
         y:0
         width: window.width*(1-sideBarWidth)
         height: window.height
     }
+
+
 
 
 
@@ -105,37 +107,35 @@ Window {
             height:parent.height
             color:"white"
             border.color:"black"
-            Column {
+            ColumnLayout {
                 //this is what the content box contains when no objects are being created/edited
                 id: defaultContentBox
 
 
-                x:borderGUI*window.width
-                y:borderGUI*window.height
-                spacing:20
+                x: borderGUI * window.width
+                y: borderGUI * window.height
+                spacing: 10
+                ListView {
+                    required property string modelData
+                    width: window.width*(sideBarWidth-2*borderGUI)
+                    height:window.height-100
+                    model: worldRenderer.world
 
-                Rectangle{
-                    width: window.width*(sideBarWidth-2*borderGUI)
-                    height:thingSizes
-                    color:"blue"
-                }
-                Rectangle{
-                    width: window.width*(sideBarWidth-2*borderGUI)
-                    height:thingSizes
-                    color:"blue"
-                }
-                Rectangle{
-                    width: window.width*(sideBarWidth-2*borderGUI)
-                    height:thingSizes
-                    color:"blue"
+                    delegate: Rectangle {
+                        width: parent.width
+                        height: thingSize
 
+                        Text {
+                            anchors.centerIn: parent
+                            text: modelData
+                        }
+                    }
                 }
 
             }
-            Column{
-                id: objectEditting
-
-            }
+//            ColumnLayout {
+//                id: objectEditting
+//            }
         }
 
     }
