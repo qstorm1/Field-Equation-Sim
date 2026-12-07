@@ -143,64 +143,67 @@ Window {
                         width: contentArea.width
                         spacing: 10
                         Rectangle {
+                            id:nameSection
                             width:parent.width
                             height:thingSize*window.height
                             border.color:"black"
-                            Text {
-                                anchors.fill:parent
-                                anchors.margins: 10
-                                color:"black"
-                                text:"Save"
+                            Rectangle {
+                                width:
+                                Text {
+                                    text: "name"
+                                    anchors.fill:parent
+                                    anchors.margins: 10
+                                    color:"black"
+                                    text:"Save"
 
-                                //auto resize the font
-                                fontSizeMode: Text.Fit
-                                minimumPixelSize: 8
-                                font.pixelSize: 72
+                                    //auto resize the font
+                                    fontSizeMode: Text.Fit
+                                    minimumPixelSize: 8
+                                    font.pixelSize: 72
 
-                                //set the font
-                                font.family: "Serif"
-                                font.bold: true
+                                    //set the font
+                                    font.family: "Serif"
+                                    font.bold: true
+
+                                }
+                            }
+
+                            TextField {
+                                text: "currently not loading"
                             }
                         }
                         Rectangle {
+                            id:idSection
                             width:parent.width
                             height:thingSize*window.height
                             border.color:"black"
                             Text {
-                                anchors.fill:parent
-                                anchors.margins: 10
-                                color:"black"
-                                text:"Save"
-
-                                //auto resize the font
-                                fontSizeMode: Text.Fit
-                                minimumPixelSize: 8
-                                font.pixelSize: 72
-
-                                //set the font
-                                font.family: "Serif"
-                                font.bold: true
+                                text: "currently not loading"
                             }
                         }
                         Rectangle {
+                            id:position
                             width:parent.width
                             height:thingSize*window.height
                             border.color:"black"
-                            Text {
-                                anchors.fill:parent
-                                anchors.margins: 10
-                                color:"black"
-                                text:"Save"
+                            Rectangle{
+                                width:parent.width/3
+                                height:parent.height
+                                //|   |         |
+                                //  ^
+                                Text {
+                                    text: "Pos"
+                                }
 
-                                //auto resize the font
-                                fontSizeMode: Text.Fit
-                                minimumPixelSize: 8
-                                font.pixelSize: 72
-
-                                //set the font
-                                font.family: "Serif"
-                                font.bold: true
                             }
+                            Rectangle{
+                                x:parent.width/3
+                                width:parent.width*2/3
+                                height:parent.height
+                                //|   |         |
+                                //         ^
+                            }
+
                         }
 
                         Rectangle {
