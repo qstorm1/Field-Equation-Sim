@@ -3,6 +3,8 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import GravitationalLensingSimulationURI
 
+
+//list of fonts: https://en.wikipedia.org/wiki/List_of_typefaces_included_with_Microsoft_Windows
 //A majority if not all the code here happens on the gui thread
 Window {
 
@@ -145,7 +147,59 @@ Window {
                             height:thingSize*window.height
                             border.color:"black"
                             Text {
-                                text: "currently not loading"
+                                anchors.fill:parent
+                                anchors.margins: 10
+                                color:"black"
+                                text:"Save"
+
+                                //auto resize the font
+                                fontSizeMode: Text.Fit
+                                minimumPixelSize: 8
+                                font.pixelSize: 72
+
+                                //set the font
+                                font.family: "Serif"
+                                font.bold: true
+                            }
+                        }
+                        Rectangle {
+                            width:parent.width
+                            height:thingSize*window.height
+                            border.color:"black"
+                            Text {
+                                anchors.fill:parent
+                                anchors.margins: 10
+                                color:"black"
+                                text:"Save"
+
+                                //auto resize the font
+                                fontSizeMode: Text.Fit
+                                minimumPixelSize: 8
+                                font.pixelSize: 72
+
+                                //set the font
+                                font.family: "Serif"
+                                font.bold: true
+                            }
+                        }
+                        Rectangle {
+                            width:parent.width
+                            height:thingSize*window.height
+                            border.color:"black"
+                            Text {
+                                anchors.fill:parent
+                                anchors.margins: 10
+                                color:"black"
+                                text:"Save"
+
+                                //auto resize the font
+                                fontSizeMode: Text.Fit
+                                minimumPixelSize: 8
+                                font.pixelSize: 72
+
+                                //set the font
+                                font.family: "Serif"
+                                font.bold: true
                             }
                         }
 
@@ -164,9 +218,19 @@ Window {
                                     color: parent.down ? "#47bd4c" : (parent.hovered ? "#aaff00" : "#74ec12")
                                     border.color:"black"
                                     Text{
-                                        anchors.centerIn:parent
+                                        anchors.fill:parent
+                                        anchors.margins: 10
                                         color:"black"
-                                        text:"save"
+                                        text:"Save"
+
+                                        //auto resize the font
+                                        fontSizeMode: Text.Fit
+                                        minimumPixelSize: 8
+                                        font.pixelSize: 72
+
+                                        //set the font
+                                        font.family: "Serif"
+                                        font.bold: true
                                     }
                                 }
                             }
@@ -180,9 +244,19 @@ Window {
                                     color: parent.down ? "#7c0606" : (parent.hovered ? "#ff0000" : "#ec1212")
                                     border.color:"black"
                                     Text{
-                                        anchors.centerIn:parent
+                                        anchors.fill:parent
+                                        anchors.margins: 10
                                         color:"black"
-                                        text:"delete"
+                                        text:"Delete"
+
+                                        //auto resize the font
+                                        fontSizeMode: Text.Fit
+                                        minimumPixelSize: 8
+                                        font.pixelSize: 72
+
+                                        //set the font
+                                        font.family: "Serif"
+                                        font.bold: true
                                     }
                                 }
                             }
@@ -213,7 +287,19 @@ Window {
                             color: parent.down ? "#c3a4a4" : (parent.hovered ? "#f1e7e7" : "#ec1212")
                             border.color: "black"
                             Text {
+                                anchors.fill:parent
+                                anchors.margins: 20
+                                color:"black"
                                 text: parts[1]
+
+                                //auto resize the font
+                                fontSizeMode: Text.Fit
+                                minimumPixelSize: 8
+                                font.pixelSize: 72
+
+                                //set the font
+                                font.family: "Comic Sans"
+                                font.bold: true
 
                             }
                         }
