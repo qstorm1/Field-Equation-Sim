@@ -12,9 +12,13 @@
  */
 
 #pragma once
-#include <vector>
-#include <sstream>
+
+
+
+
 #include <cmath>
+#include <format>
+
 #include <string>
 #include <stdexcept>
 #include <utility>
@@ -25,7 +29,7 @@
 #include <array>
 #include <limits>
 
-#include "glad/glad.h"
+#include "src/Logging/logger.h"
 
 constexpr int c = 299792458;
 constexpr double G = 6.6743e-11;
@@ -117,7 +121,8 @@ public:
 
         //keeping id system because it might be useful IDK
 
-        id = ++totalIDs;   // gives object custom ID
+        id = ++totalIDs;   // gives object custom ID CURRENTLY REMOVED FOR THREAD SAFETY
+
         //gives object of name "unnamed" if name parameter is left blank
         this->name = name.empty() ? "unnamed" + std::to_string(id)
                                   : std::move(name);
@@ -395,6 +400,8 @@ public:
         renderType = shape;
     }
 
+
+
     /**
      * Throws invalid_argument error when failing collision check
      * @param world the world of objects to check collisions with
@@ -411,6 +418,15 @@ public:
             }
         }
     }
+
+    std::string toString()
+    {
+        //object3d: id: 3737 pos: 1,1,1 vel:2,2,2 acl: 3,3,3 rad:4, mass:5,color:#0x000000
+        //string: 3737|obj|1,1,1|2,2,2|3,3,3|4|5|#0x000000
+        //NO VEL, ACL or COLOR CURRENTLY
+        return std::format("{}|{}|{},{},{}|{}|{}",getID(),name,getX(),getY(),getZ(),getRadius(),getMass());
+    }
+
 
     void checkValidSpeed() const noexcept(false){
         if (pow( pow(Vx, 2) + pow(Vy, 2) + pow(Vz, 2) , 0.5) >= c) {

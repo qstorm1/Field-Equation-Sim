@@ -1,5 +1,18 @@
 #include <cmath>
 
+//other things
+#include "src/GlobalVariables.h"
+#include "src/Object/object3d.h"
+#include "src/Shader/shader.h"
+
+//graphics matrix library
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+#include "glm/vec3.hpp"
+
+
+
 #pragma once
 
 
@@ -8,8 +21,6 @@
 
 #endif //GRAPHICS_H
 
-//Just tells compiler that this thing exists cause cpp is stupid like that
-struct GLFWwindow;
 
 
 
@@ -18,10 +29,16 @@ inline unsigned int shaderProgram,
     squareVBO,squareVAO;
 inline glm::vec3 cameraPos,cameraDirection,cameraUp;
 
-int setUpVertices(glm::vec3 objectPos);
-void onResize(GLFWwindow* window, int width, int height);
-void handleInput(GLFWwindow* window);
 
+
+int setUpVertices(glm::vec3 objectPos);
+void runRenderLoop();
+
+
+
+
+
+//sphere generating
 inline std::vector<float> sphereToCartesian(const float radius, const float theta, const float phi)
 {
     return {(radius*std::sin(theta)*std::cos(phi)),(radius*std::sin(theta)*std::sin(phi)),(radius*std::cos(theta))};
