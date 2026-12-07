@@ -88,6 +88,11 @@ Window {
                 y:2
                 width:topBox.height-4
                 height:topBox.height-4
+                onClicked:{
+                    //TODO: update the world in main to create a new object
+                    //TODO: update currentLoadedObject
+
+                }
             }
 
             //when clicked activate an instance of the settings menu
@@ -318,7 +323,8 @@ Window {
                                     }
                                 }
                                 onClicked:{
-                                    //update the object in the main world
+                                    //TODO: update the object in the main world
+                                    currentLoadedObject.objectExists=false;
                                 }
                             }
                             Button {
@@ -372,6 +378,10 @@ Window {
                                         font.family: "Serif"
                                         font.bold: true
                                     }
+                                }
+                                onClicked: {
+                                    //TODO: delete object id from world
+                                    currentLoadedObject.objectExists=false;
                                 }
                             }
                         }
