@@ -31,6 +31,7 @@ Window {
     property double upBarHeight: 1/14
     property double borderGUI: 1/40
     property double thingSize: 1/9
+    property double objectInfoSize: 1/20
 
 
 
@@ -145,16 +146,15 @@ Window {
                         Rectangle {
                             id:nameSection
                             width:parent.width
-                            height:thingSize*window.height
-                            border.color:"black"
+                            height:objectInfoSize*window.height
                             Rectangle {
-                                width:
+                                width:parent.width/3
+                                height:parent.height
+                                color: "transparent"
                                 Text {
-                                    text: "name"
+                                    text: "Name:"
                                     anchors.fill:parent
-                                    anchors.margins: 10
                                     color:"black"
-                                    text:"Save"
 
                                     //auto resize the font
                                     fontSizeMode: Text.Fit
@@ -167,39 +167,120 @@ Window {
 
                                 }
                             }
-
-                            TextField {
-                                text: "currently not loading"
+                            Rectangle {
+                                x:parent.width/3
+                                width:parent.width*2/3
+                                height:parent.height
+                                color: "transparent"
+                                border.color:"black"
+                                TextInput{
+                                    anchors.centerIn:parent
+                                    width: parent.width*0.9
+                                    height: parent.height*0.9
+                                    text: currentLoadedObject.name
+                                    clip:true
+                                    onAccepted: {
+                                        currentLoadedObject.name=text
+                                    }
+                                }
                             }
                         }
                         Rectangle {
                             id:idSection
                             width:parent.width
-                            height:thingSize*window.height
-                            border.color:"black"
+                            height:objectInfoSize*window.height
                             Text {
-                                text: "currently not loading"
+                                text: "Object ID: " + currentLoadedObject.id
+                                anchors.fill:parent
+                                color:"black"
+
+                                //auto resize the font
+                                fontSizeMode: Text.Fit
+                                minimumPixelSize: 8
+                                font.pixelSize: 72
+
+                                //set the font
+                                font.family: "Serif"
+                                font.bold: true
                             }
                         }
                         Rectangle {
                             id:position
                             width:parent.width
-                            height:thingSize*window.height
+                            height:objectInfoSize*window.height
                             border.color:"black"
+                            //TODO: you can scroll when the textbox is focuses and the values will go up/down
                             Rectangle{
                                 width:parent.width/3
                                 height:parent.height
                                 //|   |         |
                                 //  ^
                                 Text {
-                                    text: "Pos"
-                                }
+                                    text: "Pos:"
+                                    anchors.fill:parent
+                                    color:"black"
 
+                                    //auto resize the font
+                                    fontSizeMode: Text.Fit
+                                    minimumPixelSize: 8
+                                    font.pixelSize: 72
+
+                                    //set the font
+                                    font.family: "Serif"
+                                    font.bold: true
+                                }
                             }
                             Rectangle{
+                                id:posHolder
                                 x:parent.width/3
                                 width:parent.width*2/3
                                 height:parent.height
+                                border.color:"black"
+                                Rectangle {
+                                    id:xHolder
+                                    x: 1
+                                    y: 1
+                                    width: parent.width / 3 - 2
+                                    height: parent.height - 2
+                                    border.color: "black"
+                                    TextInput {
+                                        anchors.centerIn: parent
+                                        text: currentLoadedObject.position.x
+                                        onAccepted: {
+                                            currentLoadedObject.position.x=text
+                                        }
+                                    }
+                                }
+
+                                Rectangle {
+                                    x: 1 + parent.width / 3
+                                    y: 1
+                                    width: parent.width / 3 - 2
+                                    height: parent.height - 2
+                                    border.color: "black"
+                                    TextInput {
+                                        anchors.centerIn: parent
+                                        text: currentLoadedObject.position.y
+                                        onAccepted: {
+                                            currentLoadedObject.position.y=text
+                                        }
+                                    }
+                                }
+
+                                Rectangle{
+                                    x:1+parent.width*2/3
+                                    y:1
+                                    width:parent.width/3-2
+                                    height:parent.height-2
+                                    border.color:"black"
+                                    TextInput {
+                                        anchors.centerIn: parent
+                                        text: currentLoadedObject.position.z
+                                        onAccepted: {
+                                            currentLoadedObject.position.z=text
+                                        }
+                                    }
+                                }
                                 //|   |         |
                                 //         ^
                             }
@@ -207,7 +288,7 @@ Window {
                         }
 
                         Rectangle {
-                            id: bottomTwobuttons
+                            id: bottomButtons
                             border.color: "black"
                             width:parent.width;
                             height:thingSize*window.height
@@ -215,7 +296,7 @@ Window {
                                 id:saveButton
                                 x:3
                                 y:3
-                                width:parent.width/2-6
+                                width:parent.width/3-6
                                 height:parent.height-6
                                 background: Rectangle {
                                     color: parent.down ? "#47bd4c" : (parent.hovered ? "#aaff00" : "#74ec12")
@@ -236,12 +317,42 @@ Window {
                                         font.bold: true
                                     }
                                 }
+                                onClicked:{
+                                    //update the object in the main world
+                                }
+                            }
+                            Button {
+                                id:cancelButton
+                                x:parent.width/3+3
+                                y:3
+                                width:parent.width/3-6
+                                height:parent.height-6
+                                background: Rectangle {
+                                    color: parent.down ? "#323232" : (parent.hovered ? "#acacac" : "#636363")
+                                    border.color:"black"
+                                    Text{
+                                        anchors.fill:parent
+                                        anchors.margins: 10
+                                        color:"black"
+                                        text:"Cancel"
+
+                                        //auto resize the font
+                                        fontSizeMode: Text.Fit
+                                        minimumPixelSize: 8
+                                        font.pixelSize: 72
+
+                                        //set the font
+                                        font.family: "Serif"
+                                        font.bold: true
+
+                                    }
+                                }
                             }
                             Button {
                                 id:deleteButton
-                                x:parent.width/2+3
+                                x:parent.width*2/3+3
                                 y:3
-                                width:parent.width/2-6
+                                width:parent.width/3-6
                                 height:parent.height-6
                                 background: Rectangle {
                                     color: parent.down ? "#7c0606" : (parent.hovered ? "#ff0000" : "#ec1212")
