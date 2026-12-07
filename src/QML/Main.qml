@@ -133,42 +133,66 @@ Window {
             }
             Component {
                 id: editObj
-                ColumnLayout {
-                    //this is what the content box contains when no objects are being created/edited
-
-                    spacing:10
-                    Rectangle {
-                        color:"red"
-                        Text {
-                            anchors.fill: parent
-                            text: "currently not loading"
-                        }
-                    }
-                    TextInput {
-                        Layout.fillWidth: true
-                        Layout.preferredHeight: 30
-                        focus: false
-                        validator: IntValidator
-                    }
-                    Rectangle {
-                        border.color:"black"
-                        id: bottomTwobuttons
-                        Layout.preferredHeight: 30
-                        Button {
-                            id:saveButton
-                            background: Rectangle{
-                                color: "#42ea1b"
+                ScrollView {
+                    width:contentArea.width
+                    height:contentArea.height
+                    Column {
+                        //this is what the content box contains when no objects are being created/edited
+                        width: contentArea.width
+                        spacing: 10
+                        Rectangle {
+                            width:parent.width
+                            height:thingSize*window.height
+                            border.color:"black"
+                            Text {
+                                text: "currently not loading"
                             }
                         }
-                        Button {
-                            id: deleteObject
-                            background: Rectangle{
-                                color: "#ff0000"
+
+                        Rectangle {
+                            id: bottomTwobuttons
+                            border.color: "black"
+                            width:parent.width;
+                            height:thingSize*window.height
+                            Button {
+                                id:saveButton
+                                x:3
+                                y:3
+                                width:parent.width/2-6
+                                height:parent.height-6
+                                background: Rectangle {
+                                    color: parent.down ? "#47bd4c" : (parent.hovered ? "#aaff00" : "#74ec12")
+                                    border.color:"black"
+                                    Text{
+                                        anchors.centerIn:parent
+                                        color:"black"
+                                        text:"save"
+                                    }
+                                }
+                            }
+                            Button {
+                                id:deleteButton
+                                x:parent.width/2+3
+                                y:3
+                                width:parent.width/2-6
+                                height:parent.height-6
+                                background: Rectangle {
+                                    color: parent.down ? "#7c0606" : (parent.hovered ? "#ff0000" : "#ec1212")
+                                    border.color:"black"
+                                    Text{
+                                        anchors.centerIn:parent
+                                        color:"black"
+                                        text:"delete"
+                                    }
+                                }
                             }
                         }
+
+
                     }
-
-
+                    ScrollBar.vertical: ScrollBar{
+                        active:true
+                    }
                 }
             }
             Component {
@@ -197,7 +221,7 @@ Window {
                             currentLoadedObject.objectExists = true
                             currentLoadedObject.id = parts[0]
                             currentLoadedObject.name = parts[1]
-                            currentLoadedObject.position = vector3d(+pos[0], +pos[1], +pos[2])
+                            currentLoadedObject.position = Qt.vector3d(+pos[0], +pos[1], +pos[2])
                         }
 
                     }
