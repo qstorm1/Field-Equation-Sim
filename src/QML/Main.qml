@@ -325,6 +325,7 @@ Window {
                                 onClicked:{
                                     //TODO: update the object in the main world
                                     currentLoadedObject.objectExists=false;
+                                    worldRenderer.saveObjectSettings
                                 }
                             }
                             Button {

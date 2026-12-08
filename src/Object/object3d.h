@@ -29,6 +29,8 @@
 
 #include "src/Logging/logger.h"
 
+
+
 #define G (6.6743 * pow(10,-11))
 
 //this should be in a .cpp file
@@ -76,7 +78,7 @@ public:
 
     std::string name;
     //constructor with default params using an initializer list
-    object3d(std::vector<object3d*>* world,const double x = 0, const double y = 0, const double z = 0,
+    object3d(const std::vector<object3d*>* world,const double x = 0, const double y = 0, const double z = 0,
            const double mass = 1, const double radius = 1, std::string name = "")
         : x(x), y(y), z(z), mass(mass), radius(radius)
     {
@@ -112,11 +114,10 @@ public:
 
 
 
-        //set the given world array to have this value (there will only be one from main that will hold all the data)
-        world->push_back(this);
+
 
         //this is only used for destructors right now, I need to research to see if this is safe TODO: that
-        worldPTR = world;
+        //worldPTR = world;
 
 
     }
@@ -312,7 +313,8 @@ public:
 
     //destructor
     ~object3d() {
-        std::erase(*worldPTR,this);
+        //this just removes the pointer from the world but we don't need to deal with that because it happens in deleteWorld()
+        //std::erase(*worldPTR,this);
         std::stringstream ss;
         ss << "Destroyed object: " << id << std::endl;
         logConsole(ss);
