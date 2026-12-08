@@ -61,15 +61,19 @@ static void initWorld(World* world)
     //object used for testing
     auto* testObj = new object3d(world, 0, 0.5, 0, 2, 0.1, "test object M");
     testObj->setShape(0);
-    auto* testObj2 = new object3d(world, 20.0, 0, -3, 2, 1, "test object N");
+    //set the given world array to have this value (there will only be one from main that will hold all the data)
+    world->push_back(testObj);
+    auto* testObj2 = new object3d( world,20.0, 0, -3, 2, 1, "test object N");
+    world->push_back(testObj2);
     auto* testObj3 = new object3d(world, 2.0, 20, -3, 2, 1, "test object O");
-    auto* testObj4 = new object3d(world, 200.0, 0, -3, 2, 1, "test object P");
-    auto* testObj5 = new object3d(world, 50.0, 0, -3, 2, 1, "test object Q");
-    auto* testObj6 = new object3d(world, 30.0, 0, -3, 2, 1, "test object R");
-    auto* testObj7 = new object3d(world, 2.0, 60, -3, 2, 1, "test object S");
-    auto* testObj8 = new object3d(world, 2.0, 30, -3, 2, 1, "test object T");
-    auto* testObj9 = new object3d(world, 2.0, 0, -3, 2, 1, "test object U");
-    auto* testObj10 = new object3d(world, 2.0, 0, -20, 2, 1, "test object V");
+    world->push_back(testObj3);
+    // auto* testObj4 = new object3d(200.0, 0, -3, 2, 1, "test object P");
+    // auto* testObj5 = new object3d(50.0, 0, -3, 2, 1, "test object Q");
+    // auto* testObj6 = new object3d(30.0, 0, -3, 2, 1, "test object R");
+    // auto* testObj7 = new object3d(2.0, 60, -3, 2, 1, "test object S");
+    // auto* testObj8 = new object3d(world, 2.0, 30, -3, 2, 1, "test object T");
+    // auto* testObj9 = new object3d(world, 2.0, 0, -3, 2, 1, "test object U");
+    // auto* testObj10 = new object3d(world, 2.0, 0, -20, 2, 1, "test object V");
 
     //readWorld();//TODO: reads the data from the world file and put it in starting world
 }

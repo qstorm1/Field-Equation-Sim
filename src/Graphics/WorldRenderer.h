@@ -60,39 +60,53 @@ public:
 
 
 
-    //ran whenever the world changes from the settings (like when an object is edited or created in the GUI)
+    //ran whenever the world changes from the settings (like when an object is edited or created in the GUI and the save button is pressed)
     void setWorld(const QStringList& worldInit)
     {
-
-        QWorld = worldInit;
-        //updateMainThreadWorld();
     }
 
-    //set the rendered world from the main thread
-    // void setWorld(const std::vector<object3d*>* worldInit,std::mutex* worldMTX)
-    // {
-    //     worldMTX->lock();
-    //     for (int i = 0 ; i < worldInit->size(); i++)
-    //     {
-    //         auto test = *worldInit->at(i);
-    //         QWorld[i] = QString::fromStdString(worldInit->at(i)->toString());
-    //     }
-    //     worldMTX->unlock();
-    //     //I actually don't think this is necessary
-    //     emit worldUpdate();
-    // }
+public slots:
+    void saveObjectSettings(const int id, const QString& name, const float x,const float y,const float z,
+        /*const float dx, const float dy,const float dz, */
+        const float mass, const float radius)
+    {
+        worldMutex.lock();
+        //get the pointer to the object, this pointer is stored in world
+        object3d* obj= &object3d::getObjectByID(&world,id);
+        //delete what the pointer was pointing to, and replace it with a new object we created
 
-    //when we change an item, this updates the world on the main thread
-    // void updateMainThreadWorld() const
-    // {
-    //     worldMutex.lock();
-    //     for (int i = 0 ; i < QWorld.size(); i++)
-    //     {
-    //         world.at(i)->setX(QWorld.at(i));
-    //     }
-    //     worldMutex.unlock();
-    //
-    // }
+        obj->setPos(world,x,y,z,radius);
+        obj->setMass(mass);
+        //note that we don't need to reset the pointer in the world
+        worldMutex.unlock();
+        emit worldUpdate();
+    }
+
+    void addNewObject(const QString& name, const float x,const float y,const float z,
+        /*const float dx, const float dy,const float dz,*/
+        const float mass, const float radius)
+    {
+        //add new object to world
+        worldMutex.lock();
+        //set the given world array to have this value (there will only be one from main that will hold all the data)
+        world.push_back(new object3d(&world,x,y,z,mass,radius,name.toStdString()));
+        //TODO:make the settings menu automatically switch to editing this object
+        worldMutex.unlock();
+        emit worldUpdate();
+    }
+
+    void removeObject(const int id)
+    {
+        //delete object from world
+        worldMutex.lock();
+        const object3d* obj = &object3d::getObjectByID(&world, id);
+        delete obj;
+        std::erase(world,obj);
+        worldMutex.unlock();
+        emit worldUpdate();
+    }
+
+
 
 signals:
     void worldUpdate();
@@ -105,3 +119,35 @@ private:
     QStringList QWorld;
 };
 
+
+
+
+
+
+
+
+//set the rendered world from the main thread
+// void setWorld(const std::vector<object3d*>* worldInit,std::mutex* worldMTX)
+// {
+//     worldMTX->lock();
+//     for (int i = 0 ; i < worldInit->size(); i++)
+//     {
+//         auto test = *worldInit->at(i);
+//         QWorld[i] = QString::fromStdString(worldInit->at(i)->toString());
+//     }
+//     worldMTX->unlock();
+//     //I actually don't think this is necessary
+//     emit worldUpdate();
+// }
+
+//when we change an item, this updates the world on the main thread
+// void updateMainThreadWorld() const
+// {
+//     worldMutex.lock();
+//     for (int i = 0 ; i < QWorld.size(); i++)
+//     {
+//         world.at(i)->setX(QWorld.at(i));
+//     }
+//     worldMutex.unlock();
+//
+// }

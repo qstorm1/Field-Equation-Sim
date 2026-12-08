@@ -31,6 +31,9 @@
 
 #include "src/Logging/logger.h"
 
+
+
+#define G (6.6743 * pow(10,-11))
 constexpr int c = 299792458;
 constexpr double G = 6.6743e-11;
 constexpr double pi = 3.14159265;
@@ -87,9 +90,9 @@ public:
 
     std::string name;
     //constructor with default params using an initializer list
-    object3d(std::vector<object3d*>* world,const double x = 0, const double y = 0, const double z = 0,
-           const double mass = 1, const double radius = 1, std::string name = "", const double Vx = 0, const double Vy = 0, const double Vz = 0)
-        : x(x), y(y), z(z), mass(mass), radius(radius), Vx(Vx), Vy(Vy), Vz(Vz)
+    object3d(const std::vector<object3d*>* world,const double x = 0, const double y = 0, const double z = 0,
+           const double mass = 1, const double radius = 1, std::string name = "")
+        : x(x), y(y), z(z), mass(mass), radius(radius)
     {
         //checks if user has met the preconditions
         if (mass <= 0) {
@@ -129,8 +132,7 @@ public:
 
 
 
-        //set the given world array to have this value (there will only be one from main that will hold all the data)
-        world->push_back(this);
+
 
         //this is only used for destructors right now, I need to research to see if this is safe TODO: that
         worldPTR = world;
@@ -141,6 +143,7 @@ public:
 
             if (y<MinY) MinY = y;
             else if (y>MaxY) MaxY = y;
+        //worldPTR = world;
 
             if (z<MinZ) MinZ = z;
             else if (z>MaxZ) MaxZ = z;
@@ -324,6 +327,31 @@ public:
         }
     }
 
+    void setPos(const std::vector<object3d*>& world, const double nx,const double ny,const  double nz,const double rad)
+    {
+        const double oldX = x;
+        const double oldY = y;
+        const double oldZ = z;
+        const double oldRad = rad;
+        x = nx;
+        y = ny;
+        z = nz;
+        radius = rad;
+
+        //throw exception if 2 objects overlap during
+        try
+        {
+            checkCollision(world);
+        }
+        catch (const std::invalid_argument& e)
+        {
+            x=oldZ;
+            y=oldZ;
+            z=oldZ;
+            radius=oldRad;
+        }
+    }
+
     void setRadius(const std::vector<object3d*>& world, const double n) {
         const double oldRadius = radius;
         radius = n;
@@ -412,6 +440,10 @@ public:
         {
             if (isOverlapping(*other))
             {
+                if (other->getID() == getID())
+                {
+                    continue;//object cannot collide with itself
+                }
                 std::stringstream errorMessage;
                 errorMessage << "objects cannot overlap: overlapping with: " << other->name + " id: " <<  other->id;
                 throw std::invalid_argument(errorMessage.str());
@@ -424,7 +456,7 @@ public:
         //object3d: id: 3737 pos: 1,1,1 vel:2,2,2 acl: 3,3,3 rad:4, mass:5,color:#0x000000
         //string: 3737|obj|1,1,1|2,2,2|3,3,3|4|5|#0x000000
         //NO VEL, ACL or COLOR CURRENTLY
-        return std::format("{}|{}|{},{},{}|{}|{}",getID(),name,getX(),getY(),getZ(),getRadius(),getMass());
+        return std::format("{}|{}|{},{},{}|{}|{}|",getID(),name,getX(),getY(),getZ(),getMass(),getRadius());
     }
 
 
@@ -445,7 +477,8 @@ public:
 
     //destructor
     ~object3d() {
-        std::erase(*worldPTR,this);
+        //this just removes the pointer from the world but we don't need to deal with that because it happens in deleteWorld()
+        //std::erase(*worldPTR,this);
         std::stringstream ss;
         ss << "Destroyed object: " << id << std::endl;
         logConsole(ss);

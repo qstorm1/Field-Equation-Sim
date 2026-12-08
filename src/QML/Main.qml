@@ -14,11 +14,14 @@ Window {
     QtObject {
         id: currentLoadedObject
         property bool objectExists: false
+        property bool isNew: false //if create new object
         property vector3d position: Qt.vector3d(0,0,0)
         property vector3d velocity: Qt.vector3d(0,0,0)
         property vector3d acceleration: Qt.vector3d(0,0,0)
         property string name: "unnamed"
         property int id: 0
+        property double mass: 1
+        property double radius: 1
 
     }
 
@@ -89,8 +92,13 @@ Window {
                 width:topBox.height-4
                 height:topBox.height-4
                 onClicked:{
-                    //TODO: update the world in main to create a new object
-                    //TODO: update currentLoadedObject
+                    //we don't want to update the world in the main thread so we just update the stuff in the gui thread
+                    currentLoadedObject.isNew=true
+                    currentLoadedObject.objectExists=true
+                    currentLoadedObject.name="unnamed"
+                    currentLoadedObject.position=Qt.vector3d(0,0,0);
+                    currentLoadedObject.mass=1
+                    currentLoadedObject.radius=1
 
                 }
             }
@@ -187,6 +195,12 @@ Window {
                                     onAccepted: {
                                         currentLoadedObject.name=text
                                     }
+                                    onEditingFinished: {
+                                        currentLoadedObject.name=text
+                                    }
+                                    onTextEdited: {
+                                        currentLoadedObject.name=text
+                                    }
                                 }
                             }
                         }
@@ -251,9 +265,16 @@ Window {
                                     TextInput {
                                         anchors.centerIn: parent
                                         text: currentLoadedObject.position.x
-                                        onAccepted: {
-                                            currentLoadedObject.position.x=text
+                                        onEditingFinished: {
+                                            currentLoadedObject.position.x=Number(text)
                                         }
+                                        onAccepted: {
+                                            currentLoadedObject.position.x=Number(text)
+                                        }
+                                        onTextEdited: {
+                                            currentLoadedObject.position.x=Number(text)
+                                        }
+
                                     }
                                 }
 
@@ -266,8 +287,14 @@ Window {
                                     TextInput {
                                         anchors.centerIn: parent
                                         text: currentLoadedObject.position.y
+                                        onEditingFinished: {
+                                            currentLoadedObject.position.y=Number(text)
+                                        }
                                         onAccepted: {
-                                            currentLoadedObject.position.y=text
+                                            currentLoadedObject.position.y=Number(text)
+                                        }
+                                        onTextEdited: {
+                                            currentLoadedObject.position.y=Number(text)
                                         }
                                     }
                                 }
@@ -281,15 +308,116 @@ Window {
                                     TextInput {
                                         anchors.centerIn: parent
                                         text: currentLoadedObject.position.z
+                                        onEditingFinished: {
+                                            currentLoadedObject.position.z=Number(text)
+                                        }
                                         onAccepted: {
-                                            currentLoadedObject.position.z=text
+                                            currentLoadedObject.position.z=Number(text)
+                                        }
+                                        onTextEdited: {
+                                            currentLoadedObject.position.z=Number(text)
                                         }
                                     }
                                 }
-                                //|   |         |
-                                //         ^
                             }
 
+                        }
+
+                        Rectangle {
+                            id:massSection
+                            width:parent.width
+                            height:objectInfoSize*window.height
+                            Rectangle {
+                                width:parent.width/3
+                                height:parent.height
+                                color: "transparent"
+                                Text {
+                                    text: "Mass:"
+                                    anchors.fill:parent
+                                    color:"black"
+
+                                    //auto resize the font
+                                    fontSizeMode: Text.Fit
+                                    minimumPixelSize: 8
+                                    font.pixelSize: 72
+
+                                    //set the font
+                                    font.family: "Serif"
+                                    font.bold: true
+
+                                }
+                            }
+                            Rectangle {
+                                x:parent.width/3
+                                width:parent.width*2/3
+                                height:parent.height
+                                color: "transparent"
+                                border.color:"black"
+                                TextInput{
+                                    anchors.centerIn:parent
+                                    width: parent.width*0.9
+                                    height: parent.height*0.9
+                                    text: currentLoadedObject.mass
+                                    clip:true
+                                    onAccepted: {
+                                        currentLoadedObject.mass=text
+                                    }
+                                    onEditingFinished: {
+                                        currentLoadedObject.mass=text
+                                    }
+                                    onTextEdited: {
+                                        currentLoadedObject.mass=text
+                                    }
+                                }
+                            }
+                        }
+                        Rectangle {
+                            id:radiusSection
+                            width:parent.width
+                            height:objectInfoSize*window.height
+                            Rectangle {
+                                width:parent.width/3
+                                height:parent.height
+                                color: "transparent"
+                                Text {
+                                    text: "Radius:"
+                                    anchors.fill:parent
+                                    color:"black"
+
+                                    //auto resize the font
+                                    fontSizeMode: Text.Fit
+                                    minimumPixelSize: 8
+                                    font.pixelSize: 72
+
+                                    //set the font
+                                    font.family: "Serif"
+                                    font.bold: true
+
+                                }
+                            }
+                            Rectangle {
+                                x:parent.width/3
+                                width:parent.width*2/3
+                                height:parent.height
+                                color: "transparent"
+                                border.color:"black"
+                                TextInput{
+                                    anchors.centerIn:parent
+                                    width: parent.width*0.9
+                                    height: parent.height*0.9
+                                    text: currentLoadedObject.radius
+                                    clip:true
+                                    onAccepted: {
+                                        currentLoadedObject.radius=text
+                                    }
+                                    onEditingFinished: {
+                                        currentLoadedObject.radius=text
+                                    }
+                                    onTextEdited: {
+                                        currentLoadedObject.radius=text
+                                    }
+                                }
+                            }
                         }
 
                         Rectangle {
@@ -325,6 +453,17 @@ Window {
                                 onClicked:{
                                     //TODO: update the object in the main world
                                     currentLoadedObject.objectExists=false;
+                                    if(currentLoadedObject.isNew){
+                                        worldRenderer.addNewObject(currentLoadedObject.name,
+                                            currentLoadedObject.position.x,currentLoadedObject.position.y,currentLoadedObject.position.z,
+                                            currentLoadedObject.mass,currentLoadedObject.radius)
+                                        currentLoadedObject.isNew=false
+                                    }
+                                    else {
+                                        worldRenderer.saveObjectSettings(currentLoadedObject.id, currentLoadedObject.name,
+                                            currentLoadedObject.position.x, currentLoadedObject.position.y, currentLoadedObject.position.z,
+                                            currentLoadedObject.mass, currentLoadedObject.radius)
+                                    }
                                 }
                             }
                             Button {
@@ -351,6 +490,17 @@ Window {
                                         font.family: "Serif"
                                         font.bold: true
 
+                                    }
+                                }
+                                onClicked: {
+                                    //TODO: delete object id from world
+                                    currentLoadedObject.objectExists=false;
+                                    if(currentLoadedObject.isNew){
+                                        currentLoadedObject.objectExists=false
+                                        currentLoadedObject.isNew=false
+                                    }
+                                    else {
+                                        worldRenderer.removeObject(currentLoadedObject.id)
                                     }
                                 }
                             }
@@ -382,6 +532,13 @@ Window {
                                 onClicked: {
                                     //TODO: delete object id from world
                                     currentLoadedObject.objectExists=false;
+                                    if(currentLoadedObject.isNew){
+                                        currentLoadedObject.objectExists=false
+                                        currentLoadedObject.isNew=false
+                                    }
+                                    else {
+                                        worldRenderer.removeObject(currentLoadedObject.id)
+                                    }
                                 }
                             }
                         }
@@ -432,6 +589,8 @@ Window {
                             currentLoadedObject.id = parts[0]
                             currentLoadedObject.name = parts[1]
                             currentLoadedObject.position = Qt.vector3d(+pos[0], +pos[1], +pos[2])
+                            currentLoadedObject.mass=parts[3]
+                            currentLoadedObject.radius=parts[4]
                         }
 
                     }
