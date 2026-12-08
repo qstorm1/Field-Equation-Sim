@@ -157,12 +157,18 @@ if(UNIX AND NOT APPLE)
 
 elseif(WIN32 OR WIN64)
 
-    #idk how to import glm using files
+
+    cmake_minimum_required(VERSION 3.16)
+    project(Gravitational_Lensing_Simulation LANGUAGES CXX C)
 
     set(CMAKE_CXX_STANDARD 20)
 
-    add_executable(Gravitational_Lensing_Simulation
-            "src/main.cpp"
+    # Find Qt6 on Windows
+    find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 OpenGL)
+    qt_standard_project_setup(REQUIRES 6.12.1)
+
+    qt_add_executable(Gravitational_Lensing_Simulation
+            src/main.cpp
             src/Shader/shader.cpp
             src/Shader/shader.h
             dependencies/windows/glad/glad.c
@@ -171,17 +177,46 @@ elseif(WIN32 OR WIN64)
             src/Graphics/WorldRenderer.h
             src/Calculations/Tensor4.cpp
     )
-    target_include_directories(Gravitational_Lensing_Simulation PRIVATE dependencies/windows)
 
-    target_link_libraries(Gravitational_Lensing_Simulation
+    target_include_directories(Gravitational_Lensing_Simulation PRIVATE
+            dependencies/windows
+            ${CMAKE_CURRENT_SOURCE_DIR}/src/Graphics
+    )
+
+    # Build QML module
+    qt_add_qml_module(Gravitational_Lensing_Simulation
+            URI "GravitationalLensingSimulationURI"
+            VERSION 1.0
+            QML_FILES
+            src/QML/Main.qml
+            SOURCES
+            src/Graphics/WorldRenderer.h
+            src/Graphics/WorldRenderer.cpp
+            RESOURCES
+            assets/gui/create-new-object-icon.png
+            assets/gui/settings-icon.png
+    )
+
+    target_link_libraries(Gravitational_Lensing_Simulation PUBLIC
             ${CMAKE_SOURCE_DIR}/dependencies/windows/GLFW/libglfw3.a
             opengl32
-            symengine)
-    #gdi32 doesn't work on linux so we shouldn't import it, you can still install it if it says it needs it but don't include it in any header files
+            symengine
+            Qt6::Core
+            Qt6::Gui
+            Qt6::Qml
+            Qt6::Quick
+            Qt6::QuickControls2
+            Qt6::OpenGL
+    )
+
+    target_compile_options(Gravitational_Lensing_Simulation PRIVATE
+            -include glad/glad.h
+    )
 
     #builds to build folder
     set_target_properties(Gravitational_Lensing_Simulation PROPERTIES
             RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/build/windows")
+
 endif ()
 
 target_include_directories(Gravitational_Lensing_Simulation PRIVATE

@@ -36,7 +36,7 @@ inline std::atomic running(false);
 
 //WHENEVER EDITING world YOU MUST RUN worldMutex.lock() FIRST AND THEN WHEN YOUR DONE READING/WRITING VALUES USE worldMutex.unlock()
 inline std::mutex worldMutex;
-inline World world;
+//inline World world;
 
 
 

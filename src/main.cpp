@@ -6,6 +6,10 @@
 #include <QOpenGLContext>
 #include <thread>
 
+#include <QGuiApplication>
+#include <QQmlApplicationEngine>
+#include <QQuickStyle>
+
 #include "configSym.h"
 #include "symengine/polys/msymenginepoly.h"
 #include "Calculations/MetricSolver.h"
@@ -23,6 +27,7 @@ int main(int argc, char *argv[])
 
     //set the qmi graphics api to be openGL
     QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL);
+    QQuickStyle::setStyle("Basic");
 
 
 
