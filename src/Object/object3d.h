@@ -33,7 +33,7 @@
 
 
 
-#define G (6.6743 * pow(10,-11))
+
 constexpr int c = 299792458;
 constexpr double G = 6.6743e-11;
 constexpr double pi = 3.14159265;
@@ -90,9 +90,10 @@ public:
 
     std::string name;
     //constructor with default params using an initializer list
-    object3d(const std::vector<object3d*>* world,const double x = 0, const double y = 0, const double z = 0,
-           const double mass = 1, const double radius = 1, std::string name = "")
-        : x(x), y(y), z(z), mass(mass), radius(radius)
+    object3d( std::vector<object3d*>* world,const double x = 0, const double y = 0, const double z = 0,
+           const double mass = 1, const double radius = 1, std::string name = "", const double Vx = 0, const double Vy = 0,
+           const double Vz = 0)
+        : x(x), y(y), z(z), mass(mass), radius(radius), Vx(Vx), Vy(Vy), Vz(Vz)
     {
         //checks if user has met the preconditions
         if (mass <= 0) {
