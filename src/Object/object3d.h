@@ -245,6 +245,31 @@ public:
         }
     }
 
+    void setPos(const std::vector<object3d*>& world, const double nx,const double ny,const  double nz,const double rad)
+    {
+        const double oldX = x;
+        const double oldY = y;
+        const double oldZ = z;
+        const double oldRad = rad;
+        x = nx;
+        y = ny;
+        z = nz;
+        radius = rad;
+
+        //throw exception if 2 objects overlap during
+        try
+        {
+            checkCollision(world);
+        }
+        catch (const std::invalid_argument& e)
+        {
+            x=oldZ;
+            y=oldZ;
+            z=oldZ;
+            radius=oldRad;
+        }
+    }
+
     void setRadius(const std::vector<object3d*>& world, const double n) {
         const double oldRadius = radius;
         radius = n;
@@ -304,7 +329,7 @@ public:
         //object3d: id: 3737 pos: 1,1,1 vel:2,2,2 acl: 3,3,3 rad:4, mass:5,color:#0x000000
         //string: 3737|obj|1,1,1|2,2,2|3,3,3|4|5|#0x000000
         //NO VEL, ACL or COLOR CURRENTLY
-        return std::format("{}|{}|{},{},{}|{}|{}",getID(),name,getX(),getY(),getZ(),getRadius(),getMass());
+        return std::format("{}|{}|{},{},{}|{}|{}|",getID(),name,getX(),getY(),getZ(),getMass(),getRadius());
     }
 
 

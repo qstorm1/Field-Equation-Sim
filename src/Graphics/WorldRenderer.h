@@ -72,10 +72,11 @@ public slots:
     {
         worldMutex.lock();
         //get the pointer to the object, this pointer is stored in world
-        const object3d* obj= &object3d::getObjectByID(&world,id);
+        object3d* obj= &object3d::getObjectByID(&world,id);
         //delete what the pointer was pointing to, and replace it with a new object we created
-        delete obj;//delete the old object
-        obj = new object3d(&world,x,y,z,mass,radius,name.toStdString());
+
+        obj->setPos(world,x,y,z,radius);
+        obj->setMass(mass);
         //note that we don't need to reset the pointer in the world
         worldMutex.unlock();
         emit worldUpdate();

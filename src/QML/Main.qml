@@ -20,6 +20,8 @@ Window {
         property vector3d acceleration: Qt.vector3d(0,0,0)
         property string name: "unnamed"
         property int id: 0
+        property double mass: 1
+        property double radius: 1
 
     }
 
@@ -95,6 +97,8 @@ Window {
                     currentLoadedObject.objectExists=true
                     currentLoadedObject.name="unnamed"
                     currentLoadedObject.position=Qt.vector3d(0,0,0);
+                    currentLoadedObject.mass=1
+                    currentLoadedObject.radius=1
 
                 }
             }
@@ -320,6 +324,103 @@ Window {
                         }
 
                         Rectangle {
+                            id:massSection
+                            width:parent.width
+                            height:objectInfoSize*window.height
+                            Rectangle {
+                                width:parent.width/3
+                                height:parent.height
+                                color: "transparent"
+                                Text {
+                                    text: "Mass:"
+                                    anchors.fill:parent
+                                    color:"black"
+
+                                    //auto resize the font
+                                    fontSizeMode: Text.Fit
+                                    minimumPixelSize: 8
+                                    font.pixelSize: 72
+
+                                    //set the font
+                                    font.family: "Serif"
+                                    font.bold: true
+
+                                }
+                            }
+                            Rectangle {
+                                x:parent.width/3
+                                width:parent.width*2/3
+                                height:parent.height
+                                color: "transparent"
+                                border.color:"black"
+                                TextInput{
+                                    anchors.centerIn:parent
+                                    width: parent.width*0.9
+                                    height: parent.height*0.9
+                                    text: currentLoadedObject.mass
+                                    clip:true
+                                    onAccepted: {
+                                        currentLoadedObject.mass=text
+                                    }
+                                    onEditingFinished: {
+                                        currentLoadedObject.mass=text
+                                    }
+                                    onTextEdited: {
+                                        currentLoadedObject.mass=text
+                                    }
+                                }
+                            }
+                        }
+                        Rectangle {
+                            id:radiusSection
+                            width:parent.width
+                            height:objectInfoSize*window.height
+                            Rectangle {
+                                width:parent.width/3
+                                height:parent.height
+                                color: "transparent"
+                                Text {
+                                    text: "Radius:"
+                                    anchors.fill:parent
+                                    color:"black"
+
+                                    //auto resize the font
+                                    fontSizeMode: Text.Fit
+                                    minimumPixelSize: 8
+                                    font.pixelSize: 72
+
+                                    //set the font
+                                    font.family: "Serif"
+                                    font.bold: true
+
+                                }
+                            }
+                            Rectangle {
+                                x:parent.width/3
+                                width:parent.width*2/3
+                                height:parent.height
+                                color: "transparent"
+                                border.color:"black"
+                                TextInput{
+                                    anchors.centerIn:parent
+                                    width: parent.width*0.9
+                                    height: parent.height*0.9
+                                    text: currentLoadedObject.radius
+                                    clip:true
+                                    onAccepted: {
+                                        currentLoadedObject.radius=text
+                                    }
+                                    onEditingFinished: {
+                                        currentLoadedObject.radius=text
+                                    }
+                                    onTextEdited: {
+                                        currentLoadedObject.radius=text
+                                    }
+                                }
+                            }
+                        }
+
+                        Rectangle {
                             id: bottomButtons
                             border.color: "black"
                             width:parent.width;
@@ -354,12 +455,14 @@ Window {
                                     currentLoadedObject.objectExists=false;
                                     if(currentLoadedObject.isNew){
                                         worldRenderer.addNewObject(currentLoadedObject.name,
-                                            currentLoadedObject.position.x,currentLoadedObject.position.y,currentLoadedObject.position.z,1,0.1)
+                                            currentLoadedObject.position.x,currentLoadedObject.position.y,currentLoadedObject.position.z,
+                                            currentLoadedObject.mass,currentLoadedObject.radius)
                                         currentLoadedObject.isNew=false
                                     }
                                     else {
                                         worldRenderer.saveObjectSettings(currentLoadedObject.id, currentLoadedObject.name,
-                                            currentLoadedObject.position.x, currentLoadedObject.position.y, currentLoadedObject.position.z, 1, 0.1)
+                                            currentLoadedObject.position.x, currentLoadedObject.position.y, currentLoadedObject.position.z,
+                                            currentLoadedObject.mass, currentLoadedObject.radius)
                                     }
                                 }
                             }
@@ -387,6 +490,17 @@ Window {
                                         font.family: "Serif"
                                         font.bold: true
 
+                                    }
+                                }
+                                onClicked: {
+                                    //TODO: delete object id from world
+                                    currentLoadedObject.objectExists=false;
+                                    if(currentLoadedObject.isNew){
+                                        currentLoadedObject.objectExists=false
+                                        currentLoadedObject.isNew=false
+                                    }
+                                    else {
+                                        worldRenderer.removeObject(currentLoadedObject.id)
                                     }
                                 }
                             }
@@ -475,6 +589,8 @@ Window {
                             currentLoadedObject.id = parts[0]
                             currentLoadedObject.name = parts[1]
                             currentLoadedObject.position = Qt.vector3d(+pos[0], +pos[1], +pos[2])
+                            currentLoadedObject.mass=parts[3]
+                            currentLoadedObject.radius=parts[4]
                         }
 
                     }
