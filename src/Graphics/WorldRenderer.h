@@ -66,32 +66,40 @@ public:
     }
 
 public slots:
-    void saveObjectSettings(int id,QString name, float x,float y,float z, float dx, float dy,float dz, float mass, float radius)
+    void saveObjectSettings(const int id, const QString& name, const float x,const float y,const float z,
+        /*const float dx, const float dy,const float dz, */
+        const float mass, const float radius)
     {
         worldMutex.lock();
-        object3d* obj= &object3d::getObjectByID(&world,id);
+        //get the pointer to the object, this pointer is stored in world
+        const object3d* obj= &object3d::getObjectByID(&world,id);
+        //delete what the pointer was pointing to, and replace it with a new object we created
         delete obj;//delete the old object
-        obj = new object3d(x,y,z,mass,radius,name.toStdString());
-
-
+        obj = new object3d(&world,x,y,z,mass,radius,name.toStdString());
+        //note that we don't need to reset the pointer in the world
         worldMutex.unlock();
-        //updateMainThreadWorld();
+        emit worldUpdate();
     }
 
-    void addNewObject(int id,QString name, float x,float y,float z, float dx, float dy,float dz, float mass, float radius)
+    void addNewObject(const QString& name, const float x,const float y,const float z,
+        /*const float dx, const float dy,const float dz,*/
+        const float mass, const float radius)
     {
         //add new object to world
         worldMutex.lock();
         //set the given world array to have this value (there will only be one from main that will hold all the data)
-        world.push_back(new object3d(x,y,z,mass,radius,name.toStdString()));
+        world.push_back(new object3d(&world,x,y,z,mass,radius,name.toStdString()));
+        //TODO:make the settings menu automatically switch to editing this object
         worldMutex.unlock();
     }
 
-    void removeObject(const QString objectRemoved)
+    void removeObject(const int id)
     {
         //delete object from world
         worldMutex.lock();
-
+        const object3d* obj = &object3d::getObjectByID(&world, id);
+        delete obj;
+        std::erase(world,obj);
         worldMutex.unlock();
     }
 

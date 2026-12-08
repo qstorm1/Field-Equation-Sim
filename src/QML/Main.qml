@@ -251,8 +251,8 @@ Window {
                                     TextInput {
                                         anchors.centerIn: parent
                                         text: currentLoadedObject.position.x
-                                        onAccepted: {
-                                            currentLoadedObject.position.x=text
+                                        onEditingFinished: {
+                                            currentLoadedObject.position.x=Number(text)
                                         }
                                     }
                                 }
@@ -325,7 +325,8 @@ Window {
                                 onClicked:{
                                     //TODO: update the object in the main world
                                     currentLoadedObject.objectExists=false;
-                                    worldRenderer.saveObjectSettings
+                                    worldRenderer.saveObjectSettings(currentLoadedObject.id,currentLoadedObject.name,
+                                        currentLoadedObject.position.x,currentLoadedObject.position.y,currentLoadedObject.position.z,1,0.1)
                                 }
                             }
                             Button {

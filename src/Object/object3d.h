@@ -288,6 +288,10 @@ public:
         {
             if (isOverlapping(*other))
             {
+                if (other->getID() == getID())
+                {
+                    continue;//object cannot collide with itself
+                }
                 std::stringstream errorMessage;
                 errorMessage << "objects cannot overlap: overlapping with: " << other->name + " id: " <<  other->id;
                 throw std::invalid_argument(errorMessage.str());
