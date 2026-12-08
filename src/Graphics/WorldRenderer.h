@@ -91,6 +91,7 @@ public slots:
         world.push_back(new object3d(&world,x,y,z,mass,radius,name.toStdString()));
         //TODO:make the settings menu automatically switch to editing this object
         worldMutex.unlock();
+        emit worldUpdate();
     }
 
     void removeObject(const int id)
@@ -101,6 +102,7 @@ public slots:
         delete obj;
         std::erase(world,obj);
         worldMutex.unlock();
+        emit worldUpdate();
     }
 
 

@@ -14,6 +14,7 @@ Window {
     QtObject {
         id: currentLoadedObject
         property bool objectExists: false
+        property bool isNew: false //if create new object
         property vector3d position: Qt.vector3d(0,0,0)
         property vector3d velocity: Qt.vector3d(0,0,0)
         property vector3d acceleration: Qt.vector3d(0,0,0)
@@ -89,8 +90,11 @@ Window {
                 width:topBox.height-4
                 height:topBox.height-4
                 onClicked:{
-                    //TODO: update the world in main to create a new object
-                    //TODO: update currentLoadedObject
+                    //we don't want to update the world in the main thread so we just update the stuff in the gui thread
+                    currentLoadedObject.isNew=true
+                    currentLoadedObject.objectExists=true
+                    currentLoadedObject.name="unnamed"
+                    currentLoadedObject.position=Qt.vector3d(0,0,0);
 
                 }
             }
@@ -187,6 +191,12 @@ Window {
                                     onAccepted: {
                                         currentLoadedObject.name=text
                                     }
+                                    onEditingFinished: {
+                                        currentLoadedObject.name=text
+                                    }
+                                    onTextEdited: {
+                                        currentLoadedObject.name=text
+                                    }
                                 }
                             }
                         }
@@ -254,6 +264,13 @@ Window {
                                         onEditingFinished: {
                                             currentLoadedObject.position.x=Number(text)
                                         }
+                                        onAccepted: {
+                                            currentLoadedObject.position.x=Number(text)
+                                        }
+                                        onTextEdited: {
+                                            currentLoadedObject.position.x=Number(text)
+                                        }
+
                                     }
                                 }
 
@@ -266,8 +283,14 @@ Window {
                                     TextInput {
                                         anchors.centerIn: parent
                                         text: currentLoadedObject.position.y
+                                        onEditingFinished: {
+                                            currentLoadedObject.position.y=Number(text)
+                                        }
                                         onAccepted: {
-                                            currentLoadedObject.position.y=text
+                                            currentLoadedObject.position.y=Number(text)
+                                        }
+                                        onTextEdited: {
+                                            currentLoadedObject.position.y=Number(text)
                                         }
                                     }
                                 }
@@ -281,13 +304,17 @@ Window {
                                     TextInput {
                                         anchors.centerIn: parent
                                         text: currentLoadedObject.position.z
+                                        onEditingFinished: {
+                                            currentLoadedObject.position.z=Number(text)
+                                        }
                                         onAccepted: {
-                                            currentLoadedObject.position.z=text
+                                            currentLoadedObject.position.z=Number(text)
+                                        }
+                                        onTextEdited: {
+                                            currentLoadedObject.position.z=Number(text)
                                         }
                                     }
                                 }
-                                //|   |         |
-                                //         ^
                             }
 
                         }
@@ -325,8 +352,15 @@ Window {
                                 onClicked:{
                                     //TODO: update the object in the main world
                                     currentLoadedObject.objectExists=false;
-                                    worldRenderer.saveObjectSettings(currentLoadedObject.id,currentLoadedObject.name,
-                                        currentLoadedObject.position.x,currentLoadedObject.position.y,currentLoadedObject.position.z,1,0.1)
+                                    if(currentLoadedObject.isNew){
+                                        worldRenderer.addNewObject(currentLoadedObject.name,
+                                            currentLoadedObject.position.x,currentLoadedObject.position.y,currentLoadedObject.position.z,1,0.1)
+                                        currentLoadedObject.isNew=false
+                                    }
+                                    else {
+                                        worldRenderer.saveObjectSettings(currentLoadedObject.id, currentLoadedObject.name,
+                                            currentLoadedObject.position.x, currentLoadedObject.position.y, currentLoadedObject.position.z, 1, 0.1)
+                                    }
                                 }
                             }
                             Button {
@@ -384,6 +418,13 @@ Window {
                                 onClicked: {
                                     //TODO: delete object id from world
                                     currentLoadedObject.objectExists=false;
+                                    if(currentLoadedObject.isNew){
+                                        currentLoadedObject.objectExists=false
+                                        currentLoadedObject.isNew=false
+                                    }
+                                    else {
+                                        worldRenderer.removeObject(currentLoadedObject.id)
+                                    }
                                 }
                             }
                         }
