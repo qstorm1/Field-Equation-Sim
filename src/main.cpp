@@ -105,6 +105,7 @@ void mainThread(){
     {
         if (true)
         {
+            std::cout << "Welcome to the new location of my testing lab!";
             return;
         }
 
@@ -115,7 +116,7 @@ void mainThread(){
         update renderer only settings
         currently the plan is for the renderer to read the world through a mutex but eventually I want this system:
         there is a "changelog" that connects object id to it's position.
-        the renderer will take the previous frame, and the next frame, and will linearly interperlate the object based on the previous frames frame rate
+        the renderer will take the previous frame, and the next frame, and will linearly interpolate the object based on the previous frames frame rate
         Whenever an object is created, it updates the render thread and main threads world objects.
         in the synchronize() it will
         a
@@ -147,7 +148,7 @@ void mainThread(){
 
 
         future updates:
-        in thread two linear interprolation
+        in thread two linear interpolation
 
         */
     }

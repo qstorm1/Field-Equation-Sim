@@ -77,6 +77,7 @@ if(UNIX AND NOT APPLE)
             src/Shader/shader.h
             src/Calculations/TensorMath.h
             src/Calculations/Tensor4.cpp
+            src/Object/object3d.cpp
     )
 
     target_include_directories(Gravitational_Lensing_Simulation PRIVATE
@@ -176,6 +177,7 @@ elseif(WIN32 OR WIN64)
             src/Graphics/WorldRenderer.cpp
             src/Graphics/WorldRenderer.h
             src/Calculations/Tensor4.cpp
+            src/Object/object3d.cpp
     )
 
     target_include_directories(Gravitational_Lensing_Simulation PRIVATE
