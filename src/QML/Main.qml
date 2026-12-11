@@ -1,0 +1,611 @@
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls
+import GravitationalLensingSimulationURI
+
+
+//list of fonts: https://en.wikipedia.org/wiki/List_of_typefaces_included_with_Microsoft_Windows
+//A majority if not all the code here happens on the gui thread
+Window {
+
+    //this is the object loaded on the side menu. if an object is being created or edited, the variables for that object go here
+    //when objectExists is false that means rendering just a list of objects from the world.
+    //this does require using a mutex and slowing the code though
+    QtObject {
+        id: currentLoadedObject
+        property bool objectExists: false
+        property bool isNew: false //if create new object
+        property vector3d position: Qt.vector3d(0,0,0)
+        property vector3d velocity: Qt.vector3d(0,0,0)
+        property vector3d acceleration: Qt.vector3d(0,0,0)
+        property string name: "unnamed"
+        property int id: 0
+        property double mass: 1
+        property double radius: 1
+
+    }
+
+    id: "window"
+
+
+    //TODO: make these change like clion boxes
+    //global variables, these are all ratios so I wouldn't recommend editing them unless you know what your doing
+    property double sideBarWidth: 1/3
+    property double upBarHeight: 1/14
+    property double borderGUI: 1/40
+    property double thingSize: 1/9
+    property double objectInfoSize: 1/20
+
+
+
+    //window information
+    color: "black"
+    visible: true
+    width: 720//TODO: make a public slot that gets the GlobalVariables.initWidth/initHeight
+    height: 480
+
+
+
+    //this is the openGL renderer
+    WorldRenderer{
+        id:worldRenderer
+        x:0
+        y:0
+        width: window.width*(1-sideBarWidth)
+        height: window.height
+    }
+
+
+
+    //this is the side menu it is located at the right side of the screen and is 1/3rd the width of the screen as of writing (determined by sideBarWidth)
+    Rectangle{
+        id: sideMenu
+        x:window.width*(1-window.sideBarWidth)
+        y:0
+        width: window.width*window.sideBarWidth
+        height: window.height
+        color: "white"
+
+        //the box area at the top of the side menu
+        Rectangle{
+            id:topBox
+            x:0
+            y:0
+            width:parent.width
+            height:parent.height*upBarHeight
+            color:"gray"
+            border.color:"black"
+            Button {
+                id:createNewItem
+                background: Rectangle {
+                    color: parent.down ? "#5f5f5f" : (parent.hovered ? "#8e8b8b" : "#afafaf")
+                    Image{
+                        anchors.fill: parent
+                        source: "../../assets/gui/create-new-object-icon.png"
+                        fillMode:Image.Stretch
+                    }
+
+                }
+                //TODO: make these dynamically resize
+                x:2
+                y:2
+                width:topBox.height-4
+                height:topBox.height-4
+                onClicked:{
+                    //we don't want to update the world in the main thread so we just update the stuff in the gui thread
+                    currentLoadedObject.isNew=true
+                    currentLoadedObject.objectExists=true
+                    currentLoadedObject.name="unnamed"
+                    currentLoadedObject.position=Qt.vector3d(0,0,0);
+                    currentLoadedObject.mass=1
+                    currentLoadedObject.radius=1
+
+                }
+            }
+
+            //when clicked activate an instance of the settings menu
+            Button {
+                id:settings
+                background: Rectangle {
+                    color: parent.down ? "#5f5f5f" : (parent.hovered ? "#8e8b8b" : "#afafaf")
+                    Image {
+                        anchors.fill: parent
+                        source: "../../assets/gui/settings-icon.png"
+                        fillMode:Image.Stretch
+                    }
+                }
+                x:topBox.width-topBox.height-2
+                y:2
+                width:topBox.height-4
+                height:topBox.height-4
+
+            }
+
+        }
+
+
+        //this is where the rest of the stuff goes
+        Rectangle{
+            id: contentBox
+            x:0
+            y:parent.height*upBarHeight
+            width:parent.width
+            height:parent.height-(parent.height*upBarHeight)
+            color:"white"
+            border.color:"black"
+            //this is the rectangle inside the border
+            Rectangle {
+                id:contentArea
+                //it is calculated based on window size rather then
+                x: borderGUI * window.width
+                y: borderGUI * window.height
+                width: parent.width-(borderGUI*window.width*2)
+                height: parent.height-(borderGUI*window.height)
+                //if there currently is an object loaded, then render the edit Item
+                Loader {
+                    anchors.fill: parent
+                    sourceComponent: currentLoadedObject.objectExists ? editObj : defaultContentBox
+                }
+            }
+            Component {
+                id: editObj
+                ScrollView {
+                    width:contentArea.width
+                    height:contentArea.height
+                    Column {
+                        //this is what the content box contains when no objects are being created/edited
+                        width: contentArea.width
+                        spacing: 10
+                        Rectangle {
+                            id:nameSection
+                            width:parent.width
+                            height:objectInfoSize*window.height
+                            Rectangle {
+                                width:parent.width/3
+                                height:parent.height
+                                color: "transparent"
+                                Text {
+                                    text: "Name:"
+                                    anchors.fill:parent
+                                    color:"black"
+
+                                    //auto resize the font
+                                    fontSizeMode: Text.Fit
+                                    minimumPixelSize: 8
+                                    font.pixelSize: 72
+
+                                    //set the font
+                                    font.family: "Serif"
+                                    font.bold: true
+
+                                }
+                            }
+                            Rectangle {
+                                x:parent.width/3
+                                width:parent.width*2/3
+                                height:parent.height
+                                color: "transparent"
+                                border.color:"black"
+                                TextInput{
+                                    anchors.centerIn:parent
+                                    width: parent.width*0.9
+                                    height: parent.height*0.9
+                                    text: currentLoadedObject.name
+                                    clip:true
+                                    onAccepted: {
+                                        currentLoadedObject.name=text
+                                    }
+                                    onEditingFinished: {
+                                        currentLoadedObject.name=text
+                                    }
+                                    onTextEdited: {
+                                        currentLoadedObject.name=text
+                                    }
+                                }
+                            }
+                        }
+                        Rectangle {
+                            id:idSection
+                            width:parent.width
+                            height:objectInfoSize*window.height
+                            Text {
+                                text: "Object ID: " + currentLoadedObject.id
+                                anchors.fill:parent
+                                color:"black"
+
+                                //auto resize the font
+                                fontSizeMode: Text.Fit
+                                minimumPixelSize: 8
+                                font.pixelSize: 72
+
+                                //set the font
+                                font.family: "Serif"
+                                font.bold: true
+                            }
+                        }
+                        Rectangle {
+                            id:position
+                            width:parent.width
+                            height:objectInfoSize*window.height
+                            border.color:"black"
+                            //TODO: you can scroll when the textbox is focuses and the values will go up/down
+                            Rectangle{
+                                width:parent.width/3
+                                height:parent.height
+                                //|   |         |
+                                //  ^
+                                Text {
+                                    text: "Pos:"
+                                    anchors.fill:parent
+                                    color:"black"
+
+                                    //auto resize the font
+                                    fontSizeMode: Text.Fit
+                                    minimumPixelSize: 8
+                                    font.pixelSize: 72
+
+                                    //set the font
+                                    font.family: "Serif"
+                                    font.bold: true
+                                }
+                            }
+                            Rectangle{
+                                id:posHolder
+                                x:parent.width/3
+                                width:parent.width*2/3
+                                height:parent.height
+                                border.color:"black"
+                                Rectangle {
+                                    id:xHolder
+                                    x: 1
+                                    y: 1
+                                    width: parent.width / 3 - 2
+                                    height: parent.height - 2
+                                    border.color: "black"
+                                    TextInput {
+                                        anchors.centerIn: parent
+                                        text: currentLoadedObject.position.x
+                                        onEditingFinished: {
+                                            currentLoadedObject.position.x=Number(text)
+                                        }
+                                        onAccepted: {
+                                            currentLoadedObject.position.x=Number(text)
+                                        }
+                                        onTextEdited: {
+                                            currentLoadedObject.position.x=Number(text)
+                                        }
+
+                                    }
+                                }
+
+                                Rectangle {
+                                    x: 1 + parent.width / 3
+                                    y: 1
+                                    width: parent.width / 3 - 2
+                                    height: parent.height - 2
+                                    border.color: "black"
+                                    TextInput {
+                                        anchors.centerIn: parent
+                                        text: currentLoadedObject.position.y
+                                        onEditingFinished: {
+                                            currentLoadedObject.position.y=Number(text)
+                                        }
+                                        onAccepted: {
+                                            currentLoadedObject.position.y=Number(text)
+                                        }
+                                        onTextEdited: {
+                                            currentLoadedObject.position.y=Number(text)
+                                        }
+                                    }
+                                }
+
+                                Rectangle{
+                                    x:1+parent.width*2/3
+                                    y:1
+                                    width:parent.width/3-2
+                                    height:parent.height-2
+                                    border.color:"black"
+                                    TextInput {
+                                        anchors.centerIn: parent
+                                        text: currentLoadedObject.position.z
+                                        onEditingFinished: {
+                                            currentLoadedObject.position.z=Number(text)
+                                        }
+                                        onAccepted: {
+                                            currentLoadedObject.position.z=Number(text)
+                                        }
+                                        onTextEdited: {
+                                            currentLoadedObject.position.z=Number(text)
+                                        }
+                                    }
+                                }
+                            }
+
+                        }
+
+                        Rectangle {
+                            id:massSection
+                            width:parent.width
+                            height:objectInfoSize*window.height
+                            Rectangle {
+                                width:parent.width/3
+                                height:parent.height
+                                color: "transparent"
+                                Text {
+                                    text: "Mass:"
+                                    anchors.fill:parent
+                                    color:"black"
+
+                                    //auto resize the font
+                                    fontSizeMode: Text.Fit
+                                    minimumPixelSize: 8
+                                    font.pixelSize: 72
+
+                                    //set the font
+                                    font.family: "Serif"
+                                    font.bold: true
+
+                                }
+                            }
+                            Rectangle {
+                                x:parent.width/3
+                                width:parent.width*2/3
+                                height:parent.height
+                                color: "transparent"
+                                border.color:"black"
+                                TextInput{
+                                    anchors.centerIn:parent
+                                    width: parent.width*0.9
+                                    height: parent.height*0.9
+                                    text: currentLoadedObject.mass
+                                    clip:true
+                                    onAccepted: {
+                                        currentLoadedObject.mass=text
+                                    }
+                                    onEditingFinished: {
+                                        currentLoadedObject.mass=text
+                                    }
+                                    onTextEdited: {
+                                        currentLoadedObject.mass=text
+                                    }
+                                }
+                            }
+                        }
+                        Rectangle {
+                            id:radiusSection
+                            width:parent.width
+                            height:objectInfoSize*window.height
+                            Rectangle {
+                                width:parent.width/3
+                                height:parent.height
+                                color: "transparent"
+                                Text {
+                                    text: "Radius:"
+                                    anchors.fill:parent
+                                    color:"black"
+
+                                    //auto resize the font
+                                    fontSizeMode: Text.Fit
+                                    minimumPixelSize: 8
+                                    font.pixelSize: 72
+
+                                    //set the font
+                                    font.family: "Serif"
+                                    font.bold: true
+
+                                }
+                            }
+                            Rectangle {
+                                x:parent.width/3
+                                width:parent.width*2/3
+                                height:parent.height
+                                color: "transparent"
+                                border.color:"black"
+                                TextInput{
+                                    anchors.centerIn:parent
+                                    width: parent.width*0.9
+                                    height: parent.height*0.9
+                                    text: currentLoadedObject.radius
+                                    clip:true
+                                    onAccepted: {
+                                        currentLoadedObject.radius=text
+                                    }
+                                    onEditingFinished: {
+                                        currentLoadedObject.radius=text
+                                    }
+                                    onTextEdited: {
+                                        currentLoadedObject.radius=text
+                                    }
+                                }
+                            }
+                        }
+
+                        Rectangle {
+                            id: bottomButtons
+                            border.color: "black"
+                            width:parent.width;
+                            height:thingSize*window.height
+                            Button {
+                                id:saveButton
+                                x:3
+                                y:3
+                                width:parent.width/3-6
+                                height:parent.height-6
+                                background: Rectangle {
+                                    color: parent.down ? "#47bd4c" : (parent.hovered ? "#aaff00" : "#74ec12")
+                                    border.color:"black"
+                                    Text{
+                                        anchors.fill:parent
+                                        anchors.margins: 10
+                                        color:"black"
+                                        text:"Save"
+
+                                        //auto resize the font
+                                        fontSizeMode: Text.Fit
+                                        minimumPixelSize: 8
+                                        font.pixelSize: 72
+
+                                        //set the font
+                                        font.family: "Serif"
+                                        font.bold: true
+                                    }
+                                }
+                                onClicked:{
+                                    //TODO: update the object in the main world
+                                    currentLoadedObject.objectExists=false;
+                                    if(currentLoadedObject.isNew){
+                                        worldRenderer.addNewObject(currentLoadedObject.name,
+                                            currentLoadedObject.position.x,currentLoadedObject.position.y,currentLoadedObject.position.z,
+                                            currentLoadedObject.mass,currentLoadedObject.radius)
+                                        currentLoadedObject.isNew=false
+                                    }
+                                    else {
+                                        worldRenderer.saveObjectSettings(currentLoadedObject.id, currentLoadedObject.name,
+                                            currentLoadedObject.position.x, currentLoadedObject.position.y, currentLoadedObject.position.z,
+                                            currentLoadedObject.mass, currentLoadedObject.radius)
+                                    }
+                                }
+                            }
+                            Button {
+                                id:cancelButton
+                                x:parent.width/3+3
+                                y:3
+                                width:parent.width/3-6
+                                height:parent.height-6
+                                background: Rectangle {
+                                    color: parent.down ? "#323232" : (parent.hovered ? "#acacac" : "#636363")
+                                    border.color:"black"
+                                    Text{
+                                        anchors.fill:parent
+                                        anchors.margins: 10
+                                        color:"black"
+                                        text:"Cancel"
+
+                                        //auto resize the font
+                                        fontSizeMode: Text.Fit
+                                        minimumPixelSize: 8
+                                        font.pixelSize: 72
+
+                                        //set the font
+                                        font.family: "Serif"
+                                        font.bold: true
+
+                                    }
+                                }
+                                onClicked: {
+                                    //TODO: delete object id from world
+                                    currentLoadedObject.objectExists=false;
+                                    if(currentLoadedObject.isNew){
+                                        currentLoadedObject.objectExists=false
+                                        currentLoadedObject.isNew=false
+                                    }
+                                    else {
+                                        worldRenderer.removeObject(currentLoadedObject.id)
+                                    }
+                                }
+                            }
+                            Button {
+                                id:deleteButton
+                                x:parent.width*2/3+3
+                                y:3
+                                width:parent.width/3-6
+                                height:parent.height-6
+                                background: Rectangle {
+                                    color: parent.down ? "#7c0606" : (parent.hovered ? "#ff0000" : "#ec1212")
+                                    border.color:"black"
+                                    Text{
+                                        anchors.fill:parent
+                                        anchors.margins: 10
+                                        color:"black"
+                                        text:"Delete"
+
+                                        //auto resize the font
+                                        fontSizeMode: Text.Fit
+                                        minimumPixelSize: 8
+                                        font.pixelSize: 72
+
+                                        //set the font
+                                        font.family: "Serif"
+                                        font.bold: true
+                                    }
+                                }
+                                onClicked: {
+                                    //TODO: delete object id from world
+                                    currentLoadedObject.objectExists=false;
+                                    if(currentLoadedObject.isNew){
+                                        currentLoadedObject.objectExists=false
+                                        currentLoadedObject.isNew=false
+                                    }
+                                    else {
+                                        worldRenderer.removeObject(currentLoadedObject.id)
+                                    }
+                                }
+                            }
+                        }
+
+
+                    }
+                    ScrollBar.vertical: ScrollBar{
+                        active:true
+                    }
+                }
+            }
+            Component {
+                id: defaultContentBox
+                ListView {
+                    width: contentArea.width
+                    height: contentArea.height
+                    spacing: 10
+                    clip:true
+                    model: worldRenderer.world
+                    delegate: Button {
+                        required property string modelData
+                        property var parts: modelData.split('|')
+                        property var pos: parts[2].split(',')
+                        width: contentArea.width
+                        height: thingSize*window.height
+                        background: Rectangle {
+                            color: parent.down ? "#c3a4a4" : (parent.hovered ? "#f1e7e7" : "#ec1212")
+                            border.color: "black"
+                            Text {
+                                anchors.fill:parent
+                                anchors.margins: 20
+                                color:"black"
+                                text: parts[1]
+
+                                //auto resize the font
+                                fontSizeMode: Text.Fit
+                                minimumPixelSize: 8
+                                font.pixelSize: 72
+
+                                //set the font
+                                font.family: "Comic Sans"
+                                font.bold: true
+
+                            }
+                        }
+                        onClicked: {
+                            currentLoadedObject.objectExists = true
+                            currentLoadedObject.id = parts[0]
+                            currentLoadedObject.name = parts[1]
+                            currentLoadedObject.position = Qt.vector3d(+pos[0], +pos[1], +pos[2])
+                            currentLoadedObject.mass=parts[3]
+                            currentLoadedObject.radius=parts[4]
+                        }
+
+                    }
+
+                    ScrollBar.vertical: ScrollBar {
+                        active:true
+                    }
+
+                }
+            }
+//            ColumnLayout {
+//                id: objectEditting
+//            }
+        }
+
+    }
+
+}

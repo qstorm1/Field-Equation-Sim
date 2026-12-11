@@ -30,7 +30,7 @@ void logError(T &e) {
     file.close();
 }
 
-void inline logErrorString(const std::string &str) {
+inline void logErrorString(std::string &str) {
     std::fstream file;
     file.open("..\\..\\src\\Logging\\ErrorLog.txt", std::ios::app);
     if (file.is_open()) {

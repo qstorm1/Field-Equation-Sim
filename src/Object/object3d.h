@@ -12,9 +12,13 @@
  */
 
 #pragma once
-#include <vector>
-#include <sstream>
+
+
+
+
 #include <cmath>
+#include <format>
+
 #include <string>
 #include <stdexcept>
 #include <utility>
@@ -23,9 +27,13 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include <array>
+#include <vector>
 #include <limits>
 
-#include "glad/glad.h"
+#include "src/Logging/logger.h"
+
+
+
 
 constexpr int c = 299792458;
 constexpr double G = 6.6743e-11;
@@ -33,7 +41,7 @@ constexpr double pi = 3.14159265;
 constexpr double lambda = 1.1e-52;
 
 
-//this should be in a .cpp file
+
 class object3d {
     //track object ID in case we need that or something
     static inline unsigned int totalIDs = 0;
@@ -68,14 +76,6 @@ class object3d {
     //I might not even need the vectors for world in the heads of the functions
     std::vector<object3d*>* worldPTR;
 
-    //checks if 2 objects overlap
-    [[nodiscard]] bool isOverlapping(const object3d &other) const
-    {
-        const double distanceCenter = calculateDistance(other);
-        const double radiusSum = this->radius + other.radius;
-        return radiusSum > distanceCenter;
-    }
-
 
 
 public:
@@ -83,304 +83,57 @@ public:
 
     std::string name;
     //constructor with default params using an initializer list
-    object3d(std::vector<object3d*>* world,const double x = 0, const double y = 0, const double z = 0,
-           const double mass = 1, const double radius = 1, std::string name = "", const double Vx = 0, const double Vy = 0, const double Vz = 0)
-        : x(x), y(y), z(z), mass(mass), radius(radius), Vx(Vx), Vy(Vy), Vz(Vz)
-    {
-        //checks if user has met the preconditions
-        if (mass <= 0) {
-            throw std::invalid_argument("mass must be positive");
-        }
-        if (radius <= 0) {
-            throw std::invalid_argument("radius must be positive");
-        }
-
-        //checks if velocity exceeds the speed of light
-
-        if (pow( pow(Vx, 2) + pow(Vy, 2) + pow(Vz, 2) , 0.5) >= c) {
-            throw std::invalid_argument("velocity faster than speed of light");
-        }
-
-
-        //check if the spawned object is colliding with another object, if it is an error will be thrown
-        try
-        {
-            checkCollision(*world);
-        }
-        catch (const std::invalid_argument& e)
-        {
-            throw;
-        }
-
-
-
-
-        //keeping id system because it might be useful IDK
-
-        id = ++totalIDs;   // gives object custom ID
-        //gives object of name "unnamed" if name parameter is left blank
-        this->name = name.empty() ? "unnamed" + std::to_string(id)
-                                  : std::move(name);
-
-
-
-        //set the given world array to have this value (there will only be one from main that will hold all the data)
-        world->push_back(this);
-
-        //this is only used for destructors right now, I need to research to see if this is safe TODO: that
-        worldPTR = world;
-        //std::cout << worldPTR->size() << ' ';
-        if (worldPTR->size()!=1) {
-            if (x<MinX) MinX = x;
-            else if (x>MaxX) MaxX = x;
-
-            if (y<MinY) MinY = y;
-            else if (y>MaxY) MaxY = y;
-
-            if (z<MinZ) MinZ = z;
-            else if (z>MaxZ) MaxZ = z;
-
-            if (radius<rMin) rMin = radius;
-        }else {
-            //std::cout << "Called default ";
-            MinX = x;
-            MinY = y;
-            MinZ = z;
-            MaxX = x;
-            MaxY = y;
-            MaxZ = z;
-            rMin = radius;
-        }
-
-    }
+    object3d( std::vector<object3d*>* world,
+            double x = 0, double y = 0, double z = 0,
+            double mass = 1, double radius = 1, std::string name = "Unnamed",
+            double Vx = 0, double Vy = 0, double Vz = 0);
 
     //normal functions
 
     //calculates euclidian distance
-    [[nodiscard]] double calculateDistance(const object3d &other) const {
-        return sqrt(pow(this->x - other.x,2) + pow(this->y - other.y, 2) + pow(this->z - other.z, 2));
-    }
+    [[nodiscard]] double calculateDistance(const object3d &other) const;
 
     //return a distance vector from this to other
 
-    [[nodiscard]] glm::vec3 calculateDistanceVector(const object3d &other) const {
-        const glm::vec3 distance(other.x-x, other.y-y, other.z-z);
-        return distance;
-    }
+    [[nodiscard]] glm::vec3 calculateDistanceVector(const object3d &other) const;
 
     //gets magnitude of newtonian force
-    [[nodiscard]] double calculateNewtonForceMagnitude(const object3d &other) const {
-        return (mass * other.mass * G)/(calculateDistance(other) * calculateDistance(other));
-    }
+    [[nodiscard]] double calculateNewtonForceMagnitude(const object3d &other) const;
 
     //return a force vector to another object
-    [[nodiscard]] glm::vec3 calculateNewtonForceVector(const object3d &other) const {
-        glm::vec3 force = glm::normalize(calculateDistanceVector(other));
-        force*=calculateNewtonForceMagnitude(other);
-        return force;
-    }
+    [[nodiscard]] glm::vec3 calculateNewtonForceVector(const object3d &other) const;
 
     //returns the net force being exerted on each object
-    glm::vec3 calculateGravitationalField(const std::vector<object3d*>* world) const {
-        glm::vec3 total(0.0, 0.0, 0.0);
-        //adds each force vector to total
-        for (const object3d* obj: *world) {
-            if (obj->getID() == id) continue;
-            const glm::vec3 force = calculateNewtonForceVector(*obj);
-            total+=force;
-        }
-        return total;
-    }
+    glm::vec3 calculateGravitationalField(const std::vector<object3d*>* world) const;
 
-    static double calculateForcePotential(const std::vector<object3d*>& world, const double x, const double y, const double z) {
-        //new world for test object to not have collision
-        double potential = 0;
-        for (const object3d* object : world) {
-            //calculates using newtonian force formula
-            const double dx = x - object->getX(), dy = y - object->getY(), dz = z - object->getZ();
-            const double r = object->getRadius();                  // smoothing length
-            potential -= G * object->getMass() / std::sqrt(dx*dx + dy*dy + dz*dz + r*r);
-        }
-        potential *= -1;
-        return potential;
-    }
+    static double calculateForcePotential(const std::vector<object3d*>& world, double x, double y, double z);
 
     //returns net acceleration on the object
-    glm::vec3 calculateAccelerationField(const std::vector<object3d*>* world) const {
-        glm::vec3 force = calculateGravitationalField(world);
-        force/=mass;
-        return force;
-    }
+    glm::vec3 calculateAccelerationField(const std::vector<object3d*>* world) const;
 
     //getter functions
-    [[nodiscard]] unsigned int getID() const {
-        return id;
-    }
+    [[nodiscard]] unsigned int getID() const;
 
-    [[nodiscard]] double getX() const {
-        return x;
-    }
+    [[nodiscard]] glm::vec3 getPos() const;
 
-    [[nodiscard]] double getY() const {
-        return y;
-    }
+    [[nodiscard]] glm::vec3 getVel() const;
 
-    [[nodiscard]] double getZ() const {
-        return z;
-    }
+    [[nodiscard]] double getMass() const;
 
-    [[nodiscard]] glm::vec3 getPos() const
-    {
-        return glm::vec3{getX(),getY(),getZ()};
-    }
+    [[nodiscard]] double getRadius() const;
 
-    [[nodiscard]] glm::vec3 getVel() const {
-        return glm::vec3{getVx(), getVy(), getVz()};
-    }
+    [[nodiscard]] int getShape() const;
 
-    [[nodiscard]] double getMass() const {
-        return mass;
-    }
-
-    [[nodiscard]] double getRadius() const{
-        return radius;
-    }
-    [[nodiscard]] int getShape() const
-    {
-        return renderType;
-    }
-    [[nodiscard]] double getVx() const {
-        return Vx;
-    }
-    [[nodiscard]] double getVy() const {
-        return Vy;
-    }
-    [[nodiscard]] double getVz() const {
-        return Vz;
-    }
-
-    [[nodiscard]] glm::dvec4 get4Vel() const {
-        return glm::dvec4{c, Vx, Vy, Vz};
-    }
+    //gets the 4 coordinate velocities of an object
+    [[nodiscard]] glm::dvec4 get4DVel() const;
 
     //setter functions
 
-    void setX(const std::vector<object3d*>& world, const double n) {
-        const double oldX = x;
-        if (n < MinX) MinX = n;
-        else if (n > MaxX) MaxX = n;
-        x = n;
-        //throw exception if 2 objects overlap
-        try
-        {
-            checkCollision(world);
-        }
-        catch (const std::invalid_argument& e)
-        {
-            x = oldX;
-            MinX = oldX;
-            MaxX = oldX;
-        }
-    }
+    void setPos(const std::vector<object3d*>& world, double nx, double ny, double nz, double rad);
 
-    void setY(const std::vector<object3d*>& world, const double n) {
-        const double oldY = y;
-        if (n < MinY) MinY = n;
-        else if (n > MaxY) MaxY = n;
-        y = n;
-        //throw exception if 2 objects overlap
-        try
-        {
-            checkCollision(world);
-        }
-        catch (const std::invalid_argument& e)
-        {
-            y = oldY;
-            MinY = oldY;
-            MaxY = oldY;
-        }
-    }
+    void setMass(double n);
 
-    void setZ(const std::vector<object3d*>& world, const double n) {
-        const double oldZ = z;
-        if (n < MinZ) MinZ = n;
-        else if (n > MaxZ) MaxZ = n;
-        z = n;
-        //throw exception if 2 objects overlap during
-        try
-        {
-            checkCollision(world);
-        }
-        catch (const std::invalid_argument& e)
-        {
-            z=oldZ;
-            MinZ = oldZ;
-            MaxZ = oldZ;
-        }
-    }
-
-    void setRadius(const std::vector<object3d*>& world, const double n) {
-        const double oldRadius = radius;
-        radius = n;
-        //ToDO: check for min radius resizing
-        if (n < rMin) rMin = n;
-        //throw exception if 2 objects overlap during
-        try
-        {
-            checkCollision(world);
-        }
-        catch (const std::invalid_argument& e)
-        {
-            radius = oldRadius;
-            rMin = oldRadius;
-        }
-    }
-
-    void setMass(const double n) {
-        mass = n;
-    }
-
-    void setVx(const std::vector<object3d*>& world, const double n) {
-        const double oldVx = Vx;
-        Vx = n;
-        //throw exception if 2 objects overlap
-        try
-        {
-            checkValidSpeed();
-        }
-        catch (const std::invalid_argument& e)
-        {
-            Vx = oldVx;
-        }
-    }
-
-    void setVy(const std::vector<object3d*>& world, const double n) {
-        const double oldVy = Vy;
-        Vy = n;
-        //throw exception if 2 objects overlap
-        try
-        {
-            checkValidSpeed();
-        }
-        catch (const std::invalid_argument& e)
-        {
-            Vy = oldVy;
-        }
-    }
-
-    void setVz(const std::vector<object3d*>& world, const double n) {
-        const double oldVz = Vz;
-        Vz = n;
-        //throw exception if 2 objects overlap
-        try
-        {
-            checkValidSpeed();
-        }
-        catch (const std::invalid_argument& e)
-        {
-            Vz = oldVz;
-        }
-    }
+    void setVel(double xVel, double yVel, double zVel);
 
     /**
      * Set the shape of this object (will be scaled based on radius)
@@ -390,137 +143,55 @@ public:
      *  2 = mid-polygon sphere        \n
      *  3 = high-polygon sphere
      */
-    void setShape(const int shape)
-    {
-        renderType = shape;
-    }
+    void setShape(int shape);
+
+
 
     /**
      * Throws invalid_argument error when failing collision check
      * @param world the world of objects to check collisions with
      */
-    void checkCollision(const std::vector<object3d*>& world) const noexcept(false)
-    {
-        for (const object3d* other : world)
-        {
-            if (isOverlapping(*other))
-            {
-                std::stringstream errorMessage;
-                errorMessage << "objects cannot overlap: overlapping with: " << other->name + " id: " <<  other->id;
-                throw std::invalid_argument(errorMessage.str());
-            }
-        }
-    }
+    void checkCollision(const std::vector<object3d*>& world) const noexcept(false);
 
-    void checkValidSpeed() const noexcept(false){
-        if (pow( pow(Vx, 2) + pow(Vy, 2) + pow(Vz, 2) , 0.5) >= c) {
-            throw std::invalid_argument("velocity faster than speed of light");
-        }
-    }
+    //checks if 2 objects overlap
+    [[nodiscard]]bool isOverlapping(const object3d &other) const;
 
+    std::string toString();
 
-
+    void checkValidSpeed() const noexcept(false);
 
     //operator overrides
 
-    bool operator==(const object3d &other) const {
-        return x == other.x && y == other.y && z == other.z;
-    }
+    bool operator==(const object3d &other) const;
 
     //destructor
-    ~object3d() {
-        std::erase(*worldPTR,this);
-        std::stringstream ss;
-        ss << "Destroyed object: " << id << std::endl;
-        logConsole(ss);
-    }
+    ~object3d();
 
     //static methods
 
     //gets object by ID
-    static object3d& getObjectByID(const std::vector<object3d*>* world,const unsigned int num) {
-        for (object3d* obj : *world)
-        {
-            if (obj->getID() == num)
-            {
-                return *obj;
-            }
-        }
-        throw std::out_of_range("No such object");
-    }
+    static object3d& getObjectByID(const std::vector<object3d*>* world, unsigned int num);
 
 
-    static std::vector<glm::vec3> getAllObjectsPosition(const std::vector<object3d*>* world)
-    {
-        std::vector <glm::vec3> result;
-        for (const object3d* obj : *world)
-        {
-            result.push_back(obj->getPos());
-        }
-        return result;
-    }
+    static std::vector<glm::vec3> getAllObjectsPosition(const std::vector<object3d*>* world);
 
-    static std::vector<glm::vec3>getAllObjectsVelocity(const std::vector<object3d*>* world)
-    {
-        std::vector <glm::vec3> result;
-        for (const object3d* obj : *world)
-        {
-            result.push_back(obj->getVel());
-        }
-        return result;
-    }
+    static std::vector<glm::vec3>getAllObjectsVelocity(const std::vector<object3d*>* world);
 
     //deletes all objects
-    static void deleteAllObjects(std::vector<object3d*>* world) {
-        world->clear();
-    }
+    static void deleteAllObjects(std::vector<object3d*>* world);
 
     //perhaps change this to have custom point struct as an argument
-    static double calculateMassDensity(const std::vector<object3d*>* world, const double xStart, const double yStart, const double zStart,
-        const double xEnd, const double yEnd, const double zEnd) {
-        double mass = 0;
+    //possibly unnecessary
+    static double calculateMassDensity(const std::vector<object3d*>* world, double xStart, double yStart, double zStart,
+        double xEnd, double yEnd, double zEnd);
 
-        if (xStart > xEnd) {
-            throw std::invalid_argument("Starting X value cannot be larger than ending X value.");
-        }
-        if (yStart > yEnd) {
-            throw std::invalid_argument("Starting Y value cannot be larger than ending Y value.");
-        }
-        if (zStart > zEnd) {
-            throw std::invalid_argument("Starting Z value cannot be larger than ending Z value.");
-        }
+    //possibly unnecessary
+    static std::array<double, 6> getRange();
 
-        //adds mass of objects
-        for (const object3d* obj: *world) {
-            //checks if object is inside given bounds
-            if (obj->x > xStart && obj->x < xEnd) {
-                if (obj->y > yStart && obj->y < yEnd) {
-                    if (obj->z > zStart && obj->z < zEnd) {
-                        mass += obj->mass;
-                    }
-                }
-            }
-        }
-        //Perhaps include calculation for circular segment IF NECESSARY
-
-        const double volume = (xEnd - xStart) * (yEnd - yStart) * (zEnd - zStart);
-
-        return mass/volume;
-
-    }
-
-    static std::array<double, 6> getRange() {
-        return std::array<double, 6>{MinX, MinY, MinZ, MaxX, MaxY, MaxZ};
-    }
-
-    static double getVolume() {
-        return (MaxX-MinX) * (MaxY-MinY) * (MaxZ-MinZ);
-    }
-
-    static double getRMin() {
-        return rMin;
-    }
-
+    //possibly unnecessary
+    static double getVolume();
+    //possibly unnecessary
+    static double getRMin();
 
 };
 

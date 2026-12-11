@@ -177,13 +177,15 @@ Tensor4 Tensor4::getEnergyMomentumTensor(const Tensor4& metric, bool avg, double
     for (size_t a = 0; a < world.size(); a++) {
         const auto& obj = world[a];
 
+        const auto pos = obj->getPos();
+
         //creates "4-vector" of c and coordinate velocities
         //technically speaking not a 4-vector
         const expression V[4] = {
             SymEngine::integer(c),
-            SymEngine::real_double(obj->getVx()),
-            SymEngine::real_double(obj->getVy()),
-            SymEngine::real_double(obj->getVz())
+            SymEngine::real_double(pos[0]),
+            SymEngine::real_double(pos[1]),
+            SymEngine::real_double(pos[2])
         };
 
         //calculates numerator for each object
@@ -239,13 +241,15 @@ Tensor4 Tensor4::getEnergyMomentumTensor(const Tensor4& metric, const variable& 
         for (size_t a = 0; a < world.size(); a++) {
             const auto& obj = world[a];
 
+            const auto pos = obj->getPos();
+
             //creates "4-vector" of c and coordinate velocities
             //technically speaking not a 4-vector
             const expression V[4] = {
                 SymEngine::integer(c),
-                SymEngine::real_double(obj->getVx()),
-                SymEngine::real_double(obj->getVy()),
-                SymEngine::real_double(obj->getVz())
+                SymEngine::real_double(pos[0]),
+            SymEngine::real_double(pos[1]),
+            SymEngine::real_double(pos[2])
             };
 
             //calculates numerator for each object
@@ -262,9 +266,10 @@ Tensor4 Tensor4::getEnergyMomentumTensor(const Tensor4& metric, const variable& 
 
             //weight of this object at (x,y,z):  W = 3/(4 pi rs^3) * (1 + s^2/rs^2)^(-5/2),  s = distance to the object
             const double rs = std::max(obj->getRadius(), smoothing);
-            const expression dx = SymEngine::sub(x, SymEngine::real_double(obj->getX()));
-            const expression dy = SymEngine::sub(y, SymEngine::real_double(obj->getY()));
-            const expression dz = SymEngine::sub(z, SymEngine::real_double(obj->getZ()));
+
+            const expression dx = SymEngine::sub(x, SymEngine::real_double(pos[0]));
+            const expression dy = SymEngine::sub(y, SymEngine::real_double(pos[1]));
+            const expression dz = SymEngine::sub(z, SymEngine::real_double(pos[2]));
             const expression s2 = SymEngine::add(SymEngine::add(SymEngine::mul(dx, dx), SymEngine::mul(dy, dy)), SymEngine::mul(dz, dz));
             const expression bracket = SymEngine::add(SymEngine::integer(1), SymEngine::div(s2, SymEngine::real_double(rs * rs)));
             const expression weight = SymEngine::mul(SymEngine::real_double(3.0 / (4.0 * std::acos(-1.0) * rs * rs * rs)),
