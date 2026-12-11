@@ -171,7 +171,7 @@ void object3d::setPos(const std::vector<object3d*>& world, const double nx,const
     const double oldX = x;
     const double oldY = y;
     const double oldZ = z;
-    const double oldRad = rad;
+    const double oldRad = radius;
     x = nx;
     y = ny;
     z = nz;

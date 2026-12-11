@@ -8,7 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 #finds these packages on the computer
 find_package(OpenGL REQUIRED)
-find_package(Qt6 6.5 REQUIRED COMPONENTS Quick)
+find_package(Qt6 REQUIRED COMPONENTS Quick QuickControls2)
 message(STATUS "Using Qt ${Qt6_VERSION} from ${Qt6_DIR}")#for bug testing
 
 include(FetchContent)
@@ -91,8 +91,8 @@ if(UNIX AND NOT APPLE)
             QML_FILES
                 src/QML/Main.qml
             SOURCES
-            src/Graphics/WorldRenderer.h
-            src/Graphics/WorldRenderer.cpp
+                src/Graphics/WorldRenderer.h
+                src/Graphics/WorldRenderer.cpp
             RESOURCES
                 assets/gui/create-new-object-icon.png
                 assets/gui/settings-icon.png
@@ -108,6 +108,7 @@ if(UNIX AND NOT APPLE)
             Qt6::Gui
             Qt6::Qml
             Qt6::Quick
+            Qt6::QuickControls2
             Qt6::OpenGL
             #DOUBLE CHECK THIS WORKS PROPERLY ON LINUX
             symengine

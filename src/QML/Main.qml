@@ -99,6 +99,7 @@ Window {
                     currentLoadedObject.position=Qt.vector3d(0,0,0);
                     currentLoadedObject.mass=1
                     currentLoadedObject.radius=1
+                    currentLoadedObject.id=-1
 
                 }
             }
@@ -190,7 +191,20 @@ Window {
                                     anchors.centerIn:parent
                                     width: parent.width*0.9
                                     height: parent.height*0.9
-                                    text: currentLoadedObject.name
+                                    Text {
+                                        text: currentLoadedObject.name
+                                        anchors.fill: parent
+                                        color: "black"
+
+                                        //auto resize the font
+                                        fontSizeMode: Text.Fit
+                                        minimumPixelSize: 8
+                                        font.pixelSize: 72
+
+                                        //set the font
+                                        font.family: "Serif"
+                                        font.bold: true
+                                    }
                                     clip:true
                                     onAccepted: {
                                         currentLoadedObject.name=text
@@ -264,15 +278,33 @@ Window {
                                     border.color: "black"
                                     TextInput {
                                         anchors.centerIn: parent
-                                        text: currentLoadedObject.position.x
+                                        width: parent.width*0.9
+                                        height: parent.height*0.9
+                                        Text {
+                                            text: currentLoadedObject.position.x
+                                            anchors.fill:parent
+                                            color:"black"
+
+                                            //auto resize the font
+                                            fontSizeMode: Text.Fit
+                                            minimumPixelSize: 8
+                                            font.pixelSize: 72
+
+                                            //set the font
+                                            font.family: "Serif"
+                                            font.bold: true
+                                        }
+                                        validator: DoubleValidator{
+                                            decimals: 10
+                                            locale: "C"
+                                        }
                                         onEditingFinished: {
-                                            currentLoadedObject.position.x=Number(text)
+                                            if(acceptableInput)
+                                                currentLoadedObject.position.x=text
                                         }
                                         onAccepted: {
-                                            currentLoadedObject.position.x=Number(text)
-                                        }
-                                        onTextEdited: {
-                                            currentLoadedObject.position.x=Number(text)
+                                            if(acceptableInput)
+                                                currentLoadedObject.position.x=text
                                         }
 
                                     }
@@ -286,15 +318,33 @@ Window {
                                     border.color: "black"
                                     TextInput {
                                         anchors.centerIn: parent
-                                        text: currentLoadedObject.position.y
+                                        width: parent.width*0.9
+                                        height: parent.height*0.9
+                                        Text {
+                                            text: currentLoadedObject.position.y
+                                            anchors.fill:parent
+                                            color:"black"
+
+                                            //auto resize the font
+                                            fontSizeMode: Text.Fit
+                                            minimumPixelSize: 8
+                                            font.pixelSize: 72
+
+                                            //set the font
+                                            font.family: "Serif"
+                                            font.bold: true
+                                        }
+                                        validator: DoubleValidator{
+                                            decimals: 10
+                                            locale: "C"
+                                        }
                                         onEditingFinished: {
-                                            currentLoadedObject.position.y=Number(text)
+                                            if(acceptableInput)
+                                                currentLoadedObject.position.y=text
                                         }
                                         onAccepted: {
-                                            currentLoadedObject.position.y=Number(text)
-                                        }
-                                        onTextEdited: {
-                                            currentLoadedObject.position.y=Number(text)
+                                            if(acceptableInput)
+                                                currentLoadedObject.position.y=text
                                         }
                                     }
                                 }
@@ -307,15 +357,33 @@ Window {
                                     border.color:"black"
                                     TextInput {
                                         anchors.centerIn: parent
-                                        text: currentLoadedObject.position.z
+                                        width: parent.width*0.9
+                                        height: parent.height*0.9
+                                        Text {
+                                            text: currentLoadedObject.position.z
+                                            anchors.fill:parent
+                                            color:"black"
+
+                                            //auto resize the font
+                                            fontSizeMode: Text.Fit
+                                            minimumPixelSize: 8
+                                            font.pixelSize: 72
+
+                                            //set the font
+                                            font.family: "Serif"
+                                            font.bold: true
+                                        }
+                                        validator: DoubleValidator{
+                                            decimals: 10
+                                            locale: "C"
+                                        }
                                         onEditingFinished: {
-                                            currentLoadedObject.position.z=Number(text)
+                                            if(acceptableInput)
+                                                currentLoadedObject.position.z=text
                                         }
                                         onAccepted: {
-                                            currentLoadedObject.position.z=Number(text)
-                                        }
-                                        onTextEdited: {
-                                            currentLoadedObject.position.z=Number(text)
+                                            if(acceptableInput)
+                                                currentLoadedObject.position.z=text
                                         }
                                     }
                                 }
@@ -357,16 +425,32 @@ Window {
                                     anchors.centerIn:parent
                                     width: parent.width*0.9
                                     height: parent.height*0.9
-                                    text: currentLoadedObject.mass
+                                    Text {
+                                        text: currentLoadedObject.mass
+                                        anchors.fill:parent
+                                        color:"black"
+
+                                        //auto resize the font
+                                        fontSizeMode: Text.Fit
+                                        minimumPixelSize: 8
+                                        font.pixelSize: 72
+
+                                        //set the font
+                                        font.family: "Serif"
+                                        font.bold: true
+                                    }
                                     clip:true
+                                    validator: DoubleValidator{
+                                        decimals: 10
+                                        locale: "C"
+                                    }
                                     onAccepted: {
-                                        currentLoadedObject.mass=text
+                                        if(acceptableInput)
+                                            currentLoadedObject.mass=text
                                     }
                                     onEditingFinished: {
-                                        currentLoadedObject.mass=text
-                                    }
-                                    onTextEdited: {
-                                        currentLoadedObject.mass=text
+                                        if(acceptableInput)
+                                            currentLoadedObject.mass=text
                                     }
                                 }
                             }
@@ -405,16 +489,32 @@ Window {
                                     anchors.centerIn:parent
                                     width: parent.width*0.9
                                     height: parent.height*0.9
-                                    text: currentLoadedObject.radius
+                                    Text {
+                                        text: currentLoadedObject.radius
+                                        anchors.fill:parent
+                                        color:"black"
+
+                                        //auto resize the font
+                                        fontSizeMode: Text.Fit
+                                        minimumPixelSize: 8
+                                        font.pixelSize: 72
+
+                                        //set the font
+                                        font.family: "Serif"
+                                        font.bold: true
+                                    }
                                     clip:true
+                                    validator: DoubleValidator{
+                                        decimals: 10
+                                        locale: "C"
+                                    }
                                     onAccepted: {
-                                        currentLoadedObject.radius=text
+                                        if(acceptableInput)
+                                            currentLoadedObject.radius=text
                                     }
                                     onEditingFinished: {
-                                        currentLoadedObject.radius=text
-                                    }
-                                    onTextEdited: {
-                                        currentLoadedObject.radius=text
+                                        if(acceptableInput)
+                                            currentLoadedObject.radius=text
                                     }
                                 }
                             }
@@ -493,15 +593,9 @@ Window {
                                     }
                                 }
                                 onClicked: {
-                                    //TODO: delete object id from world
-                                    currentLoadedObject.objectExists=false;
-                                    if(currentLoadedObject.isNew){
-                                        currentLoadedObject.objectExists=false
-                                        currentLoadedObject.isNew=false
-                                    }
-                                    else {
-                                        worldRenderer.removeObject(currentLoadedObject.id)
-                                    }
+                                    currentLoadedObject.objectExists=false
+                                    currentLoadedObject.isNew=false
+
                                 }
                             }
                             Button {
