@@ -2,16 +2,22 @@
 #include "object3d.h"
 
 [[nodiscard]]bool object3d::isOverlapping(const object3d &other) const{
-    const double distanceCenter = calculateDistance(other);
+    //std::cout << "collision check 3 id:"<< id << "\n";
+    const double distanceCenter = this->calculateDistance(other);
+
     const double radiusSum = this->radius + other.radius;
+    //std::cout << distanceCenter << ' ' << radiusSum << '\n';
     return radiusSum > distanceCenter;
 }
 
 object3d::object3d( std::vector<object3d*>* world,const double x, const double y, const double z,
            const double mass, const double radius, std::string name, const double Vx, const double Vy,
            const double Vz)
-        : x(x), y(y), z(z), mass(mass), radius(radius), Vx(Vx), Vy(Vy), Vz(Vz), worldPTR(world), name(name)
+        : x(x), y(y), z(z), mass(mass), radius(radius), Vx(Vx), Vy(Vy), Vz(Vz), name(name)
     {
+
+        worldPTR = world;
+        id = ++totalIDs;   // gives object custom ID CURRENTLY REMOVED FOR THREAD SAFETY
         //checks if user has met the preconditions
         if (mass <= 0) {
             throw std::invalid_argument("mass must be positive");
@@ -30,7 +36,8 @@ object3d::object3d( std::vector<object3d*>* world,const double x, const double y
         //check if the spawned object is colliding with another object, if it is an error will be thrown
         try
         {
-            checkCollision(*world);
+            std::cout << id << '\n';
+            this->checkCollision(*world);
         }
         catch (const std::invalid_argument& e)
         {
@@ -42,7 +49,7 @@ object3d::object3d( std::vector<object3d*>* world,const double x, const double y
 
         //keeping id system because it might be useful IDK
 
-        id = ++totalIDs;   // gives object custom ID CURRENTLY REMOVED FOR THREAD SAFETY
+
 
         //gives object of name "unnamed" if name parameter is left blank
         this->name = name.empty() ? "unnamed" + std::to_string(id)
@@ -53,8 +60,9 @@ object3d::object3d( std::vector<object3d*>* world,const double x, const double y
 
 
         //this is only used for destructors right now, I need to research to see if this is safe TODO: that
-        //worldPTR = world;
         //std::cout << worldPTR->size() << ' ';
+
+        //sets the default bounding box for one object
         if (worldPTR->size()!=1) {
             if (x<MinX) MinX = x;
             else if (x>MaxX) MaxX = x;
@@ -214,12 +222,14 @@ void object3d::setShape(const int shape){
 void object3d::checkCollision(const std::vector<object3d*>& world) const noexcept(false){
     for (const object3d* other : world)
     {
+        std::cout << this->id << ' ' << other->id << '\n';
         if (this->isOverlapping(*other))
         {
             if (other->getID() == getID())
             {
                 continue;//object cannot collide with itself
             }
+
             std::stringstream errorMessage;
             errorMessage << "objects cannot overlap: overlapping with: " << other->name + " id: " <<  other->id;
             throw std::invalid_argument(errorMessage.str());
@@ -241,7 +251,7 @@ void object3d::checkValidSpeed() const noexcept(false){
 }
 
 bool object3d::operator==(const object3d &other) const {
-    return x == other.x && y == other.y && z == other.z;
+    return this->id == other.id;
 }
 
 object3d::~object3d() {

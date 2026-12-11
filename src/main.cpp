@@ -105,7 +105,23 @@ void mainThread(){
     {
         if (true)
         {
-            std::cout << "Welcome to the new location of my testing lab!";
+            std::cout << "Welcome to the new location of my testing lab!" << '\n';
+
+            auto* o = new object3d{&world, 100, 100, 100, 1, 10};
+            world.push_back(o);
+            auto* p = new object3d{&world, 100, 100, 1000, 1, 50};
+            world.push_back(p);
+            //o.setPos(world, 100, 100, 100, 1000);
+            //std::cout << o.isOverlapping(p) << '\n';
+
+            o->~object3d();
+            p->~object3d();
+
+            //ToDo: figure out why uncommenting both seg faults
+            delete o;
+            delete p;
+
+
             return;
         }
 

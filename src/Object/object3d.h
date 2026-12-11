@@ -41,7 +41,7 @@ constexpr double pi = 3.14159265;
 constexpr double lambda = 1.1e-52;
 
 
-//this should be in a .cpp file
+
 class object3d {
     //track object ID in case we need that or something
     static inline unsigned int totalIDs = 0;
@@ -75,9 +75,6 @@ class object3d {
     //tbh I might research if this is the best way to do this because
     //I might not even need the vectors for world in the heads of the functions
     std::vector<object3d*>* worldPTR;
-
-    //checks if 2 objects overlap
-    [[nodiscard]]bool isOverlapping(const object3d &other) const;
 
 
 
@@ -155,6 +152,9 @@ public:
      * @param world the world of objects to check collisions with
      */
     void checkCollision(const std::vector<object3d*>& world) const noexcept(false);
+
+    //checks if 2 objects overlap
+    [[nodiscard]]bool isOverlapping(const object3d &other) const;
 
     std::string toString();
 

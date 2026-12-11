@@ -59,7 +59,7 @@ inline std::mutex worldMutex;
 static void initWorld(World* world)
 {
     //object used for testing
-    auto* testObj = new object3d(world, 0, 0.5, 0, 2, 0.1, "test object M");
+    auto* testObj = new object3d(world, 0, 0.5, 0, 2, 1, "test object M");
     testObj->setShape(0);
     //set the given world array to have this value (there will only be one from main that will hold all the data)
     world->push_back(testObj);
