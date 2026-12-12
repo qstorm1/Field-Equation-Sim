@@ -89,25 +89,32 @@ object3d::object3d( std::vector<object3d*>* world,const double x, const double y
 
     }
 
-    void object3d::getCoordinateAcceleration(const Tensor4 &metric, const variable& C1, const variable &C2, const variable &C3, const variable &C4) {
+    void object3d::calculateCoordinateAcceleration(const Tensor4 &metric, const variable &C1, const variable &C2, const variable &C3, const variable &C4) {
         //get christoffel symbols and 4-velocity
         const auto symbols = Tensor4::getChristoffelSymbols(metric, C1, C2, C3, C4);
         const auto fourVels = getFourVelocity(metric);
         //store memory addresses of acceleration in a list so we can access during for loop
         std::array<double*, 3> accels{&aX, &aY, &aZ};
         for (int m = 1; m < 4; m++) {
-            expression sum = SymEngine::one;
+            expression sum = SymEngine::zero;
             for (int a = 0; a < 4; a++) {
                 for (int b = 0; b < 4; b++) {
                     expression term = SymEngine::mul(symbols[m]->entries[a][b], SymEngine::mul(fourVels[a], fourVels[b]));
-                    sum = SymEngine::mul(sum, term);
+                    sum = SymEngine::add(sum, term);
                 }
             }
+
+            sum = SymEngine::mul(sum, SymEngine::integer(-1));
+
+            //sub in values for object's coordinates
             SymEngine::LambdaRealDoubleVisitor v;
             SymEngine::vec_basic inputs{C1, C2, C3, C4};
             v.init(inputs, *sum, true);
 
-            *(accels[m]) = v.call({0, x, y, z});
+            (*accels[m-1]) = v.call({0, x, y, z});
+        }
+        for (const Tensor4* symbol : symbols) {
+            delete symbol;
         }
     }
 
@@ -121,7 +128,7 @@ object3d::object3d( std::vector<object3d*>* world,const double x, const double y
         //for each non-zero row in metric
         for (int j = 1; j < 4; j++) {
             //2g_0j * v^j  / c
-            expression component1 = SymEngine::mul(SymEngine::real_double((2*coordinateVels[j])/c), metric.entries[0][j]);
+            expression component1 = SymEngine::mul(SymEngine::real_double((2*coordinateVels[j])/static_cast<double>(c)), metric.entries[0][j]);
             term = SymEngine::add(term, component1);
             //for each non-zero column in metric
             for (int k = 1; k < 4; k++) {
@@ -213,6 +220,10 @@ glm::vec3 object3d::calculateAccelerationField(const std::vector<object3d*>* wor
 
 [[nodiscard]] glm::dvec4 object3d::get4DVel() const {
     return glm::dvec4{c, Vx, Vy, Vz};
+}
+
+[[nodiscard]] glm::vec3 object3d::getCoordinateAcceleration() const{
+    return glm::vec3{aX, aY, aZ};
 }
 
 void object3d::setPos(const std::vector<object3d*>& world, const double nx,const double ny,const  double nz,const double rad)

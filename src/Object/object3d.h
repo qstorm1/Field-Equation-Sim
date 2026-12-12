@@ -61,7 +61,7 @@ class object3d {
     double x, y, z, mass, radius;   //METERS, METERS, METERS, KILOGRAMS, METERS FOR NOW
     double Vx, Vy, Vz;      //coordinate velocities
     //coordinate accelerations. defaulted to 0 until updated with the geodesic equation
-    double aX = 0;
+    double aX = -100;
     double aY = 0;
     double aZ = 0;
 
@@ -98,7 +98,7 @@ public:
 
     //normal functions
 
-    void getCoordinateAcceleration(const Tensor4 &metric, const variable& C1, const variable &C2, const variable &C3, const variable &C4);
+    void calculateCoordinateAcceleration(const Tensor4 &metric, const variable& C1, const variable &C2, const variable &C3, const variable &C4);
 
     [[nodiscard]] std::array<expression, 4> getFourVelocity(const Tensor4 &metric) const;
 
@@ -135,6 +135,8 @@ public:
     [[nodiscard]] double getRadius() const;
 
     [[nodiscard]] int getShape() const;
+
+    [[nodiscard]] glm::vec3 getCoordinateAcceleration() const;
 
     //gets the 4 coordinate velocities of an object
     [[nodiscard]] glm::dvec4 get4DVel() const;

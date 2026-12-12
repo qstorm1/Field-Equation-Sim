@@ -105,6 +105,13 @@ void mainThread(){
     {
         if (true)
         {
+
+            const variable ct = SymEngine::symbol("ct");
+            const variable x = SymEngine::symbol("x");
+            const variable y = SymEngine::symbol("y");
+            const variable z = SymEngine::symbol("z");
+
+
             std::cout << "Welcome to the new location of my testing lab!" << '\n';
 
             auto* o = new object3d{&world, 100, 100, 100, 1, 10};
@@ -119,6 +126,13 @@ void mainThread(){
                 std::cout << *expand(e) << ' ';
             }
             std::cout << '\n';
+
+            //ToDo: test geodesic equation in non-flat spacetime
+            o->calculateCoordinateAcceleration(minkowski, ct, x, y, z);
+            auto accl = o->getCoordinateAcceleration();
+            std::cout << accl[0] << ' ' << accl[1] << ' ' << accl[2] << '\n';
+
+
 
             // o->~object3d();
             // p->~object3d();
