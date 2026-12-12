@@ -20,9 +20,9 @@ Tensor4::Tensor4(const std::string &name, const std::string &coordinateSystem, c
     CoV = Co;
     CtrV = Ctr;
     //Each index is set to zero at first.
-    for(int i = 0; i < 4; i++){
-        for(int j = 0; j < 4; j++){
-            entries[i][j] = SymEngine::integer(0);
+    for(auto & entry : entries){
+        for(auto & j : entry){
+            j = SymEngine::integer(0);
         }
     }
 }
@@ -32,9 +32,9 @@ Tensor4::Tensor4() {
     coordinateSystem = "Minkowski";
     CoV = 2;
     CtrV = 0;
-    for(int i = 0; i < 4; i++){
-        for(int j = 0; j < 4; j++){
-            entries[i][j] = SymEngine::integer(0);
+    for(auto & entry : entries){
+        for(auto & j : entry){
+            j = SymEngine::integer(0);
         }
     }
     entries[0][0] = SymEngine::one;
@@ -174,9 +174,7 @@ Tensor4 Tensor4::getEnergyMomentumTensor(const Tensor4& metric, bool avg, double
     Tensor4 EM("Energy-Momentum Tensor", metric.coordinateSystem, 0, 2);
 
     //loops for every object a
-    for (size_t a = 0; a < world.size(); a++) {
-        const auto& obj = world[a];
-
+    for (const auto obj : world) {
         const auto pos = obj->getPos();
 
         //creates "4-vector" of c and coordinate velocities
@@ -238,9 +236,7 @@ Tensor4 Tensor4::getEnergyMomentumTensor(const Tensor4& metric, const variable& 
         Tensor4 EM("Energy-Momentum Tensor", metric.coordinateSystem, 0, 2);
 
         //loops for every object a
-        for (size_t a = 0; a < world.size(); a++) {
-            const auto& obj = world[a];
-
+        for (const auto obj : world) {
             const auto pos = obj->getPos();
 
             //creates "4-vector" of c and coordinate velocities
@@ -405,9 +401,9 @@ Tensor4 Tensor4::getEinsteinTensor(const Tensor4& metric, const Tensor4& EMT, bo
 
 void Tensor4::printTensor() const{
     std::stringstream ss;
-    for (int i = 0; i < 4; i++) {
-        for (int j = 0; j < 4; j++) {
-            ss << *expand(entries[i][j]) << "\t\t";
+    for (const auto & entry : entries) {
+        for (const auto & j : entry) {
+            ss << *expand(j) << "\t\t";
         }
         ss << '\n';
     }

@@ -120,12 +120,12 @@ void mainThread(){
             }
             std::cout << '\n';
 
-            o->~object3d();
-            p->~object3d();
-
-            //ToDo: figure out why uncommenting both seg faults
-            delete o;
-            delete p;
+            // o->~object3d();
+            // p->~object3d();
+            //
+            // //ToDo: figure out why uncommenting both seg faults
+            // delete o;
+            // delete p;
 
 
             return;

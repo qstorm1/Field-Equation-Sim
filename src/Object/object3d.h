@@ -35,6 +35,7 @@
 
 class Tensor4;
 using expression = SymEngine::RCP<const SymEngine::Basic>;
+using variable = SymEngine::RCP<const SymEngine::Symbol>;
 
 
 constexpr int c = 299792458;
@@ -59,6 +60,11 @@ class object3d {
     //declare attributes
     double x, y, z, mass, radius;   //METERS, METERS, METERS, KILOGRAMS, METERS FOR NOW
     double Vx, Vy, Vz;      //coordinate velocities
+    //coordinate accelerations. defaulted to 0 until updated with the geodesic equation
+    double aX = 0;
+    double aY = 0;
+    double aZ = 0;
+
     unsigned int id;
 
 
@@ -91,6 +97,8 @@ public:
             double Vx = 0, double Vy = 0, double Vz = 0);
 
     //normal functions
+
+    void getCoordinateAcceleration(const Tensor4 &metric, const variable& C1, const variable &C2, const variable &C3, const variable &C4);
 
     [[nodiscard]] std::array<expression, 4> getFourVelocity(const Tensor4 &metric) const;
 

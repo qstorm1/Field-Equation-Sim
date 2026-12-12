@@ -89,6 +89,28 @@ object3d::object3d( std::vector<object3d*>* world,const double x, const double y
 
     }
 
+    void object3d::getCoordinateAcceleration(const Tensor4 &metric, const variable& C1, const variable &C2, const variable &C3, const variable &C4) {
+        //get christoffel symbols and 4-velocity
+        const auto symbols = Tensor4::getChristoffelSymbols(metric, C1, C2, C3, C4);
+        const auto fourVels = getFourVelocity(metric);
+        //store memory addresses of acceleration in a list so we can access during for loop
+        std::array<double*, 3> accels{&aX, &aY, &aZ};
+        for (int m = 1; m < 4; m++) {
+            expression sum = SymEngine::one;
+            for (int a = 0; a < 4; a++) {
+                for (int b = 0; b < 4; b++) {
+                    expression term = SymEngine::mul(symbols[m]->entries[a][b], SymEngine::mul(fourVels[a], fourVels[b]));
+                    sum = SymEngine::mul(sum, term);
+                }
+            }
+            SymEngine::LambdaRealDoubleVisitor v;
+            SymEngine::vec_basic inputs{C1, C2, C3, C4};
+            v.init(inputs, *sum, true);
+
+            *(accels[m]) = v.call({0, x, y, z});
+        }
+    }
+
 [[nodiscard]] std::array<expression, 4> object3d::getFourVelocity(const Tensor4 &metric) const{
     //store coordinate velocities
     const std::array<double, 4> coordinateVels{c, Vx, Vy, Vz};
@@ -104,7 +126,7 @@ object3d::object3d( std::vector<object3d*>* world,const double x, const double y
             //for each non-zero column in metric
             for (int k = 1; k < 4; k++) {
                 //g_0j * v^j * v^k  / c^2
-                expression component2 = SymEngine::mul(SymEngine::real_double((coordinateVels[k]*coordinateVels[j])/((double) c*c)), metric.entries[k][j]);
+                expression component2 = SymEngine::mul(SymEngine::real_double((coordinateVels[k]*coordinateVels[j])/(static_cast<double>(c)*c)), metric.entries[k][j]);
                 term = SymEngine::add(term, component2);
             }
         }

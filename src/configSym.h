@@ -9,5 +9,6 @@
 #include <symengine/expression.h>
 #include <symengine/eval_double.h>
 #include "symengine/eval.h"
+#include <symengine/lambda_double.h>
 
 
