@@ -109,10 +109,16 @@ void mainThread(){
 
             auto* o = new object3d{&world, 100, 100, 100, 1, 10};
             world.push_back(o);
-            auto* p = new object3d{&world, 100, 100, 1000, 1, 50};
+            auto* p = new object3d{&world, 100, 100, 1000, 1, 50, "test 4vel", 128, 0, 123456};
             world.push_back(p);
             //o.setPos(world, 100, 100, 100, 1000);
             //std::cout << o.isOverlapping(p) << '\n';
+
+            const Tensor4 minkowski{};
+            for (const auto vecs = p->getFourVelocity(minkowski); const expression &e : vecs) {
+                std::cout << *expand(e) << ' ';
+            }
+            std::cout << '\n';
 
             o->~object3d();
             p->~object3d();

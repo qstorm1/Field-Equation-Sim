@@ -96,13 +96,13 @@ object3d::object3d( std::vector<object3d*>* world,const double x, const double y
     //for each 4-vel component
     for (int i = 0; i < 4; i++) {
         expression term = metric.entries[0][0];
-        //for each row in metric
-        for (int j = 0; j < 4; j++) {
+        //for each non-zero row in metric
+        for (int j = 1; j < 4; j++) {
             //2g_0j * v^j  / c
             expression component1 = SymEngine::mul(SymEngine::real_double((2*coordinateVels[j])/c), metric.entries[0][j]);
             term = SymEngine::add(term, component1);
-            //for each column in metric
-            for (int k = 0; k < 4; k++) {
+            //for each non-zero column in metric
+            for (int k = 1; k < 4; k++) {
                 //g_0j * v^j * v^k  / c^2
                 expression component2 = SymEngine::mul(SymEngine::real_double((coordinateVels[k]*coordinateVels[j])/((double) c*c)), metric.entries[k][j]);
                 term = SymEngine::add(term, component2);
@@ -249,7 +249,7 @@ void object3d::setShape(const int shape){
 void object3d::checkCollision(const std::vector<object3d*>& world) const noexcept(false){
     for (const object3d* other : world)
     {
-        std::cout << this->id << ' ' << other->id << '\n';
+        //std::cout << this->id << ' ' << other->id << '\n';
         if (this->isOverlapping(*other))
         {
             if (other->getID() == getID())
