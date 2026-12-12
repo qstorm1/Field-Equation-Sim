@@ -29,10 +29,12 @@
 #include <array>
 #include <vector>
 #include <limits>
+#include "../configSym.h"
 
 #include "src/Logging/logger.h"
 
-
+class Tensor4;
+using expression = SymEngine::RCP<const SymEngine::Basic>;
 
 
 constexpr int c = 299792458;
@@ -89,6 +91,8 @@ public:
             double Vx = 0, double Vy = 0, double Vz = 0);
 
     //normal functions
+
+    [[nodiscard]] std::array<expression, 4> getFourVelocity(const Tensor4 &metric) const;
 
     //calculates euclidian distance
     [[nodiscard]] double calculateDistance(const object3d &other) const;

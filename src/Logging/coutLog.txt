@@ -2867,3 +2867,413 @@ Thu Dec 10 17:27:51 2026
 Destroyed object: 2
 Thu Dec 10 17:27:51 2026
 Destroyed object: 3
+Thu Dec 10 18:31:57 2026
+Destroyed object: 4
+Thu Dec 10 18:31:57 2026
+Destroyed object: 5
+Thu Dec 10 18:31:57 2026
+Destroyed object: 4
+Thu Dec 10 18:31:57 2026
+Destroyed object: 5
+Thu Dec 10 18:35:06 2026
+Destroyed object: 4
+Thu Dec 10 18:35:06 2026
+Destroyed object: 5
+Thu Dec 10 18:35:06 2026
+Destroyed object: 4
+Thu Dec 10 18:35:06 2026
+Destroyed object: 5
+Thu Dec 10 18:35:08 2026
+Destroyed object: 1
+Thu Dec 10 18:35:08 2026
+Destroyed object: 2
+Thu Dec 10 18:35:08 2026
+Destroyed object: 3
+Thu Dec 10 18:35:08 2026
+Destroyed object: 0
+Thu Dec 10 18:35:08 2026
+Destroyed object: 0
+Thu Dec 10 18:35:11 2026
+Destroyed object: 4
+Thu Dec 10 18:35:11 2026
+Destroyed object: 5
+Thu Dec 10 18:35:11 2026
+Destroyed object: 4
+Thu Dec 10 18:35:11 2026
+Destroyed object: 5
+Thu Dec 10 18:35:12 2026
+Destroyed object: 1
+Thu Dec 10 18:35:12 2026
+Destroyed object: 2
+Thu Dec 10 18:35:12 2026
+Destroyed object: 3
+Thu Dec 10 18:35:12 2026
+Destroyed object: 0
+Thu Dec 10 18:35:12 2026
+Destroyed object: 0
+Thu Dec 10 18:35:29 2026
+Destroyed object: 4
+Thu Dec 10 18:35:29 2026
+Destroyed object: 5
+Thu Dec 10 18:35:29 2026
+Destroyed object: 4
+Thu Dec 10 18:35:29 2026
+Destroyed object: 5
+Thu Dec 10 19:16:07 2026
+Destroyed object: 4
+Thu Dec 10 19:16:07 2026
+Destroyed object: 5
+Thu Dec 10 19:16:07 2026
+Destroyed object: 4
+Thu Dec 10 19:16:07 2026
+Destroyed object: 5
+Thu Dec 10 19:16:19 2026
+Destroyed object: 1
+Thu Dec 10 19:16:19 2026
+Destroyed object: 2
+Thu Dec 10 19:16:19 2026
+Destroyed object: 3
+Thu Dec 10 19:16:19 2026
+Destroyed object: 0
+Thu Dec 10 19:16:19 2026
+Destroyed object: 0
+Thu Dec 10 19:27:18 2026
+Destroyed object: 4
+Thu Dec 10 19:27:18 2026
+Destroyed object: 5
+Thu Dec 10 19:27:18 2026
+Destroyed object: 4
+Thu Dec 10 19:27:18 2026
+Destroyed object: 5
+Thu Dec 10 19:27:29 2026
+Destroyed object: 1
+Thu Dec 10 19:27:29 2026
+Destroyed object: 2
+Thu Dec 10 19:27:29 2026
+Destroyed object: 3
+Thu Dec 10 19:27:29 2026
+Destroyed object: 0
+Thu Dec 10 19:27:29 2026
+Destroyed object: 0
+Thu Dec 10 19:27:45 2026
+Destroyed object: 4
+Thu Dec 10 19:27:45 2026
+Destroyed object: 5
+Thu Dec 10 19:27:45 2026
+Destroyed object: 4
+Thu Dec 10 19:27:45 2026
+Destroyed object: 5
+Thu Dec 10 19:28:11 2026
+Destroyed object: 4
+Thu Dec 10 19:28:11 2026
+Destroyed object: 5
+Thu Dec 10 19:28:11 2026
+Destroyed object: 4
+Thu Dec 10 19:28:11 2026
+Destroyed object: 5
+Thu Dec 10 19:28:15 2026
+Destroyed object: 4
+Thu Dec 10 19:28:15 2026
+Destroyed object: 5
+Thu Dec 10 19:28:15 2026
+Destroyed object: 4
+Thu Dec 10 19:28:15 2026
+Destroyed object: 5
+Thu Dec 10 19:28:19 2026
+Destroyed object: 4
+Thu Dec 10 19:28:19 2026
+Destroyed object: 5
+Thu Dec 10 19:28:19 2026
+Destroyed object: 4
+Thu Dec 10 19:28:19 2026
+Destroyed object: 5
+Thu Dec 10 19:28:24 2026
+Destroyed object: 4
+Thu Dec 10 19:28:24 2026
+Destroyed object: 5
+Thu Dec 10 19:28:24 2026
+Destroyed object: 4
+Thu Dec 10 19:28:24 2026
+Destroyed object: 5
+Thu Dec 10 19:28:27 2026
+Destroyed object: 1
+Thu Dec 10 19:28:27 2026
+Destroyed object: 2
+Thu Dec 10 19:28:27 2026
+Destroyed object: 3
+Thu Dec 10 19:28:27 2026
+Destroyed object: 0
+Thu Dec 10 19:28:27 2026
+Destroyed object: 0
+Thu Dec 10 19:28:28 2026
+Destroyed object: 4
+Thu Dec 10 19:28:28 2026
+Destroyed object: 5
+Thu Dec 10 19:28:28 2026
+Destroyed object: 4
+Thu Dec 10 19:28:28 2026
+Destroyed object: 5
+Thu Dec 10 19:28:32 2026
+Destroyed object: 4
+Thu Dec 10 19:28:32 2026
+Destroyed object: 5
+Thu Dec 10 19:28:32 2026
+Destroyed object: 4
+Thu Dec 10 19:28:32 2026
+Destroyed object: 5
+Thu Dec 10 19:28:37 2026
+Destroyed object: 4
+Thu Dec 10 19:28:37 2026
+Destroyed object: 5
+Thu Dec 10 19:28:37 2026
+Destroyed object: 4
+Thu Dec 10 19:28:37 2026
+Destroyed object: 5
+Thu Dec 10 19:28:57 2026
+Destroyed object: 4
+Thu Dec 10 19:28:57 2026
+Destroyed object: 5
+Thu Dec 10 19:28:57 2026
+Destroyed object: 4
+Thu Dec 10 19:28:57 2026
+Destroyed object: 5
+Thu Dec 10 19:28:59 2026
+Destroyed object: 1
+Thu Dec 10 19:28:59 2026
+Destroyed object: 2
+Thu Dec 10 19:28:59 2026
+Destroyed object: 3
+Thu Dec 10 19:28:59 2026
+Destroyed object: 0
+Thu Dec 10 19:28:59 2026
+Destroyed object: 0
+Thu Dec 10 19:30:21 2026
+Destroyed object: 4
+Thu Dec 10 19:30:21 2026
+Destroyed object: 5
+Thu Dec 10 19:30:21 2026
+Destroyed object: 4
+Thu Dec 10 19:30:21 2026
+Destroyed object: 5
+Thu Dec 10 19:30:26 2026
+Destroyed object: 4
+Thu Dec 10 19:30:26 2026
+Destroyed object: 5
+Thu Dec 10 19:30:26 2026
+Destroyed object: 4
+Thu Dec 10 19:30:26 2026
+Destroyed object: 5
+Thu Dec 10 19:30:28 2026
+Destroyed object: 1
+Thu Dec 10 19:30:28 2026
+Destroyed object: 2
+Thu Dec 10 19:30:28 2026
+Destroyed object: 3
+Thu Dec 10 19:30:28 2026
+Destroyed object: 0
+Thu Dec 10 19:30:28 2026
+Destroyed object: 0
+Thu Dec 10 19:30:30 2026
+Destroyed object: 4
+Thu Dec 10 19:30:30 2026
+Destroyed object: 5
+Thu Dec 10 19:30:30 2026
+Destroyed object: 4
+Thu Dec 10 19:30:30 2026
+Destroyed object: 5
+Thu Dec 10 19:30:33 2026
+Destroyed object: 1
+Thu Dec 10 19:30:33 2026
+Destroyed object: 2
+Thu Dec 10 19:30:33 2026
+Destroyed object: 3
+Thu Dec 10 19:30:33 2026
+Destroyed object: 0
+Thu Dec 10 19:30:33 2026
+Destroyed object: 0
+Thu Dec 10 19:30:45 2026
+Destroyed object: 4
+Thu Dec 10 19:30:45 2026
+Destroyed object: 5
+Thu Dec 10 19:30:45 2026
+Destroyed object: 4
+Thu Dec 10 19:30:45 2026
+Destroyed object: 5
+Thu Dec 10 19:30:47 2026
+Destroyed object: 1
+Thu Dec 10 19:30:47 2026
+Destroyed object: 2
+Thu Dec 10 19:30:47 2026
+Destroyed object: 3
+Thu Dec 10 19:30:47 2026
+Destroyed object: 0
+Thu Dec 10 19:30:47 2026
+Destroyed object: 0
+Thu Dec 10 19:30:48 2026
+Destroyed object: 4
+Thu Dec 10 19:30:48 2026
+Destroyed object: 5
+Thu Dec 10 19:30:48 2026
+Destroyed object: 4
+Thu Dec 10 19:30:48 2026
+Destroyed object: 5
+Thu Dec 10 19:30:49 2026
+Destroyed object: 1
+Thu Dec 10 19:30:49 2026
+Destroyed object: 2
+Thu Dec 10 19:30:49 2026
+Destroyed object: 3
+Thu Dec 10 19:30:49 2026
+Destroyed object: 0
+Thu Dec 10 19:30:49 2026
+Destroyed object: 0
+Thu Dec 10 19:30:50 2026
+Destroyed object: 4
+Thu Dec 10 19:30:50 2026
+Destroyed object: 5
+Thu Dec 10 19:30:50 2026
+Destroyed object: 4
+Thu Dec 10 19:30:50 2026
+Destroyed object: 5
+Thu Dec 10 19:30:54 2026
+Destroyed object: 4
+Thu Dec 10 19:30:54 2026
+Destroyed object: 5
+Thu Dec 10 19:30:54 2026
+Destroyed object: 4
+Thu Dec 10 19:30:54 2026
+Destroyed object: 5
+Thu Dec 10 19:30:58 2026
+Destroyed object: 4
+Thu Dec 10 19:30:58 2026
+Destroyed object: 5
+Thu Dec 10 19:30:58 2026
+Destroyed object: 4
+Thu Dec 10 19:30:58 2026
+Destroyed object: 5
+Thu Dec 10 19:31:01 2026
+Destroyed object: 4
+Thu Dec 10 19:31:01 2026
+Destroyed object: 5
+Thu Dec 10 19:31:01 2026
+Destroyed object: 4
+Thu Dec 10 19:31:01 2026
+Destroyed object: 5
+Thu Dec 10 19:31:04 2026
+Destroyed object: 1
+Thu Dec 10 19:31:04 2026
+Destroyed object: 2
+Thu Dec 10 19:31:04 2026
+Destroyed object: 3
+Thu Dec 10 19:31:04 2026
+Destroyed object: 0
+Thu Dec 10 19:31:04 2026
+Destroyed object: 0
+Thu Dec 10 19:38:00 2026
+Destroyed object: 4
+Thu Dec 10 19:38:00 2026
+Destroyed object: 5
+Thu Dec 10 19:38:00 2026
+Destroyed object: 4
+Thu Dec 10 19:38:00 2026
+Destroyed object: 5
+Thu Dec 10 19:38:07 2026
+Destroyed object: 4
+Thu Dec 10 19:38:07 2026
+Destroyed object: 5
+Thu Dec 10 19:38:07 2026
+Destroyed object: 4
+Thu Dec 10 19:38:07 2026
+Destroyed object: 5
+Thu Dec 10 19:38:43 2026
+Destroyed object: 0
+Thu Dec 10 19:38:45 2026
+Destroyed object: 0
+Thu Dec 10 19:40:32 2026
+Destroyed object: 4
+Thu Dec 10 19:40:32 2026
+Destroyed object: 5
+Thu Dec 10 19:40:32 2026
+Destroyed object: 4
+Thu Dec 10 19:40:32 2026
+Destroyed object: 5
+Thu Dec 10 19:40:34 2026
+Destroyed object: 1
+Thu Dec 10 19:40:34 2026
+Destroyed object: 2
+Thu Dec 10 19:40:34 2026
+Destroyed object: 3
+Thu Dec 10 19:40:34 2026
+Destroyed object: 0
+Thu Dec 10 19:40:34 2026
+Destroyed object: 0
+Thu Dec 10 19:40:35 2026
+Destroyed object: 4
+Thu Dec 10 19:40:35 2026
+Destroyed object: 5
+Thu Dec 10 19:40:35 2026
+Destroyed object: 4
+Thu Dec 10 19:40:35 2026
+Destroyed object: 5
+Thu Dec 10 19:40:37 2026
+Destroyed object: 1
+Thu Dec 10 19:40:37 2026
+Destroyed object: 2
+Thu Dec 10 19:40:37 2026
+Destroyed object: 3
+Thu Dec 10 19:40:37 2026
+Destroyed object: 0
+Thu Dec 10 19:40:37 2026
+Destroyed object: 0
+Thu Dec 10 19:40:39 2026
+Destroyed object: 4
+Thu Dec 10 19:40:39 2026
+Destroyed object: 5
+Thu Dec 10 19:40:39 2026
+Destroyed object: 4
+Thu Dec 10 19:40:39 2026
+Destroyed object: 5
+Thu Dec 10 19:40:40 2026
+Destroyed object: 1
+Thu Dec 10 19:40:40 2026
+Destroyed object: 2
+Thu Dec 10 19:40:40 2026
+Destroyed object: 3
+Thu Dec 10 19:40:40 2026
+Destroyed object: 0
+Thu Dec 10 19:40:40 2026
+Destroyed object: 0
+Thu Dec 10 19:40:42 2026
+Destroyed object: 4
+Thu Dec 10 19:40:42 2026
+Destroyed object: 5
+Thu Dec 10 19:40:42 2026
+Destroyed object: 4
+Thu Dec 10 19:40:42 2026
+Destroyed object: 5
+Fri Dec 11 13:25:55 2026
+Destroyed object: 4
+Fri Dec 11 13:25:55 2026
+Destroyed object: 5
+Fri Dec 11 13:25:55 2026
+Destroyed object: 4
+Fri Dec 11 13:25:55 2026
+Destroyed object: 5
+Fri Dec 11 16:00:22 2026
+Destroyed object: 4
+Fri Dec 11 16:00:22 2026
+Destroyed object: 5
+Fri Dec 11 16:00:22 2026
+Destroyed object: 4
+Fri Dec 11 16:00:22 2026
+Destroyed object: 5
+Fri Dec 11 16:00:32 2026
+Destroyed object: 1
+Fri Dec 11 16:00:32 2026
+Destroyed object: 2
+Fri Dec 11 16:00:32 2026
+Destroyed object: 3
+Fri Dec 11 16:00:32 2026
+Destroyed object: 0
+Fri Dec 11 16:00:32 2026
+Destroyed object: 0

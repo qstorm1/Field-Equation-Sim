@@ -57,7 +57,7 @@ Window {
 
 
 
-    //this is the side menu it is located at the right side of the screen and is 1/3rd the width of the screen as of writing (determined by sideBarWidth)
+    //this is the side menu it is located on the right side of the screen and is 1/3rd the width of the screen as of writing (determined by sideBarWidth)
     Rectangle{
         id: sideMenu
         x:window.width*(1-window.sideBarWidth)

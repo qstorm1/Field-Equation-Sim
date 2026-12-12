@@ -1,5 +1,6 @@
 
 #include "object3d.h"
+#include "../Calculations/Tensor4.h"
 
 [[nodiscard]]bool object3d::isOverlapping(const object3d &other) const{
     //std::cout << "collision check 3 id:"<< id << "\n";
@@ -87,6 +88,32 @@ object3d::object3d( std::vector<object3d*>* world,const double x, const double y
         }
 
     }
+
+[[nodiscard]] std::array<expression, 4> object3d::getFourVelocity(const Tensor4 &metric) const{
+    //store coordinate velocities
+    const std::array<double, 4> coordinateVels{c, Vx, Vy, Vz};
+    std::array<expression, 4> fourVels;
+    //for each 4-vel component
+    for (int i = 0; i < 4; i++) {
+        expression term = metric.entries[0][0];
+        //for each row in metric
+        for (int j = 0; j < 4; j++) {
+            //2g_0j * v^j  / c
+            expression component1 = SymEngine::mul(SymEngine::real_double((2*coordinateVels[j])/c), metric.entries[0][j]);
+            term = SymEngine::add(term, component1);
+            //for each column in metric
+            for (int k = 0; k < 4; k++) {
+                //g_0j * v^j * v^k  / c^2
+                expression component2 = SymEngine::mul(SymEngine::real_double((coordinateVels[k]*coordinateVels[j])/((double) c*c)), metric.entries[k][j]);
+                term = SymEngine::add(term, component2);
+            }
+        }
+        // v^i/c
+        expression denominator = SymEngine::mul(SymEngine::sqrt(term),SymEngine::integer(c));
+        fourVels[i] = SymEngine::div(SymEngine::real_double(coordinateVels[i]), denominator);
+    }
+    return fourVels;
+}
 
 [[nodiscard]] double object3d::calculateDistance(const object3d &other) const {
     return sqrt(pow(this->x - other.x,2) + pow(this->y - other.y, 2) + pow(this->z - other.z, 2));
