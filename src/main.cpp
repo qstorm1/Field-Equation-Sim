@@ -114,23 +114,30 @@ void mainThread(){
 
             std::cout << "Welcome to the new location of my testing lab!" << '\n';
 
-            auto* o = new object3d{&world, 100, 100, 100, 1, 10};
+            auto* o = new object3d{&world, 100, 100, 100, 10000, 10};
             world.push_back(o);
             auto* p = new object3d{&world, 100, 100, 1000, 1, 50, "test 4vel", 128, 0, 123456};
             world.push_back(p);
             //o.setPos(world, 100, 100, 100, 1000);
             //std::cout << o.isOverlapping(p) << '\n';
 
-            const Tensor4 minkowski{};
-            for (const auto vecs = p->getFourVelocity(minkowski); const expression &e : vecs) {
-                std::cout << *expand(e) << ' ';
-            }
-            std::cout << '\n';
+            auto plan = MetricSolver::planGrid(world, 16);
+            Tensor4 metric   = MetricSolver::weakFieldMetric(world, x, y, z, "Minkowski", plan.smoothing);
+            Tensor4 EMT      = Tensor4::getEnergyMomentumTensor(metric, x, y, z, plan.smoothing);
+            Tensor4 Einstein = Tensor4::getEinsteinTensor(metric, EMT);
+            MetricSolver::Settings S = plan.settings;  S.initialData = metric;
+            auto result = MetricSolver::solve(Einstein, ct, x, y, z, S);
 
-            //ToDo: test geodesic equation in non-flat spacetime
-            o->calculateCoordinateAcceleration(minkowski, ct, x, y, z);
-            auto accl = o->getCoordinateAcceleration();
-            std::cout << accl[0] << ' ' << accl[1] << ' ' << accl[2] << '\n';
+            for (object3d* O : world) {
+                Tensor4 g = MetricSolver::metricAroundBody(result, *O, ct, x, y, z, plan.smoothing);
+                g.printTensor();
+                O->calculateCoordinateAcceleration(g, ct, x, y, z);
+                auto accl = O->getCoordinateAcceleration();
+                std::cout << accl[0] << ' ' << accl[1] << ' ' << accl[2] << '\n';
+            }
+
+
+
 
 
 

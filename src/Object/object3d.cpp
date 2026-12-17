@@ -193,6 +193,18 @@ glm::vec3 object3d::calculateAccelerationField(const std::vector<object3d*>* wor
     return force;
 }
 
+[[nodiscard]] double object3d::getX() const{
+    return this->x;
+}
+
+[[nodiscard]] double object3d::getY() const{
+    return this->y;
+}
+
+[[nodiscard]] double object3d::getZ() const{
+    return this->z;
+}
+
 [[nodiscard]] unsigned int object3d::getID() const {
     return id;
 }

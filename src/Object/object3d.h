@@ -126,6 +126,12 @@ public:
     //getter functions
     [[nodiscard]] unsigned int getID() const;
 
+    [[nodiscard]] double getX() const;
+
+    [[nodiscard]] double getY() const;
+
+    [[nodiscard]] double getZ() const;
+
     [[nodiscard]] glm::vec3 getPos() const;
 
     [[nodiscard]] glm::vec3 getVel() const;
