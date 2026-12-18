@@ -109,7 +109,31 @@ Window {
                 }
             }
 
+            //button that calls the simulation to run
+            Button {
+                id:runSim
+                background: Rectangle {
+                    color: parent.down ? "#5f5f5f" : (parent.hovered ? "#8e8b8b" : "#afafaf")
+                    Image {
+                        anchors.fill: parent
+                        source: "../../assets/gui/play-button-icon.png"
+                        fillMode:Image.Stretch
+                    }
+                }
+                x:topBox.width-topBox.height-2
+                y:2
+                width:topBox.height-4
+                height:topBox.height-4
+
+            }
+
+
             //when clicked activate an instance of the settings menu
+            /*
+            * ToDo: SETTINGS SHOULD OPEN UP A GUI MENU OF THE RUN SETTINGS
+            * Stuff to include: Precision level, PN/PM levels, what metric to use
+            * AND AN AUTO VERSION THAT AUTODETECTS THE BEST SETTINGS (coded later)
+            * */
             Button {
                 id:settings
                 background: Rectangle {
@@ -120,7 +144,7 @@ Window {
                         fillMode:Image.Stretch
                     }
                 }
-                x:topBox.width-topBox.height-2
+                x:topBox.width-topBox.height - 2 - topBox.height - 4
                 y:2
                 width:topBox.height-4
                 height:topBox.height-4

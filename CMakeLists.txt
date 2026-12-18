@@ -198,6 +198,7 @@ elseif(WIN32 OR WIN64)
             RESOURCES
             assets/gui/create-new-object-icon.png
             assets/gui/settings-icon.png
+            assets/gui/play-button-icon.png
     )
 
     target_link_libraries(Gravitational_Lensing_Simulation PUBLIC
