@@ -197,6 +197,13 @@ Window {
                                     width: parent.width*0.9
                                     height: parent.height*0.9
                                     text: currentLoadedObject.name
+                                    font.pixelSize: window.height/30.0
+
+
+                                    //set the font
+                                    font.family: "Serif"
+                                    font.bold: true
+
                                     clip:true
 
                                     onAccepted: {
