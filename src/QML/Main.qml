@@ -56,6 +56,11 @@ Window {
     }
 
 
+    function roundTo(value, precision){
+        let val=Math.pow(10,precision)
+        return Math.round(value*val)/val;
+    }
+
 
     //this is the side menu it is located on the right side of the screen and is 1/3rd the width of the screen as of writing (determined by sideBarWidth)
     Rectangle{
@@ -191,28 +196,13 @@ Window {
                                     anchors.centerIn:parent
                                     width: parent.width*0.9
                                     height: parent.height*0.9
-                                    Text {
-                                        text: currentLoadedObject.name
-                                        anchors.fill: parent
-                                        color: "black"
-
-                                        //auto resize the font
-                                        fontSizeMode: Text.Fit
-                                        minimumPixelSize: 8
-                                        font.pixelSize: 72
-
-                                        //set the font
-                                        font.family: "Serif"
-                                        font.bold: true
-                                    }
+                                    text: currentLoadedObject.name
                                     clip:true
+
                                     onAccepted: {
                                         currentLoadedObject.name=text
                                     }
                                     onEditingFinished: {
-                                        currentLoadedObject.name=text
-                                    }
-                                    onTextEdited: {
                                         currentLoadedObject.name=text
                                     }
                                 }
@@ -278,22 +268,16 @@ Window {
                                     border.color: "black"
                                     TextInput {
                                         anchors.centerIn: parent
-                                        width: parent.width*0.9
-                                        height: parent.height*0.9
-                                        Text {
-                                            text: currentLoadedObject.position.x
-                                            anchors.fill:parent
-                                            color:"black"
+                                        text: currentLoadedObject.position.x
+                                        clip:true
+                                        font.pixelSize: window.height/30.0
 
-                                            //auto resize the font
-                                            fontSizeMode: Text.Fit
-                                            minimumPixelSize: 8
-                                            font.pixelSize: 72
 
-                                            //set the font
-                                            font.family: "Serif"
-                                            font.bold: true
-                                        }
+                                        //set the font
+                                        font.family: "Serif"
+                                        font.bold: true
+
+
                                         validator: DoubleValidator{
                                             decimals: 10
                                             locale: "C"
@@ -318,22 +302,17 @@ Window {
                                     border.color: "black"
                                     TextInput {
                                         anchors.centerIn: parent
+                                        text: Math.round(currentLoadedObject.position.y)
+                                        clip:true
                                         width: parent.width*0.9
                                         height: parent.height*0.9
-                                        Text {
-                                            text: currentLoadedObject.position.y
-                                            anchors.fill:parent
-                                            color:"black"
+                                        font.pixelSize: window.height/30.0
 
-                                            //auto resize the font
-                                            fontSizeMode: Text.Fit
-                                            minimumPixelSize: 8
-                                            font.pixelSize: 72
 
-                                            //set the font
-                                            font.family: "Serif"
-                                            font.bold: true
-                                        }
+                                        //set the font
+                                        font.family: "Serif"
+                                        font.bold: true
+
                                         validator: DoubleValidator{
                                             decimals: 10
                                             locale: "C"
@@ -346,6 +325,7 @@ Window {
                                             if(acceptableInput)
                                                 currentLoadedObject.position.y=text
                                         }
+
                                     }
                                 }
 
@@ -359,20 +339,17 @@ Window {
                                         anchors.centerIn: parent
                                         width: parent.width*0.9
                                         height: parent.height*0.9
-                                        Text {
-                                            text: currentLoadedObject.position.z
-                                            anchors.fill:parent
-                                            color:"black"
+                                        text: currentLoadedObject.position.z
+                                        clip:true
+                                        font.pixelSize: window.height/30.0
 
-                                            //auto resize the font
-                                            fontSizeMode: Text.Fit
-                                            minimumPixelSize: 8
-                                            font.pixelSize: 72
 
-                                            //set the font
-                                            font.family: "Serif"
-                                            font.bold: true
-                                        }
+                                        //set the font
+                                        font.family: "Serif"
+                                        font.bold: true
+
+
+
                                         validator: DoubleValidator{
                                             decimals: 10
                                             locale: "C"
@@ -425,21 +402,14 @@ Window {
                                     anchors.centerIn:parent
                                     width: parent.width*0.9
                                     height: parent.height*0.9
-                                    Text {
-                                        text: currentLoadedObject.mass
-                                        anchors.fill:parent
-                                        color:"black"
-
-                                        //auto resize the font
-                                        fontSizeMode: Text.Fit
-                                        minimumPixelSize: 8
-                                        font.pixelSize: 72
-
-                                        //set the font
-                                        font.family: "Serif"
-                                        font.bold: true
-                                    }
+                                    text: currentLoadedObject.mass
                                     clip:true
+                                    font.pixelSize: window.height/30.0
+
+
+                                    //set the font
+                                    font.family: "Serif"
+                                    font.bold: true
                                     validator: DoubleValidator{
                                         decimals: 10
                                         locale: "C"
@@ -489,21 +459,15 @@ Window {
                                     anchors.centerIn:parent
                                     width: parent.width*0.9
                                     height: parent.height*0.9
-                                    Text {
-                                        text: currentLoadedObject.radius
-                                        anchors.fill:parent
-                                        color:"black"
-
-                                        //auto resize the font
-                                        fontSizeMode: Text.Fit
-                                        minimumPixelSize: 8
-                                        font.pixelSize: 72
-
-                                        //set the font
-                                        font.family: "Serif"
-                                        font.bold: true
-                                    }
+                                    text: currentLoadedObject.radius
                                     clip:true
+                                    font.pixelSize: window.height/30.0
+
+
+                                    //set the font
+                                    font.family: "Serif"
+                                    font.bold: true
+
                                     validator: DoubleValidator{
                                         decimals: 10
                                         locale: "C"
