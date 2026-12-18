@@ -89,7 +89,18 @@ public slots:
         //add new object to world
         worldMutex.lock();
         //set the given world array to have this value (there will only be one from main that will hold all the data)
-        world.push_back(new object3d(&world,x,y,z,mass,radius,name.toStdString()));
+        //teleports object very far away, then checks it's position. if invalid then delete it
+        //ToDo: fix edge case where object already exists at teleport destination
+        auto obj = new object3d(&world,1e300,1e300,1e300,mass,radius,name.toStdString());
+        world.push_back(obj);
+        obj->setPos(world,x,y,z,radius);
+        obj->setMass(mass);
+        //if teleport failed
+        if (obj->getX() == 1e300) {
+            delete obj;
+            std::erase(world,obj);
+        }
+
         //TODO:make the settings menu automatically switch to editing this object
         worldMutex.unlock();
         emit worldUpdate();

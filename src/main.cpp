@@ -103,7 +103,8 @@ int main(int argc, char *argv[])
 void mainThread(){
     while (true)
     {
-        if (true)
+        //CURRENTLY FOR TESTING PURPOSES. REMOVE DURING ACTUAL RUNTIME CALCULATIONS
+        if (bool test = false)
         {
 
             const variable ct = SymEngine::symbol("ct");
