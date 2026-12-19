@@ -301,6 +301,8 @@ Window {
                                         anchors.centerIn: parent
                                         text: currentLoadedObject.position.x
                                         clip:true
+                                        width: parent.width*0.9
+                                        height: parent.height*0.9
                                         font.pixelSize: window.height/30.0
 
 
@@ -333,7 +335,7 @@ Window {
                                     border.color: "black"
                                     TextInput {
                                         anchors.centerIn: parent
-                                        text: Math.round(currentLoadedObject.position.y)
+                                        text: currentLoadedObject.position.y
                                         clip:true
                                         width: parent.width*0.9
                                         height: parent.height*0.9
