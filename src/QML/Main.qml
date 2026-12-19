@@ -131,7 +131,7 @@ Window {
             //when clicked activate an instance of the settings menu
             /*
             * ToDo: SETTINGS SHOULD OPEN UP A GUI MENU OF THE RUN SETTINGS
-            * Stuff to include: Precision level, PN/PM levels, what metric to use
+            * Stuff to include: Precision level, PN/PM levels, what metric to use, precision of object input data, units of time and distance
             * AND AN AUTO VERSION THAT AUTODETECTS THE BEST SETTINGS (coded later)
             * */
             Button {
@@ -299,7 +299,7 @@ Window {
                                     border.color: "black"
                                     TextInput {
                                         anchors.centerIn: parent
-                                        text: currentLoadedObject.position.x
+                                        text: currentLoadedObject.position.x.toExponential(2)
                                         clip:true
                                         width: parent.width*0.9
                                         height: parent.height*0.9
@@ -335,7 +335,7 @@ Window {
                                     border.color: "black"
                                     TextInput {
                                         anchors.centerIn: parent
-                                        text: currentLoadedObject.position.y
+                                        text: currentLoadedObject.position.y.toExponential(2)
                                         clip:true
                                         width: parent.width*0.9
                                         height: parent.height*0.9
@@ -372,7 +372,7 @@ Window {
                                         anchors.centerIn: parent
                                         width: parent.width*0.9
                                         height: parent.height*0.9
-                                        text: currentLoadedObject.position.z
+                                        text: currentLoadedObject.position.z.toExponential(2)
                                         clip:true
                                         font.pixelSize: window.height/30.0
 
@@ -435,7 +435,7 @@ Window {
                                     anchors.centerIn:parent
                                     width: parent.width*0.9
                                     height: parent.height*0.9
-                                    text: currentLoadedObject.mass
+                                    text: currentLoadedObject.mass.toExponential(2)
                                     clip:true
                                     font.pixelSize: window.height/30.0
 
@@ -492,7 +492,7 @@ Window {
                                     anchors.centerIn:parent
                                     width: parent.width*0.9
                                     height: parent.height*0.9
-                                    text: currentLoadedObject.radius
+                                    text: currentLoadedObject.radius.toExponential(2)
                                     clip:true
                                     font.pixelSize: window.height/30.0
 
