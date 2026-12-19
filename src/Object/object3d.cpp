@@ -274,6 +274,7 @@ void object3d::setVel(const double xVel, const double yVel, const double zVel) {
     Vy = yVel;
     Vz = zVel;
 
+    std::cout << (pow( pow(Vx, 2) + pow(Vy, 2) + pow(Vz, 2) , 0.5) >= c) << std::endl;
     try
     {
         checkValidSpeed();
@@ -283,6 +284,7 @@ void object3d::setVel(const double xVel, const double yVel, const double zVel) {
         Vx = oldVel[0];
         Vy = oldVel[1];
         Vz = oldVel[2];
+        std::cout << "Error " << (pow( pow(Vx, 2) + pow(Vy, 2) + pow(Vz, 2) , 0.5) >= c) << std::endl;
     }
 
 }

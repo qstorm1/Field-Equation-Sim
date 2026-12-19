@@ -68,7 +68,8 @@ public:
 public slots:
     void saveObjectSettings(const int id, const QString& name, const float x,const float y,const float z,
         /*const float dx, const float dy,const float dz, */
-        const float mass, const float radius)
+        const float mass, const float radius,
+        const float dx, const float dy, const float dz)
     {
         worldMutex.lock();
         //get the pointer to the object, this pointer is stored in world
@@ -77,6 +78,7 @@ public slots:
         obj->name=name.toStdString();
         obj->setPos(world,x,y,z,radius);
         obj->setMass(mass);
+        obj->setVel(dx, dy, dz);
         //note that we don't need to reset the pointer in the world
         worldMutex.unlock();
         emit worldUpdate();
@@ -84,21 +86,28 @@ public slots:
 
     void addNewObject(const QString& name, const float x,const float y,const float z,
         /*const float dx, const float dy,const float dz,*/
-        const float mass, const float radius)
+        const float mass, const float radius,
+        const float dx, const float dy, const float dz)
     {
         //add new object to world
         worldMutex.lock();
-        //set the given world array to have this value (there will only be one from main that will hold all the data)
-        //teleports object very far away, then checks it's position. if invalid then delete it
-        //ToDo: fix edge case where object already exists at teleport destination
-        auto obj = new object3d(&world,1e300,1e300,1e300,mass,radius,name.toStdString());
-        world.push_back(obj);
-        obj->setPos(world,x,y,z,radius);
-        obj->setMass(mass);
-        //if teleport failed
-        if (obj->getX() == 1e300) {
-            delete obj;
-            std::erase(world,obj);
+
+        //first check if velocity exceed speed of light. do not create new object if it does
+        if (pow((dx * dx + dy * dy + dz * dz), 0.5) < c) {
+            //set the given world array to have this value (there will only be one from main that will hold all the data)
+            //teleports object very far away, then checks it's position. if invalid then delete it
+            //ToDo: fix edge case where object already exists at teleport destination
+            auto obj = new object3d(&world,1e300,1e300,1e300,mass,radius,name.toStdString(), dx, dy, dz);
+            world.push_back(obj);
+            obj->setPos(world,x,y,z,radius);
+            obj->setMass(mass);
+            //if teleport failed
+            if (obj->getX() == 1e300) {
+                delete obj;
+                std::erase(world,obj);
+            }
+        }else {
+            std::cout << "Velocity too lagre \n";
         }
 
         //TODO:make the settings menu automatically switch to editing this object

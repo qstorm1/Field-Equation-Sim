@@ -102,6 +102,7 @@ Window {
                     currentLoadedObject.objectExists=true
                     currentLoadedObject.name="unnamed"
                     currentLoadedObject.position=Qt.vector3d(0,0,0);
+                    currentLoadedObject.velocity=Qt.vector3d(0,0,0);
                     currentLoadedObject.mass=1
                     currentLoadedObject.radius=1
                     currentLoadedObject.id=-1
@@ -402,6 +403,149 @@ Window {
                         }
 
                         Rectangle {
+                            id:velocity
+                            width:parent.width
+                            height:objectInfoSize*window.height
+                            border.color:"black"
+                            //TODO: you can scroll when the textbox is focuses and the values will go up/down
+                            Rectangle{
+                                width:parent.width/3
+                                height:parent.height
+                                //|   |         |
+                                //  ^
+                                Text {
+                                    text: "Vel:"
+                                    anchors.fill:parent
+                                    color:"black"
+
+                                    //auto resize the font
+                                    fontSizeMode: Text.Fit
+                                    minimumPixelSize: 8
+                                    font.pixelSize: 72
+
+                                    //set the font
+                                    font.family: "Serif"
+                                    font.bold: true
+                                }
+                            }
+                            Rectangle{
+                                id:velHolder
+                                x:parent.width/3
+                                width:parent.width*2/3
+                                height:parent.height
+                                border.color:"black"
+                                Rectangle {
+                                    id:vxHolder
+                                    x: 1
+                                    y: 1
+                                    width: parent.width / 3 - 2
+                                    height: parent.height - 2
+                                    border.color: "black"
+                                    TextInput {
+                                        anchors.centerIn: parent
+                                        text: currentLoadedObject.velocity.x.toExponential(2)
+                                        clip:true
+                                        width: parent.width*0.9
+                                        height: parent.height*0.9
+                                        font.pixelSize: window.height/30.0
+
+
+                                        //set the font
+                                        font.family: "Serif"
+                                        font.bold: true
+
+
+                                        validator: DoubleValidator{
+                                            decimals: 10
+                                            locale: "C"
+                                        }
+                                        onEditingFinished: {
+                                            if(acceptableInput)
+                                                currentLoadedObject.velocity.x=text
+                                        }
+                                        onAccepted: {
+                                            if(acceptableInput)
+                                                currentLoadedObject.velocity.x=text
+                                        }
+
+                                    }
+                                }
+
+                                Rectangle {
+                                    x: 1 + parent.width / 3
+                                    y: 1
+                                    width: parent.width / 3 - 2
+                                    height: parent.height - 2
+                                    border.color: "black"
+                                    TextInput {
+                                        anchors.centerIn: parent
+                                        text: currentLoadedObject.velocity.y.toExponential(2)
+                                        clip:true
+                                        width: parent.width*0.9
+                                        height: parent.height*0.9
+                                        font.pixelSize: window.height/30.0
+
+
+                                        //set the font
+                                        font.family: "Serif"
+                                        font.bold: true
+
+                                        validator: DoubleValidator{
+                                            decimals: 10
+                                            locale: "C"
+                                        }
+                                        onEditingFinished: {
+                                            if(acceptableInput)
+                                                currentLoadedObject.velocity.y=text
+                                        }
+                                        onAccepted: {
+                                            if(acceptableInput)
+                                                currentLoadedObject.velocity.y=text
+                                        }
+
+                                    }
+                                }
+
+                                Rectangle{
+                                    x:1+parent.width*2/3
+                                    y:1
+                                    width:parent.width/3-2
+                                    height:parent.height-2
+                                    border.color:"black"
+                                    TextInput {
+                                        anchors.centerIn: parent
+                                        width: parent.width*0.9
+                                        height: parent.height*0.9
+                                        text: currentLoadedObject.velocity.z.toExponential(2)
+                                        clip:true
+                                        font.pixelSize: window.height/30.0
+
+
+                                        //set the font
+                                        font.family: "Serif"
+                                        font.bold: true
+
+
+
+                                        validator: DoubleValidator{
+                                            decimals: 10
+                                            locale: "C"
+                                        }
+                                        onEditingFinished: {
+                                            if(acceptableInput)
+                                                currentLoadedObject.velocity.z=text
+                                        }
+                                        onAccepted: {
+                                            if(acceptableInput)
+                                                currentLoadedObject.velocity.z=text
+                                        }
+                                    }
+                                }
+                            }
+
+                        }
+
+                        Rectangle {
                             id:massSection
                             width:parent.width
                             height:objectInfoSize*window.height
@@ -553,13 +697,15 @@ Window {
                                     if(currentLoadedObject.isNew){
                                         worldRenderer.addNewObject(currentLoadedObject.name,
                                             currentLoadedObject.position.x,currentLoadedObject.position.y,currentLoadedObject.position.z,
-                                            currentLoadedObject.mass,currentLoadedObject.radius)
+                                            currentLoadedObject.mass,currentLoadedObject.radius,
+                                            currentLoadedObject.velocity.x, currentLoadedObject.velocity.y, currentLoadedObject.velocity.z)
                                         currentLoadedObject.isNew=false
                                     }
                                     else {
                                         worldRenderer.saveObjectSettings(currentLoadedObject.id, currentLoadedObject.name,
                                             currentLoadedObject.position.x, currentLoadedObject.position.y, currentLoadedObject.position.z,
-                                            currentLoadedObject.mass, currentLoadedObject.radius)
+                                            currentLoadedObject.mass, currentLoadedObject.radius,
+                                            currentLoadedObject.velocity.x, currentLoadedObject.velocity.y, currentLoadedObject.velocity.z)
                                     }
                                 }
                             }
@@ -641,6 +787,8 @@ Window {
                     }
                 }
             }
+
+            //BRO DOCUMENT YOUR CODE HOW DO I FIX VELOCITY NOT UPDATING
             Component {
                 id: defaultContentBox
                 ListView {
