@@ -56,9 +56,9 @@ Window {
     }
 
 
+    //TODO: add a setting that removes this precision
     function roundTo(value, precision){
-        let val=Math.pow(10,precision)
-        return Math.round(value*val)/val;
+        return Math.round(value*Math.pow(10,precision))/Math.pow(10,precision);
     }
 
 
