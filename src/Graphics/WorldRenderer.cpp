@@ -9,11 +9,6 @@ using World = std::vector<object3d*>;
 
 
 
-
-
-
-
-
 //make this an object that represents a buffer. this buffer contains all of the openGL info
 class renderer : public QQuickFramebufferObject::Renderer
 {

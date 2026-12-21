@@ -40,18 +40,24 @@ public:
         // worldMutex.lock();
         // const auto memReserve = world.size();
         // worldMutex.unlock();
+        //QW.reserve(memReserve);
 
 
+
+        //this is the data sent to the gui thread
+        //each string in the list is a diffrent object
         QStringList QW;
 
 
-        //QW.reserve(memReserve);
 
 
         //convert object3d array to QStringList
         worldMutex.lock();
+        //loop through each object in the world
         for (const auto & i : world)
         {
+            //add a string that represents the object to the list of all objects
+            //this string is represented by what the return type to object3d toString()
             QW.append(QString::fromStdString(i->toString()));
         }
         worldMutex.unlock();
@@ -59,15 +65,14 @@ public:
     }
 
 
-
-    //ran whenever the world changes from the settings (like when an object is edited or created in the GUI and the save button is pressed)
+    //currently unused
     void setWorld(const QStringList& worldInit)
     {
     }
 
 public slots:
+    //when saving an object we find it's id then set it's settings to match
     void saveObjectSettings(const int id, const QString& name, const float x,const float y,const float z,
-        /*const float dx, const float dy,const float dz, */
         const float mass, const float radius,
         const float dx, const float dy, const float dz)
     {
@@ -81,7 +86,7 @@ public slots:
         obj->setVel(dx, dy, dz);
         //note that we don't need to reset the pointer in the world
         worldMutex.unlock();
-        emit worldUpdate();
+        emit worldUpdate();//tells the gui that we updated the world so we should reload stuff
     }
 
     void addNewObject(const QString& name, const float x,const float y,const float z,
@@ -115,6 +120,7 @@ public slots:
         emit worldUpdate();
     }
 
+    //remove object from world safely
     void removeObject(const int id)
     {
         //delete object from world
@@ -130,13 +136,7 @@ public slots:
 
 signals:
     void worldUpdate();
-private:
-    //the world data
-    //This is the layout:
-    //given world(0) = object3d: id: 3737 name: obj pos: 1,1,1 vel:2,2,2 acl: 3,3,3 rad:4, mass:5,color:#0x000000
-    //QStringList(0) = 3737|obj|1,1,1|2,2,2|3,3,3|4|5|#0x000000
-    //id|pos|vel|acl|rad|mass|color
-    QStringList QWorld;
+
 };
 
 

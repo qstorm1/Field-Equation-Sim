@@ -10,11 +10,15 @@ Window {
 
     //this is the object loaded on the side menu. if an object is being created or edited, the variables for that object go here
     //when objectExists is false that means rendering just a list of objects from the world.
-    //this does require using a mutex and slowing the code though
+    //These are all values that are stored on the "front end" (though there technically is no front end, I'm just referring to the gui thread, the point is, these values are stored here).
+    //When the save button is pressed, these values are sent to the world and saved to whatever the objectID stored is
     QtObject {
         id: currentLoadedObject
+        //if false, then we want to use the list of object rectangle
         property bool objectExists: false
-        property bool isNew: false //if create new object
+        property bool isNew: false //When creating a new object this will be true
+
+        //these are all values stored in the gui thread that represent the data that is being edited
         property vector3d position: Qt.vector3d(0,0,0)
         property vector3d velocity: Qt.vector3d(0,0,0)
         property vector3d acceleration: Qt.vector3d(0,0,0)
@@ -46,7 +50,7 @@ Window {
 
 
 
-    //this is the openGL renderer
+    //this is the openGL renderer, it also allows us to edit objects from a world
     WorldRenderer{
         id:worldRenderer
         x:0
@@ -57,9 +61,9 @@ Window {
 
 
     //TODO: add a setting that removes this precision
-    function roundTo(value, precision){
-        return Math.round(value*Math.pow(10,precision))/Math.pow(10,precision);
-    }
+    //function roundTo(value, precision){
+    //    return Math.round(value*Math.pow(10,precision))/Math.pow(10,precision);
+    //}
 
 
     //this is the side menu it is located on the right side of the screen and is 1/3rd the width of the screen as of writing (determined by sideBarWidth)
@@ -660,12 +664,13 @@ Window {
                                 }
                             }
                         }
-
+                        //the save/cancel/delete buttons that are at the bottom
                         Rectangle {
                             id: bottomButtons
                             border.color: "black"
                             width:parent.width;
                             height:thingSize*window.height
+                            //move all the data stored in the local gui thread into the world thread
                             Button {
                                 id:saveButton
                                 x:3
@@ -692,8 +697,9 @@ Window {
                                     }
                                 }
                                 onClicked:{
-                                    //TODO: update the object in the main world
+                                    //the world renderer connects the gui thread to the rest of the world, what this code does is it
                                     currentLoadedObject.objectExists=false;
+                                    //if we are creating a new object, we tell the world renderer to add a new object to the world
                                     if(currentLoadedObject.isNew){
                                         worldRenderer.addNewObject(currentLoadedObject.name,
                                             currentLoadedObject.position.x,currentLoadedObject.position.y,currentLoadedObject.position.z,
@@ -702,6 +708,7 @@ Window {
                                         currentLoadedObject.isNew=false
                                     }
                                     else {
+                                        //if we are not creating a new object, the world renderer searches for the object with the id stored in the settings and saves it's values accordingly
                                         worldRenderer.saveObjectSettings(currentLoadedObject.id, currentLoadedObject.name,
                                             currentLoadedObject.position.x, currentLoadedObject.position.y, currentLoadedObject.position.z,
                                             currentLoadedObject.mass, currentLoadedObject.radius,
@@ -709,6 +716,7 @@ Window {
                                     }
                                 }
                             }
+                            //since all of the data is stored locally, we don't have to remove the information stored in the object
                             Button {
                                 id:cancelButton
                                 x:parent.width/3+3
@@ -767,12 +775,12 @@ Window {
                                     }
                                 }
                                 onClicked: {
-                                    //TODO: delete object id from world
+                                    //If it's a new object, do the same thing as canceling
                                     currentLoadedObject.objectExists=false;
                                     if(currentLoadedObject.isNew){
                                         currentLoadedObject.objectExists=false
                                         currentLoadedObject.isNew=false
-                                    }
+                                    }//if it's not a new object, we remove the object with the local id from the world
                                     else {
                                         worldRenderer.removeObject(currentLoadedObject.id)
                                     }
@@ -788,7 +796,8 @@ Window {
                 }
             }
 
-            //BRO DOCUMENT YOUR CODE HOW DO I FIX VELOCITY NOT UPDATING
+            //this is the box that shows when the list of objects in a world
+            //if a button is clicked, then it will input a string
             Component {
                 id: defaultContentBox
                 ListView {
@@ -796,11 +805,12 @@ Window {
                     height: contentArea.height
                     spacing: 10
                     clip:true
-                    model: worldRenderer.world
+                    model: worldRenderer.world    //calls the getWorld() function in WorldRenderer.cpp
                     delegate: Button {
                         required property string modelData
                         property var parts: modelData.split('|')
                         property var pos: parts[2].split(',')
+                        property var vel: parts[5].split(',')
                         width: contentArea.width
                         height: thingSize*window.height
                         background: Rectangle {
@@ -830,6 +840,7 @@ Window {
                             currentLoadedObject.position = Qt.vector3d(+pos[0], +pos[1], +pos[2])
                             currentLoadedObject.mass=parts[3]
                             currentLoadedObject.radius=parts[4]
+                            currentLoadedObject.velocity=Qt.vector3d(+vel[0],+vel[1],+vel[2])
                         }
 
                     }

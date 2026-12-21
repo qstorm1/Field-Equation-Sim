@@ -311,11 +311,19 @@ void object3d::checkCollision(const std::vector<object3d*>& world) const noexcep
     }
 }
 
+
+
+//the world data
+//This is the layout:
+//given world(0) = object3d: id: 3737 name: obj pos: 1,1,1 vel:2,2,2 acl: 3,3,3 rad:4, mass:5,color:#0x000000
+//QStringList(0) = 3737|obj|1,1,1|4|5|2,2,2|
+//id|name|pos|rad|mass|vel
+
 std::string object3d::toString(){
     //object3d: id: 3737 pos: 1,1,1 vel:2,2,2 acl: 3,3,3 rad:4, mass:5,color:#0x000000
-    //string: 3737|obj|1,1,1|2,2,2|3,3,3|4|5|#0x000000
-    //NO VEL, ACL or COLOR CURRENTLY
-    return std::format("{}|{}|{},{},{}|{}|{}|",getID(),name,x,y,z,getMass(),getRadius());
+    //string: 3737|obj|1,1,1|4|5|2,2,2|
+    //NO ACL or COLOR CURRENTLY
+    return std::format("{}|{}|{},{},{}|{}|{}|{},{},{}|",getID(),name,x,y,z,getMass(),getRadius(),Vx,Vy,Vz);
 }
 
 void object3d::checkValidSpeed() const noexcept(false){
