@@ -30,6 +30,23 @@ Window {
 
     }
 
+    QtObject {
+        id: settings
+
+        //setup info
+        property bool isSetting: false
+
+        //rendering settings
+        property double zNear: 0.1
+        property double zFar: 1000
+        property double fOV: 90
+
+
+        //The actually important stuff
+
+
+    }
+
     id: "window"
 
 
@@ -40,6 +57,7 @@ Window {
     property double borderGUI: 1/40
     property double thingSize: 1/9
     property double objectInfoSize: 1/20
+    property double settingsBorder: 1/8
 
 
 
@@ -167,7 +185,7 @@ Window {
             * AND AN AUTO VERSION THAT AUTODETECTS THE BEST SETTINGS (coded later)
             * */
             Button {
-                id:settings
+                id:settingsActivate
                 background: Rectangle {
                     color: parent.down ? "#5f5f5f" : (parent.hovered ? "#8e8b8b" : "#afafaf")
                     Image {
@@ -180,6 +198,13 @@ Window {
                 y:2
                 width:topBox.height-4
                 height:topBox.height-4
+
+                onClicked: {
+                    settings.isSetting=!settings.isSetting
+                }
+
+
+
 
             }
 
@@ -885,4 +910,30 @@ Window {
 
     }
 
+    Loader{
+        visible: settings.isSetting
+        sourceComponent: settingsMenuComp
+
+    }
+    Component {
+        id: settingsMenuComp
+
+        Rectangle {
+            id: settingsMenu
+            focus:true
+            x: window.width * settingsBorder
+            y: window.height * settingsBorder
+            width: window.width * (1 - 2 * settingsBorder)
+            height: window.height * (1 - 2 * settingsBorder)
+            color: "gray"
+            Rectangle {
+                id: topSettingsMenu
+                x: 0
+                y: 0
+                width: parent.width
+                height: window.height * 1/20
+                color: "#c6c1c1"
+            }
+        }
+    }
 }
