@@ -17,6 +17,7 @@ Window {
         //if false, then we want to use the list of object rectangle
         property bool objectExists: false
         property bool isNew: false //When creating a new object this will be true
+        property bool isPaused: true //weather the simulation is paused
 
         //these are all values stored in the gui thread that represent the data that is being edited
         property vector3d position: Qt.vector3d(0,0,0)
@@ -119,16 +120,29 @@ Window {
                 id:runSim
                 background: Rectangle {
                     color: parent.down ? "#5f5f5f" : (parent.hovered ? "#8e8b8b" : "#afafaf")
-                    Image {
-                        anchors.fill: parent
-                        source: "../../assets/gui/play-button-icon.png"
-                        fillMode:Image.Stretch
+                    Image: isPaused ? {
+                        //Image {
+                        //    anchors.fill: parent
+                        //    source: "../../assets/gui/play-button-icon.png"
+                        //    fillMode:Image.Stretch
+                        //}
+                    } : {
+                        //Image {
+                        //    anchors.fill: parent
+                        //    source: "../../assets/gui/pause-button-icon.png"
+                        //    fillMode:Image.Stretch
+                        //}
                     }
+
                 }
                 x:topBox.width-topBox.height-2
                 y:2
                 width:topBox.height-4
                 height:topBox.height-4
+
+                onClicked:{
+
+                }
 
             }
 

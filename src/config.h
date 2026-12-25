@@ -34,15 +34,15 @@
 
 using World = std::vector<object3d*>;
 
-inline std::atomic running(false);
+inline std::atomic running(true);
 
 //WHENEVER EDITING world YOU MUST RUN worldMutex.lock() FIRST AND THEN WHEN YOUR DONE READING/WRITING VALUES USE worldMutex.unlock()
 inline std::mutex worldMutex;
 //inline World world;
 
 
-
-
+//if the simulation is paused
+inline std::atomic isPaused(true);
 
 //I could do this ig but we can just use worldMutex.lock() and .unlock() whenever editing world
 // template <typename T>

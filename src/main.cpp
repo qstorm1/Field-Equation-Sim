@@ -97,12 +97,23 @@ int main(int argc, char *argv[])
 }
 
 
+
+
+
 /**
  * Everything that isn't rendering or user input happens on this function
  */
 void mainThread(){
-    while (true)
+    while (running)
     {
+
+        if (!isPaused)
+        {
+            std::cout << "running" << std::endl;
+        }
+
+
+
         //CURRENTLY FOR TESTING PURPOSES. REMOVE DURING ACTUAL RUNTIME CALCULATIONS
         if (bool test = false)
         {
