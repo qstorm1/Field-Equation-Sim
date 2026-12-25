@@ -132,6 +132,10 @@ public slots:
         emit worldUpdate();
     }
 
+    static void updatePauseStatus(const bool pauseStatus)
+    {
+        isPaused = pauseStatus;
+    }
 
 
 signals:
