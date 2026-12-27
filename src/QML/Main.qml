@@ -931,8 +931,46 @@ Window {
                 x: 0
                 y: 0
                 width: parent.width
-                height: window.height * 1/20
+                height: window.height/20
                 color: "#c6c1c1"
+                Button {
+                    id:apply
+                    x: parent.width-parent.height/10-parent.width/10
+                    y: parent.height/10
+                    width:parent.width/10
+                    height:parent.height-parent.height/5
+                    background: Rectangle {
+                        color: parent.down ? "#ffffff" : (parent.hovered ? "#faeaea" : "#c1bfbf")
+                        Text {
+                            anchors.fill: parent
+                            anchors.centerIn: parent
+                            text:"Apply"
+                            color:"black"
+                        }
+                    }
+                    onClicked{
+
+                    }
+                }
+                Button {
+                    id:cancel
+                    x: parent.width-parent.height/6-parent.width/5
+                    y: parent.height/10
+                    width:parent.width/10
+                    height:parent.height-parent.height/5
+                    background: Rectangle {
+                        color: parent.down ? "#ffffff" : (parent.hovered ? "#faeaea" : "#c1bfbf")
+                        Text {
+                            anchors.fill: parent
+                            anchors.centerIn: parent
+                            text:"Cancel"
+                            color:"black"
+                        }
+                    }
+                    onClicked{
+
+                    }
+                }
             }
         }
     }

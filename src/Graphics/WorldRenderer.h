@@ -32,7 +32,7 @@ public:
     Renderer *createRenderer() const override;
 
 
-    //TODO: make everything here functional
+
     //ran whenever QT want's the world data (information on world data layout in world string)
     QStringList getWorld() const
     {
@@ -137,6 +137,18 @@ public slots:
         isPaused = pauseStatus;
     }
 
+    //the values are a list of ids: to settings that go like this:
+    //"id|type|value" ex: "10|double|14.24"
+    void updateSettings(QStringList values)
+    {
+
+    }
+    //the values are a list of ids: to settings that go like this:
+    //"id|type|value" ex: "10|double|14.24"
+    QStringList getSettings(QStringList values)
+    {
+
+    }
 
 signals:
     void worldUpdate();
