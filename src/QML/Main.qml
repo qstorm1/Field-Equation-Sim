@@ -948,13 +948,10 @@ Window {
                             color:"black"
                         }
                     }
-                    onClicked{
-
-                    }
                 }
                 Button {
                     id:cancel
-                    x: parent.width-parent.height/6-parent.width/5
+                    x: parent.width-parent.height/10-parent.width/5
                     y: parent.height/10
                     width:parent.width/10
                     height:parent.height-parent.height/5
@@ -966,9 +963,6 @@ Window {
                             text:"Cancel"
                             color:"black"
                         }
-                    }
-                    onClicked{
-
                     }
                 }
             }

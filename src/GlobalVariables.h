@@ -1,5 +1,4 @@
-#ifndef GLOABLVARIBLES_H
-#define GLOABLVARIBLES_H
+#pragma once
 
 #include "Object/object3d.h"
 
@@ -36,11 +35,11 @@ struct GlobalVariable
 
     /*
      */
-    explicit GlobalVariable(T value, const int cat)
+    explicit GlobalVariable(T val, const int cat)
     {
         id=maxID++;
-        this.value=value;
-        defaultV=value;
+        value=val;
+        defaultV=val;
         category=cat;
         if (std::is_same_v<T,double>)
         {
@@ -73,11 +72,11 @@ struct GlobalVariable
     }
     T getValue()
     {
-        return this.value;
+        return value;
     }
     void resetValue()
     {
-        this.value=defaultV;
+        value=defaultV;
     }
     std::string getString()
     {
@@ -96,6 +95,8 @@ struct GlobalVariable
 
 
 };
+
+
 
 inline GlobalVariable<float> zNear(0.1,3);
 inline GlobalVariable<float> zFar(100.0,3);
@@ -133,6 +134,3 @@ struct GlobalVariables{
 
 
 };
-
-#endif //GLOABLVARIBLES_H
-
