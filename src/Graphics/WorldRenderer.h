@@ -15,7 +15,6 @@
 
 inline shader* currentShader;
 inline glm::vec3 camPos, camDir, camUp;
-inline float FOV, aspect, zNear, zFar;
 inline bool rendererInit = false;
 inline bool testMode1 = true;
 

@@ -352,7 +352,7 @@ public:
 
 
         //This makes far things smaller and large things larger. Also normalizes points for us :D
-        auto transProjection = glm::perspective(FOV, aspect, zNear,zFar);
+        auto transProjection = glm::perspective(fOV.getValue(), GlobalVariables::aspectRatio, zNear.getValue(),zFar.getValue());
 
 
 

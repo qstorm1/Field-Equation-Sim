@@ -30,16 +30,18 @@ struct GlobalVariable
     int id;//the unique id attached to this variable
     char name;
     T value;
+    T defaultV;
     int category;//the category assigned current categories:
 
 
     /*
      */
-    explicit GlobalVariable(T value,int category)
+    explicit GlobalVariable(T value, const int cat)
     {
         id=maxID++;
         this.value=value;
-        this.category=category;
+        defaultV=value;
+        category=cat;
         if (std::is_same_v<T,double>)
         {
             name='D';
@@ -69,6 +71,14 @@ struct GlobalVariable
             name='Q';//unknown
         }
     }
+    T getValue()
+    {
+        return this.value;
+    }
+    void resetValue()
+    {
+        this.value=defaultV;
+    }
     std::string getString()
     {
         return id + name + value;
@@ -87,22 +97,19 @@ struct GlobalVariable
 
 };
 
-inline GlobalVariable zNear(0.1,3);
-inline GlobalVariable zFar(100.0,3);
-inline GlobalVariable fOV(90.0f*std::numbers::pi/180.0f//radiant's
+inline GlobalVariable<float> zNear(0.1,3);
+inline GlobalVariable<float> zFar(100.0,3);
+inline GlobalVariable<float> fOV(90.0f*std::numbers::pi/180.0f//radiant's
     ,3);
-inline GlobalVariable sensX(10.0,2);
-inline GlobalVariable sensY(10.0,2);
-inline GlobalVariable forwardMoveExcel(0.5,2);
-inline GlobalVariable backwardMoveExcel(0.5,2);
-inline GlobalVariable sideMoveExcel(0.5,2);
-inline GlobalVariable yMoveExcel(0.5,2);
-inline GlobalVariable camSpeed(1,2);
+inline GlobalVariable<double> sensX(10.0,2);
+inline GlobalVariable<double> sensY(10.0,2);
+inline GlobalVariable<double> forwardMoveExcel(0.5,2);
+inline GlobalVariable<double> backwardMoveExcel(0.5,2);
+inline GlobalVariable<double> sideMoveExcel(0.5,2);
+inline GlobalVariable<double> yMoveExcel(0.5,2);
+inline GlobalVariable<double> camSpeed(1.0,2);
 
 //inline GlobalVariable maxFPS(3.0,2);
-
-inline GlobalVariable initWidth(800,3);
-inline GlobalVariable initHeight(600,3);
 
 
 
@@ -115,35 +122,16 @@ static void setOptimalSettings()
 }
 
 
-//variables that the user will likely never need to edit
+//variables that the user will likely never need to edit (or are onStart stuff)
 struct GlobalVariables{
     //TODO: make settings menu to change the variables that may need changing
     static constexpr int initWidth = 800;
     static constexpr int initHeight = 600;
 
-    inline static float cameraFOV=90.0f*std::numbers::pi/180.0f;//radiant's
-    inline static float zNear=0.1;
-    inline static float zFar=100;
-    inline static float sensX=10;
-    inline static float sensY=10;
-    inline static float forwardMoveExcel=0.5;
-    inline static float backwardMoveExcel=0.5;
-    inline static float sideMoveExcel=0.5;
-    inline static float yMoveExcel=0.5;
-    inline static float camSpeed = 1;
+
     inline static float aspectRatio=static_cast<float>(initWidth)/static_cast<float>(initHeight);
 
-    static void resetGlobalVariables()
-    {
-        cameraFOV=90;
-        zNear=0.1;
-        zFar=100;
-        sensX=10;
-        sensY=10;
-        forwardMoveExcel=10;
-        backwardMoveExcel=10;
-        sideMoveExcel=10;
-    }
+
 };
 
 #endif //GLOABLVARIBLES_H
