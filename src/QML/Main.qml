@@ -987,11 +987,17 @@ Window {
                             width:mainSettingsMenu.width
                             height:30
                             Text{
+                                id: runSettingsText
                                 anchors.fill:parent
-                                text: "Run Settings"
+                                text: " → Run Settings"
                             }
                             onClicked: {
                                 iDONTWANTONAMETHINGSANYMORE.dropdown1On=!iDONTWANTONAMETHINGSANYMORE.dropdown1On
+                                if(iDONTWANTONAMETHINGSANYMORE.dropdown1On){
+                                    runSettingsText.text = " ↓ Run Settings"
+                                }else{
+                                    runSettingsText.text = " → Run Settings"
+                                }
                             }
                         }
                         Loader {
@@ -1003,11 +1009,17 @@ Window {
                             width:mainSettingsMenu.width
                             height:30
                             Text{
+                                id: cameraSettingsText
                                 anchors.fill:parent
-                                text: "Camera Settings"
+                                text: " → Camera Settings"
                             }
                             onClicked: {
                                 iDONTWANTONAMETHINGSANYMORE.dropdown2On=!iDONTWANTONAMETHINGSANYMORE.dropdown2On
+                                if(iDONTWANTONAMETHINGSANYMORE.dropdown2On){
+                                    cameraSettingsText.text = " ↓ Camera Settings"
+                                }else{
+                                    cameraSettingsText.text = " → Camera Settings"
+                                }
                             }
                         }
                         Loader {
@@ -1019,11 +1031,17 @@ Window {
                             width:mainSettingsMenu.width
                             height:30
                             Text{
+                                id: renderSettingsText
                                 anchors.fill:parent
-                                text: "Render Settings"
+                                text: " → Render Settings"
                             }
                             onClicked: {
                                 iDONTWANTONAMETHINGSANYMORE.dropdown3On=!iDONTWANTONAMETHINGSANYMORE.dropdown3On
+                                if(iDONTWANTONAMETHINGSANYMORE.dropdown3On){
+                                    renderSettingsText.text = " ↓ Render Settings"
+                                }else{
+                                    renderSettingsText.text = " → Render Settings"
+                                }
                             }
                         }
                         Loader {
@@ -1034,12 +1052,19 @@ Window {
                             id: dropdown4
                             width:mainSettingsMenu.width
                             height:30
+
                             Text{
+                                id: windowSettingsText
                                 anchors.fill:parent
-                                text: "Render Settings"
+                                text: " → Window Settings"
                             }
                             onClicked: {
                                 iDONTWANTONAMETHINGSANYMORE.dropdown4On=!iDONTWANTONAMETHINGSANYMORE.dropdown4On
+                                if(iDONTWANTONAMETHINGSANYMORE.dropdown4On){
+                                    windowSettingsText.text = " ↓ Window Settings"
+                                }else{
+                                    windowSettingsText.text = " → Window Settings"
+                                }
                             }
                         }
                         Loader {
@@ -1047,17 +1072,35 @@ Window {
                         }
 
 
-                        //the interior settings
 
+
+
+                        //the interior settings
                         Component{
                             id: dropdownContent1
-                            Rectangle{
-                                x:0
-                                y:0
-                                width:mainSettingsMenu.width
-                                height:100
-                                color:"black"
+                            Column{
+                                spacing:10
+                                Rectangle{
+                                    x:mainSettingsMenu.width*1/20
+                                    y:0
+                                    width:mainSettingsMenu.width*19/20
+                                    height:30
+                                    color:"black"
+                                    Text{
+                                        width:parent.width*3/10
+                                        text: "setting 1:"
+                                        color:"red"
+                                    }
+                                    Button {
+                                        x:parent.width*7/10
+                                        y:1
+                                        width:parent.width*2/10
+                                        height:28
+
+                                    }
+                                }
                             }
+
                         }
                         Component{
                             id: dropdownContent2
