@@ -57,7 +57,8 @@ Window {
     property double borderGUI: 1/40
     property double thingSize: 1/9
     property double objectInfoSize: 1/20
-    property double settingsBorder: 1/8
+    property double settingsBorderOuter: 1/8
+    property double settingsBorderInner: 1/12
 
 
 
@@ -917,14 +918,17 @@ Window {
     }
     Component {
         id: settingsMenuComp
-
         Rectangle {
-            id: settingsMenu
             focus:true
-            x: window.width * settingsBorder
-            y: window.height * settingsBorder
-            width: window.width * (1 - 2 * settingsBorder)
-            height: window.height * (1 - 2 * settingsBorder)
+            id: iDONTWANTONAMETHINGSANYMORE
+            property bool dropdown1On: false
+            property bool dropdown2On: false
+            property bool dropdown3On: false
+            property bool dropdown4On: false
+            x: window.width * settingsBorderOuter
+            y: window.height * settingsBorderOuter
+            width: window.width * (1 - 2 * settingsBorderOuter)
+            height: window.height * (1 - 2 * settingsBorderOuter)
             color: "gray"
             Rectangle {
                 id: topSettingsMenu
@@ -966,6 +970,141 @@ Window {
                     }
                 }
             }
+            Rectangle {
+                id:mainSettingsMenu
+                x:window.width*settingsBorderInner
+                y:topSettingsMenu.height+window.height*settingsBorderInner
+                width: parent.width-2*window.width*settingsBorderInner
+                height:parent.height-topSettingsMenu.height-window.height*settingsBorderInner
+                color: "gray"
+                ScrollView {
+                    anchors.fill:parent
+                    Column {
+                        width: mainSettingsMenu.width
+                        spacing: 20
+                        Button {
+                            id: dropdown1
+                            width:mainSettingsMenu.width
+                            height:30
+                            Text{
+                                anchors.fill:parent
+                                text: "Run Settings"
+                            }
+                            onClicked: {
+                                iDONTWANTONAMETHINGSANYMORE.dropdown1On=!iDONTWANTONAMETHINGSANYMORE.dropdown1On
+                            }
+                        }
+                        Loader {
+                            sourceComponent: iDONTWANTONAMETHINGSANYMORE.dropdown1On ? dropdownContent1 : nullSetting
+                        }
+
+                        Button {
+                            id: dropdown2
+                            width:mainSettingsMenu.width
+                            height:30
+                            Text{
+                                anchors.fill:parent
+                                text: "Camera Settings"
+                            }
+                            onClicked: {
+                                iDONTWANTONAMETHINGSANYMORE.dropdown2On=!iDONTWANTONAMETHINGSANYMORE.dropdown2On
+                            }
+                        }
+                        Loader {
+                            sourceComponent: iDONTWANTONAMETHINGSANYMORE.dropdown2On ? dropdownContent2 : nullSetting
+                        }
+
+                        Button {
+                            id: dropdown3
+                            width:mainSettingsMenu.width
+                            height:30
+                            Text{
+                                anchors.fill:parent
+                                text: "Render Settings"
+                            }
+                            onClicked: {
+                                iDONTWANTONAMETHINGSANYMORE.dropdown3On=!iDONTWANTONAMETHINGSANYMORE.dropdown3On
+                            }
+                        }
+                        Loader {
+                            sourceComponent: iDONTWANTONAMETHINGSANYMORE.dropdown3On ? dropdownContent3 : nullSetting
+                        }
+
+                        Button {
+                            id: dropdown4
+                            width:mainSettingsMenu.width
+                            height:30
+                            Text{
+                                anchors.fill:parent
+                                text: "Render Settings"
+                            }
+                            onClicked: {
+                                iDONTWANTONAMETHINGSANYMORE.dropdown4On=!iDONTWANTONAMETHINGSANYMORE.dropdown4On
+                            }
+                        }
+                        Loader {
+                            sourceComponent: iDONTWANTONAMETHINGSANYMORE.dropdown4On ? dropdownContent4 : nullSetting
+                        }
+
+
+                        //the interior settings
+
+                        Component{
+                            id: dropdownContent1
+                            Rectangle{
+                                x:0
+                                y:0
+                                width:mainSettingsMenu.width
+                                height:100
+                                color:"black"
+                            }
+                        }
+                        Component{
+                            id: dropdownContent2
+                            Rectangle{
+                                x:0
+                                y:0
+                                width:mainSettingsMenu.width
+                                height:100
+                                color:"black"
+                            }
+                        }
+                        Component{
+                            id: dropdownContent3
+                            Rectangle{
+                                x:0
+                                y:0
+                                width:mainSettingsMenu.width
+                                height:100
+                                color:"black"
+                            }
+                        }
+                        Component{
+                            id: dropdownContent4
+                            Rectangle{
+                                x:0
+                                y:0
+                                width:mainSettingsMenu.width
+                                height:100
+                                color:"black"
+                            }
+                        }
+                        Component {
+                            id:nullSetting
+                            Rectangle{
+                                x:0
+                                y:0
+                                width:mainSettingsMenu.width
+                                height:0
+                                color:"black"
+                            }
+                        }
+                    }
+                }
+            }
+
+
+
         }
     }
 }
