@@ -101,6 +101,7 @@ struct GlobalVariable
 inline GlobalVariable<float> zNear(0.1,3);
 inline GlobalVariable<float> zFar(100.0,3);
 inline GlobalVariable<float> fOV(90.0f,3);//degrees
+inline GlobalVariable<double> sensKey(3.0,2);
 inline GlobalVariable<double> sensX(10.0,2);
 inline GlobalVariable<double> sensY(10.0,2);
 inline GlobalVariable<float> forwardMoveExcel(0.1,2);

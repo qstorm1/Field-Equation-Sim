@@ -81,6 +81,7 @@ Window {
 
         property bool mouseHidden: false
 
+        //handles user keyboard input, anything with a variable is likely located in a timer and we use a variable to make the input work even when your holding down the key
         property bool wOn: false
         property bool aOn: false
         property bool sOn: false
@@ -91,6 +92,7 @@ Window {
         property bool rightOn: false
         property bool upOn: false
         property bool downOn: false
+        property bool arrowControlCam: true
         focus: true
         Keys.onPressed: (event)=> {
             if(event.key == Qt.Key_Escape){
@@ -176,16 +178,16 @@ Window {
             running:true
             repeat:true
             onTriggered: {
-                if(worldRenderer.wOn||worldRenderer.upOn){
+                if(worldRenderer.wOn||worldRenderer.upOn && !worldRenderer.arrowControlCam){
                     mForward()
                 }
-                if(worldRenderer.sOn||worldRenderer.downOn){
+                if(worldRenderer.sOn||worldRenderer.downOn && !worldRenderer.arrowControlCam){
                     mBackward()
                 }
-                if(worldRenderer.aOn||worldRenderer.leftOn){
+                if(worldRenderer.aOn||worldRenderer.leftOn && !worldRenderer.arrowControlCam){
                     mLeft()
                 }
-                if(worldRenderer.dOn||worldRenderer.rightOn){
+                if(worldRenderer.dOn||worldRenderer.rightOn && !worldRenderer.arrowControlCam){
                     mRight()
                 }
                 if(worldRenderer.shiftOn){
@@ -193,6 +195,18 @@ Window {
                 }
                 if(worldRenderer.spaceOn){
                     mUp()
+                }
+                if(worldRenderer.arrowControlCam && worldRenderer.leftOn){
+                    tLeft()
+                }
+                if(worldRenderer.arrowControlCam && worldRenderer.rightOn){
+                    tRight()
+                }
+                if(worldRenderer.arrowControlCam && worldRenderer.upOn){
+                    tUp()
+                }
+                if(worldRenderer.arrowControlCam && worldRenderer.downOn){
+                    tDown()
                 }
             }
         }
@@ -217,6 +231,8 @@ Window {
         }
     }
 
+    //tbh idk why I did these in functions but too late to stop now :D
+    //they each connect to code in the worldRenderer.h file
     function escapeScreen(mouseStat){
         worldRenderer.setScreenFocused(mouseStat);
     }
@@ -239,8 +255,18 @@ Window {
     function mDown(){
         worldRenderer.moveDown()
     }
-
-
+    function tUp(){
+        worldRenderer.turnUp()
+    }
+    function tDown(){
+        worldRenderer.turnDown()
+    }
+    function tLeft(){
+        worldRenderer.turnLeft()
+    }
+    function tRight(){
+        worldRenderer.turnRight()
+    }
 
     //TODO: add a setting that removes this precision
     //function roundTo(value, precision){

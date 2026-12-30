@@ -22,6 +22,17 @@ class WorldRenderer : public QQuickFramebufferObject{
     Q_OBJECT //adds extra info to the Qt compiler that allows it to compile this as an object
     QML_ELEMENT //Says this is a QML object that can be written in QML
     Q_PROPERTY(QStringList world READ getWorld WRITE setWorld NOTIFY worldUpdate)
+
+    void updateCameraDirection()
+    {
+        if (pitch>89.0f) pitch=89.0f;
+        if (pitch<-89.0f) pitch=-89.0f;
+        cameraFront=glm::normalize(glm::vec3(
+            cos(glm::radians(yaw)) * cos(glm::radians(pitch)),
+            sin(glm::radians(pitch)),
+            sin(glm::radians(yaw)) * cos(glm::radians(pitch))
+        ));
+    }
 public:
 
 
@@ -157,28 +168,28 @@ public slots:
     {
         cameraMutex.lock();
         //these settings only change on the gui thread so theres no need to make a mutex for them
-        cameraPos.z-=forwardMoveExcel.getValue();
+        cameraPos+=forwardMoveExcel.getValue()*cameraFront;
         cameraMutex.unlock();
     }
     void moveBackward()
     {
         cameraMutex.lock();
         //these settings only change on the gui thread so theres no need to make a mutex for them
-        cameraPos.z+=backwardMoveExcel.getValue();
+        cameraPos-=backwardMoveExcel.getValue()*cameraFront;
         cameraMutex.unlock();
     }
     void moveLeft()
     {
         cameraMutex.lock();
         //these settings only change on the gui thread so theres no need to make a mutex for them
-        cameraPos.x-=sideMoveExcel.getValue();
+        cameraPos -= glm::normalize(glm::cross(cameraFront, cameraUp)) * sideMoveExcel.getValue();
         cameraMutex.unlock();
     }
     void moveRight()
     {
         cameraMutex.lock();
         //these settings only change on the gui thread so theres no need to make a mutex for them
-        cameraPos.x+=sideMoveExcel.getValue();
+        cameraPos += glm::normalize(glm::cross(cameraFront, cameraUp)) * sideMoveExcel.getValue();
         cameraMutex.unlock();
     }
     void moveUp()
@@ -195,6 +206,45 @@ public slots:
         cameraPos.y+=yMoveExcel.getValue();
         cameraMutex.unlock();
     }
+    void turnLeft()
+    {
+        cameraMutex.lock();
+        //these settings only change on the gui thread so theres no need to make a mutex for them
+        yaw-=sensKey.getValue();
+        updateCameraDirection();
+        cameraMutex.unlock();
+    }
+    void turnRight()
+    {
+        cameraMutex.lock();
+        //these settings only change on the gui thread so theres no need to make a mutex for the
+        yaw+=sensKey.getValue();
+        updateCameraDirection();
+        cameraMutex.unlock();
+    }
+    void turnUp()
+    {
+        cameraMutex.lock();
+        //these settings only change on the gui thread so theres no need to make a mutex for them
+        pitch-=sensKey.getValue();
+        updateCameraDirection();
+        cameraMutex.unlock();
+    }
+    void turnDown()
+    {
+        cameraMutex.lock();
+        //these settings only change on the gui thread so theres no need to make a mutex for them
+        pitch+=sensKey.getValue();
+        updateCameraDirection();
+        cameraMutex.unlock();
+    }
+    //called from the Qt code if conditions are met
+    void updateMouse(int winWidth, int winHeight)
+    {
+
+        //tp mouse to 0
+    }
+
 
 signals:
     void worldUpdate();
