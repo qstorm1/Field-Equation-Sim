@@ -239,10 +239,17 @@ public slots:
         cameraMutex.unlock();
     }
     //called from the Qt code if conditions are met
-    void updateMouse(int winWidth, int winHeight)
+    void updateMouse(const int centerScreenW, const int centerScreenH)
     {
+        const int dx=reinterpret_cast<int>(QCursor::pos().x())-centerScreenW;
+        const int dy=reinterpret_cast<int>(QCursor::pos().y())-centerScreenH;
 
-        //tp mouse to 0
+        yaw+=dx*sensX.getValue();
+        pitch+=dy*sensY.getValue();
+        updateCameraDirection();
+
+        //tp mouse to center of screen (we calculate where it is in the QML code)
+        QCursor::setPos(centerScreenW,centerScreenH);
     }
 
 

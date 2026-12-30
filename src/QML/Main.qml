@@ -105,68 +105,68 @@ Window {
                     mouseHidden=!mouseHidden;
                 }
             }
-            if(event.key ==Qt.Key_S){
+            if(event.key == Qt.Key_S){
                 sOn=true;
             }
-            if(event.key ==Qt.Key_W){
+            if(event.key == Qt.Key_W){
                 wOn=true;
             }
-            if(event.key ==Qt.Key_A){
+            if(event.key == Qt.Key_A){
                 aOn=true;
             }
-            if(event.key ==Qt.Key_D){
+            if(event.key == Qt.Key_D){
                 dOn=true;
             }
             if(event.key == Qt.Key_Shift){
                 shiftOn=true;
             }
-            if(event.key ==Qt.Key_Space){
+            if(event.key == Qt.Key_Space){
                 spaceOn=true;
             }
-            if(event.key ==Qt.Key_Left){
+            if(event.key == Qt.Key_Left){
                 leftOn=true;
             }
-            if(event.key ==Qt.Key_Right){
+            if(event.key == Qt.Key_Right){
                 rightOn=true;
             }
-            if(event.key ==Qt.Key_Up){
+            if(event.key == Qt.Key_Up){
                 upOn=true;
             }
-            if(event.key ==Qt.Key_Down){
+            if(event.key == Qt.Key_Down){
                 downOn=true;
             }
             event.accepted=true;
         }
 
         Keys.onReleased: (event)=>{
-            if(event.key ==Qt.Key_S){
+            if(event.key == Qt.Key_S){
                 sOn=false;
             }
-            if(event.key ==Qt.Key_W){
+            if(event.key == Qt.Key_W){
                 wOn=false;
             }
-            if(event.key ==Qt.Key_A){
+            if(event.key == Qt.Key_A){
                 aOn=false;
             }
-            if(event.key ==Qt.Key_D){
+            if(event.key == Qt.Key_D){
                 dOn=false;
             }
             if(event.key == Qt.Key_Shift){
                 shiftOn=false;
             }
-            if(event.key ==Qt.Key_Space){
+            if(event.key == Qt.Key_Space){
                 spaceOn=false;
             }
-            if(event.key ==Qt.Key_Left){
+            if(event.key == Qt.Key_Left){
                 leftOn=false;
             }
-            if(event.key ==Qt.Key_Right){
+            if(event.key == Qt.Key_Right){
                 rightOn=false;
             }
-            if(event.key ==Qt.Key_Up){
+            if(event.key == Qt.Key_Up){
                 upOn=false;
             }
-            if(event.key ==Qt.Key_Down){
+            if(event.key == Qt.Key_Down){
                 downOn=false;
             }
             event.accepted=true;
@@ -207,6 +207,9 @@ Window {
                 }
                 if(worldRenderer.arrowControlCam && worldRenderer.downOn){
                     tDown()
+                }
+                if(worldRenderer.mouseHidden) {
+                    worldRenderer.updateMouse(worldRenderer.mapToGlobal(0, 0).x + worldRenderer.width / 2, worldRenderer.mapToGlobal(0, 0).y + worldRenderer.width / 2);
                 }
             }
         }
