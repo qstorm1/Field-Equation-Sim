@@ -103,10 +103,10 @@ inline GlobalVariable<float> zFar(100.0,3);
 inline GlobalVariable<float> fOV(90.0f,3);//degrees
 inline GlobalVariable<double> sensX(10.0,2);
 inline GlobalVariable<double> sensY(10.0,2);
-inline GlobalVariable<float> forwardMoveExcel(0.5,2);
-inline GlobalVariable<float> backwardMoveExcel(0.5,2);
-inline GlobalVariable<float> sideMoveExcel(0.5,2);
-inline GlobalVariable<float> yMoveExcel(0.5,2);
+inline GlobalVariable<float> forwardMoveExcel(0.1,2);
+inline GlobalVariable<float> backwardMoveExcel(0.1,2);
+inline GlobalVariable<float> sideMoveExcel(0.1,2);
+inline GlobalVariable<float> yMoveExcel(0.1,2);
 inline GlobalVariable<double> camSpeed(1.0,2);
 
 //inline GlobalVariable maxFPS(3.0,2);

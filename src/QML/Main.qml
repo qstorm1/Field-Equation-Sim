@@ -80,6 +80,17 @@ Window {
 
 
         property bool mouseHidden: false
+
+        property bool wOn: false
+        property bool aOn: false
+        property bool sOn: false
+        property bool dOn: false
+        property bool spaceOn: false
+        property bool shiftOn: false
+        property bool leftOn: false
+        property bool rightOn: false
+        property bool upOn: false
+        property bool downOn: false
         focus: true
         Keys.onPressed: (event)=> {
             if(event.key == Qt.Key_Escape){
@@ -93,36 +104,97 @@ Window {
                 }
             }
             if(event.key ==Qt.Key_S){
-                mBackward()
+                sOn=true;
             }
             if(event.key ==Qt.Key_W){
-                mForward()
+                wOn=true;
             }
             if(event.key ==Qt.Key_A){
-                mLeft()
+                aOn=true;
             }
             if(event.key ==Qt.Key_D){
-                mRight()
+                dOn=true;
             }
             if(event.key == Qt.Key_Shift){
-                mDown()
+                shiftOn=true;
             }
             if(event.key ==Qt.Key_Space){
-                mUp()
+                spaceOn=true;
             }
             if(event.key ==Qt.Key_Left){
-                mLeft()
+                leftOn=true;
             }
             if(event.key ==Qt.Key_Right){
-                mRight()
+                rightOn=true;
             }
             if(event.key ==Qt.Key_Up){
-                mForward()
+                upOn=true;
             }
             if(event.key ==Qt.Key_Down){
-                mBackward()
+                downOn=true;
             }
             event.accepted=true;
+        }
+
+        Keys.onReleased: (event)=>{
+            if(event.key ==Qt.Key_S){
+                sOn=false;
+            }
+            if(event.key ==Qt.Key_W){
+                wOn=false;
+            }
+            if(event.key ==Qt.Key_A){
+                aOn=false;
+            }
+            if(event.key ==Qt.Key_D){
+                dOn=false;
+            }
+            if(event.key == Qt.Key_Shift){
+                shiftOn=false;
+            }
+            if(event.key ==Qt.Key_Space){
+                spaceOn=false;
+            }
+            if(event.key ==Qt.Key_Left){
+                leftOn=false;
+            }
+            if(event.key ==Qt.Key_Right){
+                rightOn=false;
+            }
+            if(event.key ==Qt.Key_Up){
+                upOn=false;
+            }
+            if(event.key ==Qt.Key_Down){
+                downOn=false;
+            }
+            event.accepted=true;
+        }
+
+        Timer {
+            //update every 20ms (50 times a second)
+            interval: 20
+            running:true
+            repeat:true
+            onTriggered: {
+                if(worldRenderer.wOn||worldRenderer.upOn){
+                    mForward()
+                }
+                if(worldRenderer.sOn||worldRenderer.downOn){
+                    mBackward()
+                }
+                if(worldRenderer.aOn||worldRenderer.leftOn){
+                    mLeft()
+                }
+                if(worldRenderer.dOn||worldRenderer.rightOn){
+                    mRight()
+                }
+                if(worldRenderer.shiftOn){
+                    mDown()
+                }
+                if(worldRenderer.spaceOn){
+                    mUp()
+                }
+            }
         }
 
 
