@@ -1,0 +1,19 @@
+Things To Do
+--------
+Finish settings menu
+Make windows change sizes like in clion
+Make worlds save to files/json's
+Shaders (Lighting for better 3d effect)
+Optimal settings thing in object3d.h
+Number box scrolling
+Selecting objects from the renderer
+textures??? idk
+Crosshair
+
+
+
+
+
+Bugs:
+----
+position resets to V0 when velocity is happening after checking the side menu
