@@ -53,17 +53,6 @@ int main(int argc, char *argv[])
 
 
 
-
-    //setup the pre render stuff
-
-    //TODO: set these to be the location saved to file
-    //the position the camera is at
-    cameraPos = glm::vec3(0.0f, 0.0f, 3.0f);
-    //the direction vector of the camera
-    cameraDirection = glm::vec3(0.0f, 0.0f, -1.0f);
-    //the vector pointing up from the camera
-    cameraUp = glm::vec3(0.0f, 1.0f, 0.0f);
-
     //readWorld();//TODO: reads the data from the world file and put it in starting world
 
     worldMutex.lock();

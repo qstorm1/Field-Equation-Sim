@@ -91,33 +91,38 @@ Window {
                     escapeScreen(mouseHidden)
                     mouseHidden=!mouseHidden;
                 }
-                event.accepted=true;
             }
-            else if(event.key ==Qt.Key_S){
+            if(event.key ==Qt.Key_S){
                 mBackward()
             }
-            else if(event.key ==Qt.Key_W){
+            if(event.key ==Qt.Key_W){
                 mForward()
             }
-            else if(event.key ==Qt.Key_A){
+            if(event.key ==Qt.Key_A){
                 mLeft()
             }
-            else if(event.key ==Qt.Key_D){
+            if(event.key ==Qt.Key_D){
                 mRight()
             }
-            else if(event.key ==Qt.Key_Shift){
+            if(event.key == Qt.Key_Shift){
                 mDown()
-            }else if(event.key ==Qt.Key_Space){
+            }
+            if(event.key ==Qt.Key_Space){
                 mUp()
-            }else if(event.key ==Qt.Key_Left){
+            }
+            if(event.key ==Qt.Key_Left){
                 mLeft()
-            }else if(event.key ==Qt.Key_Right){
+            }
+            if(event.key ==Qt.Key_Right){
                 mRight()
-            }else if(event.key ==Qt.Key_Up){
+            }
+            if(event.key ==Qt.Key_Up){
                 mForward()
-            }else if(event.key ==Qt.Key_Down){
+            }
+            if(event.key ==Qt.Key_Down){
                 mBackward()
             }
+            event.accepted=true;
         }
 
 
@@ -145,22 +150,22 @@ Window {
     }
 
     function mForward(){
-        console.log("forwards");
+        worldRenderer.moveForward()
     }
     function mBackward(){
-        console.log("backwards");
+        worldRenderer.moveBackward()
     }
     function mLeft(){
-        console.log("left");
+        worldRenderer.moveLeft()
     }
     function mRight(){
-        console.log("right");
+        worldRenderer.moveRight()
     }
     function mUp(){
-        console.log("up");
+        worldRenderer.moveUp()
     }
     function mDown(){
-        console.log("down");
+        worldRenderer.moveDown()
     }
 
 

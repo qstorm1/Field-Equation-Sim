@@ -343,9 +343,15 @@ public:
         //Moves all the stuff to where the camera is, this is done using the magic lookAt matrix which I have already done the math for in other projects.
         //The first is the position vector (where the camera is) the second is where the camera is looking at, and the third is where the camera's up direction is.
         auto transView = glm::mat4(1.0f);
-        transView = glm::translate(transView, glm::vec3(0.0f, 0.0f, -3.0f));
 
 
+        //all settings need to have mutexes
+        cameraMutex.lock();
+        //transView = glm::translate(transView, glm::vec3(0.0f, 0.0f, -3.0f));
+        transView = glm::lookAt(cameraPos, cameraPos+cameraFront, cameraUp);
+        cameraMutex.unlock();
+
+        //TODO: add mutex to this and add setting menu stuff for it 2
         //This makes far things smaller and large things larger. Also normalizes points for us :D
         auto transProjection = glm::perspective(glm::radians(fOV.getValue()), GlobalVariables::aspectRatio, zNear.getValue(),zFar.getValue());
 

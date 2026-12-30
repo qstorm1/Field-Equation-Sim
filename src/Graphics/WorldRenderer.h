@@ -14,7 +14,6 @@
 
 
 inline shader* currentShader;
-inline glm::vec3 camPos, camDir, camUp;
 inline bool rendererInit = false;
 inline bool testMode1 = true;
 
@@ -152,6 +151,49 @@ public slots:
     void setScreenFocused(const bool isFocused)
     {
         //TODO: make the mouse teleport to the center of the screen
+    }
+
+    void moveForward()
+    {
+        cameraMutex.lock();
+        //these settings only change on the gui thread so theres no need to make a mutex for them
+        cameraPos.z-=forwardMoveExcel.getValue();
+        cameraMutex.unlock();
+    }
+    void moveBackward()
+    {
+        cameraMutex.lock();
+        //these settings only change on the gui thread so theres no need to make a mutex for them
+        cameraPos.z+=backwardMoveExcel.getValue();
+        cameraMutex.unlock();
+    }
+    void moveLeft()
+    {
+        cameraMutex.lock();
+        //these settings only change on the gui thread so theres no need to make a mutex for them
+        cameraPos.x-=sideMoveExcel.getValue();
+        cameraMutex.unlock();
+    }
+    void moveRight()
+    {
+        cameraMutex.lock();
+        //these settings only change on the gui thread so theres no need to make a mutex for them
+        cameraPos.x+=sideMoveExcel.getValue();
+        cameraMutex.unlock();
+    }
+    void moveUp()
+    {
+        cameraMutex.lock();
+        //these settings only change on the gui thread so theres no need to make a mutex for them
+        cameraPos.y-=yMoveExcel.getValue();
+        cameraMutex.unlock();
+    }
+    void moveDown()
+    {
+        cameraMutex.lock();
+        //these settings only change on the gui thread so theres no need to make a mutex for them
+        cameraPos.y+=yMoveExcel.getValue();
+        cameraMutex.unlock();
     }
 
 signals:
