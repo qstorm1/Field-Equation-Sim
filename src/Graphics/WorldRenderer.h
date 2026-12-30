@@ -149,6 +149,11 @@ public slots:
 
     }
 
+    void setScreenFocused(const bool isFocused)
+    {
+        //TODO: make the mouse teleport to the center of the screen
+    }
+
 signals:
     void worldUpdate();
 

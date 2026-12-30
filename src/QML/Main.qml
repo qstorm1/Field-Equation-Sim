@@ -93,7 +93,34 @@ Window {
                 }
                 event.accepted=true;
             }
+            else if(event.key ==Qt.Key_S){
+                mBackward()
+            }
+            else if(event.key ==Qt.Key_W){
+                mForward()
+            }
+            else if(event.key ==Qt.Key_A){
+                mLeft()
+            }
+            else if(event.key ==Qt.Key_D){
+                mRight()
+            }
+            else if(event.key ==Qt.Key_Shift){
+                mDown()
+            }else if(event.key ==Qt.Key_Space){
+                mUp()
+            }else if(event.key ==Qt.Key_Left){
+                mLeft()
+            }else if(event.key ==Qt.Key_Right){
+                mRight()
+            }else if(event.key ==Qt.Key_Up){
+                mForward()
+            }else if(event.key ==Qt.Key_Down){
+                mBackward()
+            }
         }
+
+
 
         MouseArea {
             //hides mouse if screen hidden
@@ -105,7 +132,8 @@ Window {
 
             acceptedButtons: Qt.LeftButton | Qt.RightButton
             onClicked: (mouse)=>{
-                if(mouse.button == Qt.LeftButton ||mouse.button ==  Qt.RightButton){
+                if((mouse.button == Qt.LeftButton ||mouse.button ==  Qt.RightButton) && worldRenderer.mouseHidden==false){
+                    escapeScreen(worldRenderer.mouseHidden)
                     worldRenderer.mouseHidden=true;
                 }
             }
@@ -113,7 +141,28 @@ Window {
     }
 
     function escapeScreen(mouseStat){
+        worldRenderer.setScreenFocused(mouseStat);
     }
+
+    function mForward(){
+        console.log("forwards");
+    }
+    function mBackward(){
+        console.log("backwards");
+    }
+    function mLeft(){
+        console.log("left");
+    }
+    function mRight(){
+        console.log("right");
+    }
+    function mUp(){
+        console.log("up");
+    }
+    function mDown(){
+        console.log("down");
+    }
+
 
 
     //TODO: add a setting that removes this precision
