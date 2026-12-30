@@ -49,7 +49,9 @@ public:
     //handle onresize
     QOpenGLFramebufferObject *createFramebufferObject(const QSize &size) override
     {
-        GlobalVariables::aspectRatio = size.width() / size.height();
+        settingsMutexR.lock();
+        GlobalVariables::aspectRatio = static_cast<float>(size.width()) / static_cast<float>(size.height());
+        settingsMutexR.unlock();
         return new QOpenGLFramebufferObject(size.width(), size.height());
     }
 
@@ -351,9 +353,11 @@ public:
         transView = glm::lookAt(cameraPos, cameraPos+cameraFront, cameraUp);
         cameraMutex.unlock();
 
+        settingsMutexR.lock();
         //TODO: add mutex to this and add setting menu stuff for it 2
         //This makes far things smaller and large things larger. Also normalizes points for us :D
         auto transProjection = glm::perspective(glm::radians(fOV.getValue()), GlobalVariables::aspectRatio, zNear.getValue(),zFar.getValue());
+        settingsMutexR.unlock();
 
 
 

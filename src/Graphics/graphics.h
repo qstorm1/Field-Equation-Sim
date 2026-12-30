@@ -33,7 +33,7 @@ inline float pitch=0.0f;
 inline float yaw=-90.0f;
 
 
-inline auto cameraPos   = glm::vec3(0.0f, 0.0f, 0.0f);
+inline auto cameraPos   = glm::vec3(0.0f, 0.0f, 3.0f);
 inline auto cameraFront = glm::vec3(0.0f, 0.0f, -1.0f);
 inline auto cameraUp    = glm::vec3(0.0f, 1.0f, 0.0f); //TODO: set these to be the location saved to file
 

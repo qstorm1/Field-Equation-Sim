@@ -97,6 +97,8 @@ struct GlobalVariable
 };
 
 
+inline std::mutex settingsMutexR;//used for settings that are used in the render thread
+inline std::mutex settingsMutexP;//used for settings that are used in the main thread
 
 inline GlobalVariable<float> zNear(0.1,3);
 inline GlobalVariable<float> zFar(100.0,3);
