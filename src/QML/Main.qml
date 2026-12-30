@@ -98,11 +98,13 @@ Window {
             if(event.key == Qt.Key_Escape){
                 if(worldRenderer.mouseHidden==false){
                     settings.isSetting=!settings.isSetting;
+                    //fixes some bugs
+                    worldRenderer.mouseHidden=false;
                 }
                 else{
                     //trigger escape from screen
-                    escapeScreen(mouseHidden)
-                    mouseHidden=!mouseHidden;
+                    escapeScreen(worldRenderer.mouseHidden);
+                    worldRenderer.mouseHidden=!worldRenderer.mouseHidden;
                 }
             }
             if(event.key == Qt.Key_S){
@@ -237,7 +239,7 @@ Window {
     //tbh idk why I did these in functions but too late to stop now :D
     //they each connect to code in the worldRenderer.h file
     function escapeScreen(mouseStat){
-        worldRenderer.setScreenFocused(mouseStat);
+        //worldRenderer.setScreenFocused(mouseStat);
     }
 
     function mForward(){
@@ -321,7 +323,7 @@ Window {
                     currentLoadedObject.mass=1
                     currentLoadedObject.radius=1
                     currentLoadedObject.id=-1
-
+                    worldRenderer.focus = true;
                 }
             }
 
@@ -365,6 +367,8 @@ Window {
                 onClicked:{
                     currentLoadedObject.isPaused = !currentLoadedObject.isPaused
                     worldRenderer.updatePauseStatus(currentLoadedObject.isPaused)
+                    worldRenderer.focus = true;
+
                 }
 
             }
@@ -393,6 +397,8 @@ Window {
 
                 onClicked: {
                     settings.isSetting=!settings.isSetting
+                    worldRenderer.focus = true;
+
                 }
 
 
@@ -574,10 +580,13 @@ Window {
                                         onEditingFinished: {
                                             if(acceptableInput)
                                                 currentLoadedObject.position.x=text
+                                            worldRenderer.focus = true;
+
                                         }
                                         onAccepted: {
                                             if(acceptableInput)
                                                 currentLoadedObject.position.x=text
+                                            worldRenderer.focus = true;
                                         }
 
                                     }
@@ -609,10 +618,14 @@ Window {
                                         onEditingFinished: {
                                             if(acceptableInput)
                                                 currentLoadedObject.position.y=text
+                                            worldRenderer.focus = true;
+
                                         }
                                         onAccepted: {
                                             if(acceptableInput)
                                                 currentLoadedObject.position.y=text
+                                            worldRenderer.focus = true;
+
                                         }
 
                                     }
@@ -646,10 +659,14 @@ Window {
                                         onEditingFinished: {
                                             if(acceptableInput)
                                                 currentLoadedObject.position.z=text
+                                            worldRenderer.focus = true;
+
                                         }
                                         onAccepted: {
                                             if(acceptableInput)
                                                 currentLoadedObject.position.z=text
+                                            worldRenderer.focus = true;
+
                                         }
                                     }
                                 }
@@ -717,10 +734,14 @@ Window {
                                         onEditingFinished: {
                                             if(acceptableInput)
                                                 currentLoadedObject.velocity.x=text
+                                            worldRenderer.focus = true;
+
                                         }
                                         onAccepted: {
                                             if(acceptableInput)
                                                 currentLoadedObject.velocity.x=text
+                                            worldRenderer.focus = true;
+
                                         }
 
                                     }
@@ -752,10 +773,14 @@ Window {
                                         onEditingFinished: {
                                             if(acceptableInput)
                                                 currentLoadedObject.velocity.y=text
+                                            worldRenderer.focus = true;
+
                                         }
                                         onAccepted: {
                                             if(acceptableInput)
                                                 currentLoadedObject.velocity.y=text
+                                            worldRenderer.focus = true;
+
                                         }
 
                                     }
@@ -789,10 +814,14 @@ Window {
                                         onEditingFinished: {
                                             if(acceptableInput)
                                                 currentLoadedObject.velocity.z=text
+                                            worldRenderer.focus = true;
+
                                         }
                                         onAccepted: {
                                             if(acceptableInput)
                                                 currentLoadedObject.velocity.z=text
+                                            worldRenderer.focus = true;
+
                                         }
                                     }
                                 }
@@ -849,10 +878,14 @@ Window {
                                     onAccepted: {
                                         if(acceptableInput)
                                             currentLoadedObject.mass=text
+                                        worldRenderer.focus = true;
+
                                     }
                                     onEditingFinished: {
                                         if(acceptableInput)
                                             currentLoadedObject.mass=text
+                                        worldRenderer.focus = true;
+
                                     }
                                 }
                             }
@@ -907,10 +940,14 @@ Window {
                                     onAccepted: {
                                         if(acceptableInput)
                                             currentLoadedObject.radius=text
+                                        worldRenderer.focus = true;
+
                                     }
                                     onEditingFinished: {
                                         if(acceptableInput)
                                             currentLoadedObject.radius=text
+                                        worldRenderer.focus = true;
+
                                     }
                                 }
                             }
@@ -965,6 +1002,7 @@ Window {
                                             currentLoadedObject.mass, currentLoadedObject.radius,
                                             currentLoadedObject.velocity.x, currentLoadedObject.velocity.y, currentLoadedObject.velocity.z)
                                     }
+                                    worldRenderer.focus = true;
                                 }
                             }
                             //since all of the data is stored locally, we don't have to remove the information stored in the object
@@ -997,6 +1035,7 @@ Window {
                                 onClicked: {
                                     currentLoadedObject.objectExists=false
                                     currentLoadedObject.isNew=false
+                                    worldRenderer.focus = true;
 
                                 }
                             }
@@ -1035,6 +1074,7 @@ Window {
                                     else {
                                         worldRenderer.removeObject(currentLoadedObject.id)
                                     }
+                                    worldRenderer.focus = true;
                                 }
                             }
                         }
@@ -1092,6 +1132,8 @@ Window {
                             currentLoadedObject.mass=parts[3]
                             currentLoadedObject.radius=parts[4]
                             currentLoadedObject.velocity=Qt.vector3d(+vel[0],+vel[1],+vel[2])
+                            worldRenderer.focus = true;
+
                         }
 
                     }

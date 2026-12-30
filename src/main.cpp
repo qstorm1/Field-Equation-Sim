@@ -93,12 +93,32 @@ int main(int argc, char *argv[])
  * Everything that isn't rendering or user input happens on this function
  */
 void mainThread(){
+    constexpr auto frameTime = std::chrono::milliseconds(20);
+    auto nextTick = std::chrono::steady_clock::now()+frameTime;
     while (running)
     {
 
         if (!isPaused)
         {
-            std::cout << "running" << std::endl;
+            worldMutex.lock();
+            for (object3d* obj: world)
+            {
+                //obj->setVel(obj->getVel()+glm::vec3(0,0,0)); //ACCELERATION
+                obj->setPos(world,obj->getPos()+obj->getVel(),obj->getRadius());
+            }
+            worldMutex.unlock();
+
+        }
+
+        //I DIDNT MOVE UR CODE BUT IF U WANT TO DO TESTING DO IT AFTER isPaused
+
+        std::this_thread::sleep_until(nextTick);
+
+
+        //in case it goes overtime
+        if (auto now = std::chrono::steady_clock::now(); nextTick <= now)
+        {
+            nextTick = now+frameTime;
         }
 
 
@@ -155,6 +175,10 @@ void mainThread(){
 
 
         /*
+
+
+        DEPRICATED SYSTEM
+
         update world values
         update settings based on inputted updates
         update renderer only settings

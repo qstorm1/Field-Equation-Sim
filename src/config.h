@@ -60,11 +60,11 @@ inline std::atomic isPaused(true);
  */
 static void initWorld(World* world)
 {
-    //object used for testing
-    auto* testObj = new object3d(world, 3, 2, -1, 2, 1, "Test Square");
-    testObj->setShape(0);
-    //set the given world array to have this value (there will only be one from main that will hold all the data)
-    world->push_back(testObj);
+    // //object used for testing
+    // auto* testObj = new object3d(world, 3, 2, -1, 2, 1, "Test Square");
+    // testObj->setShape(0);
+    // //set the given world array to have this value (there will only be one from main that will hold all the data)
+    // world->push_back(testObj);
 
 
     auto* testObj2 = new object3d( world,0.0, 0, 0, 2, 1, "test object N");

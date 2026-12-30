@@ -150,6 +150,7 @@ public:
     //setter functions
 
     void setPos(const std::vector<object3d*>& world, double nx, double ny, double nz, double rad);
+    void setPos(const std::vector<object3d*>& world, glm::vec3 pos, double rad);
 
     void setMass(double n);
 

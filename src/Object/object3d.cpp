@@ -264,6 +264,11 @@ void object3d::setPos(const std::vector<object3d*>& world, const double nx,const
     }
 }
 
+void object3d::setPos(const std::vector<object3d*>& world,const glm::vec3 pos,const double rad)
+{
+    setPos(world,pos.x,pos.y,pos.z,rad);
+}
+
 void object3d::setMass(const double n) {
     if (n > 0) mass = n;
 }
