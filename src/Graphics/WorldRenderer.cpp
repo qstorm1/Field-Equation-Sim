@@ -327,7 +327,7 @@ public:
 
 
         //z-depth test (ask q if u want to know)
-        //glEnable(GL_DEPTH_TEST);
+        glEnable(GL_DEPTH_TEST);
 
         return 0;
 
@@ -376,17 +376,12 @@ public:
 
         //Moves all the stuff to where the camera is, this is done using the magic lookAt matrix which I have already done the math for in other projects.
         //The first is the position vector (where the camera is) the second is where the camera is looking at, and the third is where the camera's up direction is.
-        auto transView = glm::lookAt(camPos,camPos+camDir, camUp);
-
-        transView = glm::mat4(1.0f);
-        transView = glm::translate(transView, glm::vec3(0.0f,0.0f,-3.0f));
-        transView = glm::rotate(transView, glm::radians(time/5), glm::vec3(1.0f, 0.0f, 0.0f));
-        transView = glm::rotate(transView, glm::radians(time/5), glm::vec3(0.0f, 1.0f, 0.0f));
+        auto transView = glm::mat4(1.0f);
+        transView = glm::translate(transView, glm::vec3(0.0f, 0.0f, -3.0f));
 
 
         //This makes far things smaller and large things larger. Also normalizes points for us :D
-        auto transProjection = glm::mat4(1.0f);
-        transProjection = glm::perspective(glm::radians(fOV.getValue()), GlobalVariables::aspectRatio, zNear.getValue(),zFar.getValue());
+        auto transProjection = glm::perspective(glm::radians(fOV.getValue()), GlobalVariables::aspectRatio, zNear.getValue(),zFar.getValue());
 
 
 

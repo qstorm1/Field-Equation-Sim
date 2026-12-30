@@ -61,14 +61,14 @@ inline std::atomic isPaused(true);
 static void initWorld(World* world)
 {
     //object used for testing
-    auto* testObj = new object3d(world, 0, 0, 0, 2, 1, "Test Square");
+    auto* testObj = new object3d(world, 3, 2, -1, 2, 1, "Test Square");
     testObj->setShape(0);
     //set the given world array to have this value (there will only be one from main that will hold all the data)
     world->push_back(testObj);
 
 
-    // auto* testObj2 = new object3d( world,20.0, 0, -3, 2, 1, "test object N");
-    // world->push_back(testObj2);
+    auto* testObj2 = new object3d( world,0.0, 0, 0, 2, 1, "test object N");
+    world->push_back(testObj2);
     // auto* testObj3 = new object3d(world, 2.0, 20, -3, 2, 1, "test object O");
     // world->push_back(testObj3);
     // auto* testObj4 = new object3d(200.0, 0, -3, 2, 1, "test object P");
