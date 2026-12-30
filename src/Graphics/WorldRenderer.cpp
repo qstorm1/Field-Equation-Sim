@@ -1,6 +1,7 @@
 
 #include "WorldRenderer.h"
 #include <QOpenGLFunctions_3_3_Core>
+#include <QQuickOpenGLUtils>
 
 
 
@@ -14,6 +15,29 @@ using World = std::vector<object3d*>;
 class renderer : public QQuickFramebufferObject::Renderer
 {
 
+    /**
+         * Test values copied from learnopengl.com
+         */
+
+
+    // set up vertex data (and buffer(s)) and configure vertex attributes
+    // ------------------------------------------------------------------
+
+    unsigned int VBOO = 0, VAOO = 0, EBOO = 0;
+    const char *vertexShaderSourcee = "#version 330 core\n"
+        "layout (location = 0) in vec3 aPos;\n"
+        "void main()\n"
+        "{\n"
+        "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
+        "}\0";
+    const char *fragmentShaderSourcee = "#version 330 core\n"
+        "out vec4 FragColor;\n"
+        "void main()\n"
+        "{\n"
+        "   FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
+        "}\n\0";
+
+    unsigned int shaderProgramm=0;
 
 
 public:
@@ -81,7 +105,8 @@ public:
     {
         if (!isInit)
         {
-            testInit();
+            //testInit();
+            setUpVertices();
             isInit=true;
         }
         //wait for the world to be available before rendering
@@ -90,12 +115,14 @@ public:
         glViewport(0,0,framebufferObject()->width(),framebufferObject()->height());
 
 
+
         //using the now updated data, we render the data from world in config.h and make sure no other threads are accessing it at the time.
         //this technically means the main thread can't update values until the rendering of this frame is done, so we have to make sure the render fps is lower
 
         renderFrame();
         //testRenderFrame();
 
+        QQuickOpenGLUtils::resetOpenGLState();
 
         //render next frame
         update();
@@ -157,8 +184,8 @@ public:
 
 
 
-
-        //unit circle
+        //TODO: make less and more poly spheres
+        //unit sphere
         //currently there are a dummy set of coordinates given the objectPositions vector will return a single object with position (0,0,0)
         //it's coordinates of (0,0,0) will turn into these coordinates (A square centered around whatever the point is) ->
         const std::vector<float> vecCirc = generateSphere(1,35,35);
@@ -298,6 +325,7 @@ public:
         //glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 
 
+
         //z-depth test (ask q if u want to know)
         //glEnable(GL_DEPTH_TEST);
 
@@ -326,7 +354,7 @@ public:
     void renderFrame() const
     {
         //this sets the background color used when clearing
-        glClearColor(1.0f, 0.0f, 0.0f, 0.5f);
+        glClearColor(0.0f, 0.0f, 0.0f, 0.5f);
         //this clears the color
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
@@ -338,7 +366,7 @@ public:
 
 
         //current time
-        const double time = QTime::currentTime().msec();//glfwGetTime();
+        const float time = QTime::currentTime().msecsSinceStartOfDay();//glfwGetTime();
         // float greenness = sin(time)/4.0f+0.5f;
         // int vertexColorLocation = glGetUniformLocation(currentShader->shaderProgram, "primaryColor");
         // glUniform4f(vertexColorLocation, 0.0f, greenness, 0.0f, 1.0f);
@@ -350,9 +378,16 @@ public:
         //The first is the position vector (where the camera is) the second is where the camera is looking at, and the third is where the camera's up direction is.
         auto transView = glm::lookAt(camPos,camPos+camDir, camUp);
 
+        transView = glm::mat4(1.0f);
+        transView = glm::translate(transView, glm::vec3(0.0f,0.0f,-3.0f));
+        transView = glm::rotate(transView, glm::radians(time/5), glm::vec3(1.0f, 0.0f, 0.0f));
+        transView = glm::rotate(transView, glm::radians(time/5), glm::vec3(0.0f, 1.0f, 0.0f));
+
 
         //This makes far things smaller and large things larger. Also normalizes points for us :D
-        auto transProjection = glm::perspective(fOV.getValue(), GlobalVariables::aspectRatio, zNear.getValue(),zFar.getValue());
+        auto transProjection = glm::mat4(1.0f);
+        transProjection = glm::perspective(glm::radians(fOV.getValue()), GlobalVariables::aspectRatio, zNear.getValue(),zFar.getValue());
+
 
 
 
@@ -366,7 +401,8 @@ public:
         //loop through each object and render them
         for (const object3d* objectPos : world)
         {
-            if (objectPos == nullptr) continue;
+            if (objectPos == nullptr)
+                continue;
 
             //tells openGL to pull the data from the VAO inputted
             if (const int s = objectPos->getShape(); s==1 || s==2 || s==3)
@@ -375,7 +411,7 @@ public:
             }
             else
             {
-                glBindVertexArray(sphereVAO);
+                glBindVertexArray(squareVAO);
             }
 
 
@@ -388,8 +424,9 @@ public:
             //is centered around (0,0,0) before rotating. Then you can move the object to it's position in 3D space.
             auto transLocal = glm::mat4(1.0f);
             //first value = matrix we want to transform, second value = angle change, third value = which axis to transform about
-            transLocal = glm::scale(transLocal, glm::vec3(radius, radius, radius));
+            //transLocal = glm::scale(transLocal, glm::vec3(radius, radius, radius));
             transLocal = glm::translate(transLocal, objectPos->getPos());
+
             //transLocal = glm::rotate(transLocal, glm::radians(static_cast<float>(time)*20.0f), glm::vec3(1.0f, 0.0f, 0.0f));
             //transLocal = glm::rotate(transLocal, glm::radians(static_cast<float>(time)*5.0f), glm::vec3(0.0f, 0.0f, 1.0f));
 
@@ -405,8 +442,15 @@ public:
             //draw 6 triangles??? this is related to the EBO or whatever it's called.
             //glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
 
-            //draw the triangles on the screen
-            glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(numbOfTrianglesSphere));
+            if (const int s = objectPos->getShape(); s==1 || s==2 || s==3)
+            {
+                //draw the triangles on the screen
+                glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(numbOfTrianglesSphere));
+            }
+            else
+            {
+                glDrawArrays(GL_TRIANGLES,0,36);
+            }
 
 
 
@@ -417,29 +461,6 @@ public:
 
 
 
-    /**
-     * Test values copied from learnopengl.com
-     */
-
-
-    // set up vertex data (and buffer(s)) and configure vertex attributes
-    // ------------------------------------------------------------------
-
-    unsigned int VBOO = 0, VAOO = 0, EBOO = 0;
-    const char *vertexShaderSourcee = "#version 330 core\n"
-        "layout (location = 0) in vec3 aPos;\n"
-        "void main()\n"
-        "{\n"
-        "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
-        "}\0";
-    const char *fragmentShaderSourcee = "#version 330 core\n"
-        "out vec4 FragColor;\n"
-        "void main()\n"
-        "{\n"
-        "   FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
-        "}\n\0";
-
-    unsigned int shaderProgramm=0;
 
 
     /**
