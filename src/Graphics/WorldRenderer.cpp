@@ -15,31 +15,6 @@ using World = std::vector<object3d*>;
 class renderer : public QQuickFramebufferObject::Renderer
 {
 
-    /**
-         * Test values copied from learnopengl.com
-         */
-
-
-    // set up vertex data (and buffer(s)) and configure vertex attributes
-    // ------------------------------------------------------------------
-
-    unsigned int VBOO = 0, VAOO = 0, EBOO = 0;
-    const char *vertexShaderSourcee = "#version 330 core\n"
-        "layout (location = 0) in vec3 aPos;\n"
-        "void main()\n"
-        "{\n"
-        "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
-        "}\0";
-    const char *fragmentShaderSourcee = "#version 330 core\n"
-        "out vec4 FragColor;\n"
-        "void main()\n"
-        "{\n"
-        "   FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
-        "}\n\0";
-
-    unsigned int shaderProgramm=0;
-
-
 public:
 
     bool isInit = false;
@@ -47,8 +22,7 @@ public:
     renderer()
     {
         //check if OpenGL is currently loaded (I think)
-        QOpenGLContext *context = QOpenGLContext::currentContext();
-        if (!context)
+        if (const QOpenGLContext *context = QOpenGLContext::currentContext(); !context)
         {
             qFatal("Failed to create OpenGL context");
         }
@@ -65,13 +39,7 @@ public:
         // {
         //     qFatal("Failed to initialize OpenGL functions");
         // }
-
-
-
-
-        //setUpVertices();
-        //load glad into qt (written by AI)
-
+        glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
     }
 
     //TODO
@@ -93,7 +61,7 @@ public:
     }
 
     /**
-     * checks if the main thread has updated the world values,
+     * checks if the main thread has updated the world values, (basically once the tensor calculations are done)
      */
     static void checkWorldUpdate()
     {
@@ -118,12 +86,10 @@ public:
 
         //using the now updated data, we render the data from world in config.h and make sure no other threads are accessing it at the time.
         //this technically means the main thread can't update values until the rendering of this frame is done, so we have to make sure the render fps is lower
-
         renderFrame();
         //testRenderFrame();
 
         QQuickOpenGLUtils::resetOpenGLState();
-
         //render next frame
         update();
     }
@@ -351,7 +317,7 @@ public:
 
 
 
-    void renderFrame() const
+    static void renderFrame()
     {
         //this sets the background color used when clearing
         glClearColor(0.0f, 0.0f, 0.0f, 0.5f);
@@ -366,7 +332,7 @@ public:
 
 
         //current time
-        const float time = QTime::currentTime().msecsSinceStartOfDay();//glfwGetTime();
+        //const float time = QTime::currentTime().msecsSinceStartOfDay();//glfwGetTime();
         // float greenness = sin(time)/4.0f+0.5f;
         // int vertexColorLocation = glGetUniformLocation(currentShader->shaderProgram, "primaryColor");
         // glUniform4f(vertexColorLocation, 0.0f, greenness, 0.0f, 1.0f);
@@ -419,7 +385,7 @@ public:
             //is centered around (0,0,0) before rotating. Then you can move the object to it's position in 3D space.
             auto transLocal = glm::mat4(1.0f);
             //first value = matrix we want to transform, second value = angle change, third value = which axis to transform about
-            //transLocal = glm::scale(transLocal, glm::vec3(radius, radius, radius));
+            transLocal = glm::scale(transLocal, glm::vec3(radius, radius, radius));
             transLocal = glm::translate(transLocal, objectPos->getPos());
 
             //transLocal = glm::rotate(transLocal, glm::radians(static_cast<float>(time)*20.0f), glm::vec3(1.0f, 0.0f, 0.0f));
@@ -456,6 +422,39 @@ public:
 
 
 
+
+
+
+
+
+
+
+
+
+private:
+    /**
+    * Test values copied from learnopengl.com
+    */
+
+
+    // set up vertex data (and buffer(s)) and configure vertex attributes
+    // ------------------------------------------------------------------
+
+    unsigned int VBOO = 0, VAOO = 0, EBOO = 0;
+    const char *vertexShaderSourcee = "#version 330 core\n"
+        "layout (location = 0) in vec3 aPos;\n"
+        "void main()\n"
+        "{\n"
+        "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
+        "}\0";
+    const char *fragmentShaderSourcee = "#version 330 core\n"
+        "out vec4 FragColor;\n"
+        "void main()\n"
+        "{\n"
+        "   FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
+        "}\n\0";
+
+    unsigned int shaderProgramm=0;
 
 
     /**
@@ -541,7 +540,7 @@ public:
     /**
     * Coppied from learnopengl.com to be used as dummy code
     */
-    void testRenderFrame()
+    void testRenderFrame() const
     {
         //processInput(window);
 

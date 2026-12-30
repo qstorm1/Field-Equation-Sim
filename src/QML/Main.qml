@@ -77,6 +77,42 @@ Window {
         y:0
         width: window.width*(1-sideBarWidth)
         height: window.height
+
+
+        property bool mouseHidden: false
+        focus: true
+        Keys.onPressed: (event)=> {
+            if(event.key == Qt.Key_Escape){
+                if(worldRenderer.mouseHidden==false){
+                    settings.isSetting=!settings.isSetting;
+                }
+                else{
+                    //trigger escape from screen
+                    escapeScreen(mouseHidden)
+                    mouseHidden=!mouseHidden;
+                }
+                event.accepted=true;
+            }
+        }
+
+        MouseArea {
+            //hides mouse if screen hidden
+            anchors.fill: parent
+            cursorShape: worldRenderer.mouseHidden ? Qt.BlankCursor : Qt.CrossCursor
+            hoverEnabled: true
+
+
+
+            acceptedButtons: Qt.LeftButton | Qt.RightButton
+            onClicked: (mouse)=>{
+                if(mouse.button == Qt.LeftButton ||mouse.button ==  Qt.RightButton){
+                    worldRenderer.mouseHidden=true;
+                }
+            }
+        }
+    }
+
+    function escapeScreen(mouseStat){
     }
 
 
@@ -233,6 +269,13 @@ Window {
                 Loader {
                     anchors.fill: parent
                     sourceComponent: currentLoadedObject.objectExists ? editObj : defaultContentBox
+
+                    //make sure that buttons that are specific for the world renderer are used after button interaction
+                    onLoaded: {
+                        if(sourceComponent==defaultContentBox){
+                            worldRenderer.focus=true;
+                        }
+                    }
                 }
             }
             Component {
@@ -919,7 +962,6 @@ Window {
     Component {
         id: settingsMenuComp
         Rectangle {
-            focus:true
             id: iDONTWANTONAMETHINGSANYMORE
             property bool dropdown1On: false
             property bool dropdown2On: false
