@@ -1122,6 +1122,7 @@ Window {
             property bool dropdown2On: false
             property bool dropdown3On: false
             property bool dropdown4On: false
+            property bool dropdown5On: false
             x: window.width * settingsBorderOuter
             y: window.height * settingsBorderOuter
             width: window.width * (1 - 2 * settingsBorderOuter)
@@ -1269,6 +1270,30 @@ Window {
                         }
 
 
+                        Button {
+                            id: dropdown5
+                            width:mainSettingsMenu.width
+                            height:30
+
+                            Text{
+                                id: controlsSettingText
+                                anchors.fill:parent
+                                text: " → Controls"
+                            }
+                            onClicked: {
+                                iDONTWANTONAMETHINGSANYMORE.dropdown5On=!iDONTWANTONAMETHINGSANYMORE.dropdown5On
+                                if(iDONTWANTONAMETHINGSANYMORE.dropdown5On){
+                                    controlsSettingText.text = " ↓ Controls"
+                                }else{
+                                    controlsSettingText.text = " → Controls"
+                                }
+                            }
+                        }
+                        Loader {
+                            sourceComponent: iDONTWANTONAMETHINGSANYMORE.dropdown5On ? dropdownContent5 : nullSetting
+                        }
+
+
 
 
 
@@ -1321,6 +1346,16 @@ Window {
                         }
                         Component{
                             id: dropdownContent4
+                            Rectangle{
+                                x:0
+                                y:0
+                                width:mainSettingsMenu.width
+                                height:100
+                                color:"black"
+                            }
+                        }
+                        Component{
+                            id: dropdownContent5
                             Rectangle{
                                 x:0
                                 y:0
