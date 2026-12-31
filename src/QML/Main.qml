@@ -78,6 +78,15 @@ Window {
         width: window.width*(1-sideBarWidth)
         height: window.height
 
+        //crosshair code
+        Image{
+            anchors.centerIn: parent
+            width: worldRenderer.width/15
+            height: worldRenderer.width/15
+            source: "../../assets/gui/crosshair.png"
+            fillMode:Image.Stretch
+        }
+
 
         property bool mouseHidden: false
 

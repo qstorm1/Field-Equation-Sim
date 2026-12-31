@@ -4,11 +4,10 @@ Finish settings menu
 Make windows change sizes like in clion
 Make worlds save to files/json's
 Shaders (Lighting for better 3d effect)
+Selecting objects from the renderer
 Optimal settings thing in object3d.h
 Number box scrolling
-Selecting objects from the renderer
 textures??? idk
-Crosshair
 
 Might be windows thing only: create installation wizards/have auto create shortcut so person doesn't have to navigate to folder with exe
 

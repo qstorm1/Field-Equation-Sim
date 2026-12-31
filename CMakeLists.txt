@@ -98,6 +98,7 @@ if(UNIX AND NOT APPLE)
                 assets/gui/settings-icon.png
                 assets/gui/play-button-icon.png
                 assets/gui/pause-button-icon.png
+                assets/gui/crosshair.png
 
     )
 
@@ -203,6 +204,7 @@ elseif(WIN32 OR WIN64)
             assets/gui/settings-icon.png
             assets/gui/play-button-icon.png
             assets/gui/pause-button-icon.png
+            assets/gui/crosshair.png
     )
 
     target_link_libraries(Gravitational_Lensing_Simulation PUBLIC
