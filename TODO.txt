@@ -1,6 +1,7 @@
 Things To Do
 --------
 Finish settings menu
+include camera movement speed
 Make windows change sizes like in clion
 Make worlds save to files/json's
 Shaders (Lighting for better 3d effect)
@@ -8,13 +9,31 @@ Selecting objects from the renderer
 Optimal settings thing in object3d.h
 Number box scrolling
 textures??? idk
+gridlines*
+*(I'll have to work on how those would look like with curvature)
+a way for the user to tell their camera pos
 
-Might be windows thing only: create installation wizards/have auto create shortcut so person doesn't have to navigate to folder with exe
+Might be windows thing only: create installation wizard/have auto create shortcut so person doesn't have to navigate to folder with exe
 
 
 
 
 Bugs:
 ----
-position resets to V0 when velocity is happening after checking the side menu
+GUI
+menu doesn't update object's position and velocity in real time (only when cancel button is clicked)
 settings menu doesn't have a way to close ALSO IT LOOKS UGLY AF on large monitors :sob:
+position doesn't get updated during object movement (velocity is probably the same but acceleration hasn't been implemented)
+clicking the settings hotkey doesn't work if the settings GUI has already been touched
+cancel button doesn't do anything
+looking directly at a large object from a distance noticeably shrinks the object
+this also causes an issue when the camera is inside a large object the back of the inside doesn't render, leaving a large
+hitting a movement key then losing focus on the render keeps the movement key permanently pressed (like pressing f3+t in minecraft)
+might be camera angle being weird: object's radii don't render properly when they aren't centered at 0 0 0 and instead sometimes move the object or scale the radius incorrectly
+
+Movement:
+
+HIGH PRIORITY BUGS (in order of importance) DO THESE FIRST:
+entering panning mode (by clicking on the renderer) freezes the cursor, which applies even when tabbed out or on another desktop
+losing focus while the window is open causes the cursor to freeze
+entering panning mode while typing keeps the typing dialogue box open, when prevent you from exiting panning mode until the window loses focus

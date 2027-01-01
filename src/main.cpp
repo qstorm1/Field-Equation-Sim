@@ -12,7 +12,7 @@
 
 #include "configSym.h"
 #include "symengine/polys/msymenginepoly.h"
-#include "Calculations/MetricSolver.h"
+#include "Calculations/MetricCalculator.h"
 
 using expression = SymEngine::RCP<const SymEngine::Basic>;
 using variable = SymEngine::RCP<const SymEngine::Symbol>;
@@ -103,7 +103,14 @@ void mainThread(){
             worldMutex.lock();
             for (object3d* obj: world)
             {
-                //obj->setVel(obj->getVel()+glm::vec3(0,0,0)); //ACCELERATION
+                //acceleration with geodesic equation
+                //ToDo probably has a bug in it and need to test
+                //FIX YOUR OBJECT RENDER AND LET ME TELEPORT THE CAMERA PLS
+                obj->calculateCoordinateAcceleration(obj->detectMetric(), ct, x, y, z);
+                glm::vec3 vel = obj->getVel()+obj->getCoordinateAcceleration();
+                std::cout << '\n' << obj->getCoordinateAcceleration()[0] << ' ' <<  obj->getCoordinateAcceleration()[1] << ' ' << obj->getCoordinateAcceleration()[2] <<'\n';
+                obj->setVel(vel[0], vel[1], vel[2]);
+
                 obj->setPos(world,obj->getPos()+obj->getVel(),obj->getRadius());
             }
             worldMutex.unlock();
@@ -127,12 +134,6 @@ void mainThread(){
         if (bool test = false)
         {
 
-            const variable ct = SymEngine::symbol("ct");
-            const variable x = SymEngine::symbol("x");
-            const variable y = SymEngine::symbol("y");
-            const variable z = SymEngine::symbol("z");
-
-
             std::cout << "Welcome to the new location of my testing lab!" << '\n';
 
             auto* o = new object3d{&world, 100, 100, 100, 10000, 10};
@@ -142,15 +143,15 @@ void mainThread(){
             //o.setPos(world, 100, 100, 100, 1000);
             //std::cout << o.isOverlapping(p) << '\n';
 
-            auto plan = MetricSolver::planGrid(world, 16);
-            Tensor4 metric   = MetricSolver::weakFieldMetric(world, x, y, z, "Minkowski", plan.smoothing);
+            auto plan = MetricCalculator::planGrid(world, 16);
+            Tensor4 metric   = MetricCalculator::weakFieldMetric(world, x, y, z, "Minkowski", plan.smoothing);
             Tensor4 EMT      = Tensor4::getEnergyMomentumTensor(metric, x, y, z, plan.smoothing);
             Tensor4 Einstein = Tensor4::getEinsteinTensor(metric, EMT);
-            MetricSolver::Settings S = plan.settings;  S.initialData = metric;
-            auto result = MetricSolver::solve(Einstein, ct, x, y, z, S);
+            MetricCalculator::Settings S = plan.settings;  S.initialData = metric;
+            auto result = MetricCalculator::solve(Einstein, ct, x, y, z, S);
 
             for (object3d* O : world) {
-                Tensor4 g = MetricSolver::metricAroundBody(result, *O, ct, x, y, z, plan.smoothing);
+                Tensor4 g = MetricCalculator::metricAroundBody(result, *O, ct, x, y, z, plan.smoothing);
                 g.printTensor();
                 O->calculateCoordinateAcceleration(g, ct, x, y, z);
                 auto accl = O->getCoordinateAcceleration();

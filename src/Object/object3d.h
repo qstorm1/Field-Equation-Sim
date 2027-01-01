@@ -30,6 +30,7 @@
 #include <vector>
 #include <limits>
 #include "../configSym.h"
+//#include "../GlobalVariables.h"
 
 #include "src/Logging/logger.h"
 
@@ -61,7 +62,7 @@ class object3d {
     double x, y, z, mass, radius;   //METERS, METERS, METERS, KILOGRAMS, METERS FOR NOW
     double Vx, Vy, Vz;      //coordinate velocities
     //coordinate accelerations. defaulted to 0 until updated with the geodesic equation
-    double aX = -100;
+    double aX = 0;
     double aY = 0;
     double aZ = 0;
 
@@ -122,6 +123,13 @@ public:
 
     //returns net acceleration on the object
     glm::vec3 calculateAccelerationField(const std::vector<object3d*>* world) const;
+
+    static double getLargestVelocity();
+
+    static double getLargestMass();
+
+    //Gm/rc^2
+    static double maxDistanceFromMassCenter();
 
     //getter functions
     [[nodiscard]] unsigned int getID() const;
@@ -213,6 +221,11 @@ public:
     static double getVolume();
     //possibly unnecessary
     static double getRMin();
+
+    //putting metric calculator at bottom cause it's important and I don't wanna lose it
+
+    //call this every frame to update object metric, assuming the user chooses the "auto" version for their metric in the settings
+    Tensor4 detectMetric();
 
 };
 

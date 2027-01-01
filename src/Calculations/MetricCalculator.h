@@ -327,7 +327,7 @@ inline void requireFiniteSources(const std::vector<double>& src, const Grid& gri
 } // namespace metricSolverDetail
 
 
-namespace MetricSolver {
+namespace MetricCalculator {
 
 struct Settings {
     std::array<double, 3> lo{0, 0, 0};     // periodic box [lo, hi) in x, y, z, METERS. Covers all the distance the

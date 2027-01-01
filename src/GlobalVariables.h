@@ -4,6 +4,10 @@
 
 //I moved world to GlobalVariables so I can use it in my other classes
 inline std::vector<object3d*> world;
+const variable ct = SymEngine::symbol("ct");
+const variable x = SymEngine::symbol("x");
+const variable y = SymEngine::symbol("y");
+const variable z = SymEngine::symbol("z");
 
 
 

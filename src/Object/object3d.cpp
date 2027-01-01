@@ -106,6 +106,8 @@ object3d::object3d( std::vector<object3d*>* world,const double x, const double y
 
             sum = SymEngine::mul(sum, SymEngine::integer(-1));
 
+            std::cout << m << ' ' << *sum << ' ';
+
             //sub in values for object's coordinates
             SymEngine::LambdaRealDoubleVisitor v;
             SymEngine::vec_basic inputs{C1, C2, C3, C4};
@@ -175,7 +177,6 @@ glm::vec3 object3d::calculateGravitationalField(const std::vector<object3d*>* wo
 }
 
 double object3d::calculateForcePotential(const std::vector<object3d*>& world, const double x, const double y, const double z) {
-    //new world for test object to not have collision
     double potential = 0;
     for (const object3d* object : world) {
         //calculates using newtonian force formula
@@ -191,6 +192,30 @@ glm::vec3 object3d::calculateAccelerationField(const std::vector<object3d*>* wor
     glm::vec3 force = calculateGravitationalField(world);
     force/=mass;
     return force;
+}
+
+double object3d::getLargestVelocity() {
+    double vel = 0;
+    for (const object3d* o : world) {
+        if (const double v = sqrt(o->Vx * o->Vx + o->Vy * o->Vy + o->Vz * o->Vz); v > vel) vel = v;
+    }
+    return vel;
+}
+
+double object3d::getLargestMass() {
+    double mass = 0;
+    for (const object3d* o : world) {
+        if (o->mass > mass) mass = o->mass;
+    }
+    return mass;
+}
+
+double object3d::maxDistanceFromMassCenter() {
+    double DMS = 0;
+    for (const object3d* o : world) {
+        if (const double r = (G * o->mass) / (o->radius * c * c) > DMS) DMS = o->mass;
+    }
+    return DMS;
 }
 
 [[nodiscard]] double object3d::getX() const{
@@ -279,7 +304,6 @@ void object3d::setVel(const double xVel, const double yVel, const double zVel) {
     Vy = yVel;
     Vz = zVel;
 
-    std::cout << (pow( pow(Vx, 2) + pow(Vy, 2) + pow(Vz, 2) , 0.5) >= c) << std::endl;
     try
     {
         checkValidSpeed();
@@ -427,5 +451,26 @@ double object3d::getVolume() {
 
 double object3d::getRMin() {
     return rMin;
+}
+
+Tensor4 object3d::detectMetric() {
+
+        if (world.empty()) {
+            return Tensor4{};
+        }else if (object3d::getLargestVelocity() >= 500000 && object3d::maxDistanceFromMassCenter() < 1e-5) {   //weak field approximation
+            Tensor4 m{"Weak Metric", "Minkowski", 2, 0};
+            const double potential = 2 * object3d::calculateForcePotential(world, x, y, z) / (c * c);
+            for (int i = 0; i < 4; i++) m.entries[i][i] = SymEngine::add(m.entries[i][i], SymEngine::real_double(potential));
+            return m;
+        }
+
+        //checks for PN and PM levels (check for speed trade off)
+
+        //Schwarzschild metric and others
+
+        //last resort numerical approximation (pray we never have to use this)
+
+        return Tensor4{};
+
 }
 
